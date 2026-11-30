@@ -1010,6 +1010,41 @@ MonoBehaviour:
     title: Locked Bubble
     description: Clear the bubble with the key to unlock the locked bubble
     icon: {fileID: 21300000, guid: 331f8899a4b2b6f4c8e0e8312140d1ec, type: 3}
+  - type: 2
+    unlockLevel: 16
+    title: Mystery Bubble
+    description: 
+    icon: {fileID: 21300000, guid: fc69f804c1c6c60498a77254ac25d9df, type: 3}
+  - type: 3
+    unlockLevel: 26
+    title: Shuffling Bubble
+    description: 
+    icon: {fileID: 0}
+  - type: 4
+    unlockLevel: 40
+    title: Wooden Box
+    description: 
+    icon: {fileID: 0}
+  - type: 5
+    unlockLevel: 59
+    title: Shadow Cat
+    description: 
+    icon: {fileID: 0}
+  - type: 6
+    unlockLevel: 84
+    title: Twin Cats
+    description: 
+    icon: {fileID: 0}
+  - type: 7
+    unlockLevel: 116
+    title: Bomb Bubble
+    description: 
+    icon: {fileID: 0}
+  - type: 8
+    unlockLevel: 156
+    title: Shadow Cat Bed
+    description: 
+    icon: {fileID: 0}
   newChallengePanel: {fileID: 2069413134}
 --- !u!1 &52371092
 GameObject:
@@ -13061,6 +13096,18 @@ MonoBehaviour:
     pitch: 1
     loop: 0
     source: {fileID: 0}
+  - name: WoodCrack
+    clip: {fileID: 8300000, guid: 74222f27ee8d3ad41a849ddfe38595d0, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: WoodBreak
+    clip: {fileID: 8300000, guid: cb86c3e92265aff4b8818c9d7824cdcb, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
   powerUpSounds:
   - name: UsePowerUp
     clip: {fileID: 8300000, guid: af94a3550fd67764498341566a4c7594, type: 3}
@@ -16435,6 +16482,8 @@ MonoBehaviour:
   uprightBubbleCount: 30
   maxActiveBubbles: 30
   frozenNeighborDistance: 60
+  woodenBoxPrefab: {fileID: 7286702907499147296, guid: c587ad63462a15d4cb551072717418d2, type: 3}
+  woodenBoxNeighborDistance: 60
   keyPopDuration: 0.15
   keyFlyDuration: 0.5
   catTrailVfxPrefab: {fileID: 19811078, guid: 6ee44458d5aba73429f4786b52c6f3d4, type: 3}
@@ -16443,7 +16492,7 @@ MonoBehaviour:
   losePanel: {fileID: 1178867442}
   buyCatbedPanel: {fileID: 1864046857}
   buyCoinPanel: {fileID: 251139469}
-  fullTrayPanel: {fileID: 0}
+  fullTrayPanel: {fileID: 316048828}
   maxFullTrayContinues: 1
   fullTrayContinueDelay: 0.25
 --- !u!1 &1143717389
@@ -26580,6 +26629,12 @@ MonoBehaviour:
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
   - level: 2
     totalCatCount: 87
     catTypeCount: 10
@@ -26589,6 +26644,12 @@ MonoBehaviour:
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 1
+    woodenBoxOrders: 05000000
   - level: 3
     totalCatCount: 96
     catTypeCount: 10
@@ -26598,6 +26659,12 @@ MonoBehaviour:
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
   - level: 4
     totalCatCount: 123
     catTypeCount: 12
@@ -26607,6 +26674,12 @@ MonoBehaviour:
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
   - level: 5
     totalCatCount: 117
     catTypeCount: 12
@@ -26616,6 +26689,12 @@ MonoBehaviour:
     frozenBubbleOrders: 010000000f0000001e000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
   - level: 6
     totalCatCount: 126
     catTypeCount: 12
@@ -26625,6 +26704,12 @@ MonoBehaviour:
     frozenBubbleOrders: 010000000a000000190000001e000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
   - level: 7
     totalCatCount: 102
     catTypeCount: 12
@@ -26634,6 +26719,12 @@ MonoBehaviour:
     frozenBubbleOrders: 0100000014000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
   - level: 8
     totalCatCount: 132
     catTypeCount: 14
@@ -26643,6 +26734,12 @@ MonoBehaviour:
     frozenBubbleOrders: 0a000000140000001e000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
   - level: 9
     totalCatCount: 162
     catTypeCount: 16
@@ -26654,6 +26751,12 @@ MonoBehaviour:
     lockedBubbleOrders:
     - keyOrder: 5
       lockOrder: 1
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
 --- !u!1 &1910299212
 GameObject:
   m_ObjectHideFlags: 0
@@ -29843,7 +29946,7 @@ GameObject:
   - component: {fileID: 2115241541}
   - component: {fileID: 2115241540}
   - component: {fileID: 2115241539}
-  m_Layer: 5
+  m_Layer: 6
   m_Name: Bottom Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}

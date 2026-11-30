@@ -59,6 +59,26 @@ public class CatBubble : MonoBehaviour
     [Tooltip("Ổ khóa rung khi bấm vào mèo trong bóng đang khóa, = 0 thì tắt")]
     [SerializeField] float lockedShakeStrength = 12f;
 
+    [Header("Mystery")]
+    [Tooltip("Mystery Bubble Image - lớp phủ che mèo, bóng thường thì tắt")]
+    [SerializeField] Image mysteryBubbleImage;
+    [Tooltip("Question Mark Image - luôn đứng thẳng khi bóng xoay")]
+    [SerializeField] RectTransform questionMarkImage;
+    [Tooltip("Prefab VFX khi lớp phủ biến mất (để trống thì không chạy)")]
+    [SerializeField] ParticleSystem mysteryRevealVfxPrefab;
+    [Tooltip("Thời gian lớp phủ phồng lên rồi mờ đi khi lộ mèo")]
+    [SerializeField] float mysteryRevealDuration = 0.35f;
+    [Tooltip("Lớp phủ rung khi bấm vào bóng bí ẩn, = 0 thì tắt")]
+    [SerializeField] float mysteryShakeStrength = 12f;
+    [Tooltip("Layer của collider đáy hộp: bóng bí ẩn va chạm với layer này thì lộ mèo")]
+    [SerializeField] LayerMask mysteryRevealLayers;
+
+    [Header("Shuffling")]
+    [Tooltip("Icon xáo trộn trên bóng (VD mũi tên vòng), bóng thường thì tắt. Luôn đứng thẳng, xoay 1 vòng mỗi lần xáo")]
+    [SerializeField] RectTransform shufflingIcon;
+    [Tooltip("Thời gian mèo trượt từ chỗ cũ sang chỗ mới khi xáo")]
+    [SerializeField] float shuffleMoveDuration = 0.3f;
+
     readonly Vector2 bubbleBaseSize = new Vector2(463, 463);
 
     Cat[] cats;
@@ -83,6 +103,14 @@ public class CatBubble : MonoBehaviour
     Color lockImageColor = Color.white;
     Vector3 keyImageScale = Vector3.one;
 
+    bool isShuffling;
+
+    bool isMystery;
+    ParticleSystem mysteryRevealVfx;
+    CanvasGroup mysteryCanvasGroup;     // fade cả lớp phủ lẫn dấu hỏi
+    Vector3 mysteryImageScale = Vector3.one;
+    Vector2 mysteryImagePosition;
+
     #endregion
 
 
@@ -92,15 +120,18 @@ public class CatBubble : MonoBehaviour
     public Cat[] AllCats => allCats;
     public int RemainingCat => remainingCat;
     public float Radius => bubbleCollider.radius;
+    public Collider2D Collider => bubbleCollider;
     public bool IsFrozen => isFrozen;
 
     public bool IsLocked => isLocked;
     public bool IsKey => lockType == BubbleLockType.Key;
+    public bool IsMystery => isMystery;
+    public bool IsShuffling => isShuffling;
     public int LockPairId => lockPairId;
     public Image KeyImage => keyBubbleImage;
 
-    // Bóng đang đóng băng / bị khóa thì không bấm được mèo
-    public bool IsBlocked => isFrozen || isLocked;
+    // Bóng đang đóng băng / bị khóa / bí ẩn thì không bấm được mèo
+    public bool IsBlocked => isFrozen || isLocked || isMystery;
 
     // Vị trí ổ khóa (đích bay tới của chìa khóa)
     public Vector3 LockWorldPosition
@@ -151,6 +182,16 @@ public class CatBubble : MonoBehaviour
 
         if (keyBubbleImage != null)
             keyImageScale = keyBubbleImage.rectTransform.localScale;
+
+        if (mysteryBubbleImage != null)
+        {
+            mysteryImageScale = mysteryBubbleImage.rectTransform.localScale;
+            mysteryImagePosition = mysteryBubbleImage.rectTransform.anchoredPosition;
+
+            mysteryCanvasGroup = mysteryBubbleImage.GetComponent<CanvasGroup>();
+            if (mysteryCanvasGroup == null)
+                mysteryCanvasGroup = mysteryBubbleImage.gameObject.AddComponent<CanvasGroup>();
+        }
     }
 
     private void LateUpdate()
@@ -164,11 +205,24 @@ public class CatBubble : MonoBehaviour
 
         if (IsKey)
             KeepUpright(keyBubbleImage);
+
+        if (isMystery)
+            KeepUpright(questionMarkImage);
+
+        // Icon xáo đang xoay (tween) thì không ép thẳng
+        if (isShuffling && shufflingIcon != null && !DOTween.IsTweening(shufflingIcon))
+            KeepUpright(shufflingIcon);
     }
 
     private void OnDisable()
     {
         transform.DOKill();
+    }
+
+    // Bóng bí ẩn chạm đáy hộp thì lộ mèo
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        CheckMysteryReveal(collision.collider);
     }
 
     #endregion
@@ -214,6 +268,8 @@ public class CatBubble : MonoBehaviour
         // Mặc định là bóng thường, GameManager gọi SetFrozen / SetLockType sau nếu là bóng đặc biệt
         SetFrozen(false);
         SetLockType(BubbleLockType.None, -1);
+        SetMystery(false);
+        SetShuffling(false);
 
         if (allCats == null)
             return;
@@ -505,6 +561,173 @@ public class CatBubble : MonoBehaviour
         rect.anchoredPosition = lockImagePosition;
 
         lockedBubbleImage.color = lockImageColor;
+    }
+
+    #endregion
+
+
+    #region SHUFFLING METHODS
+
+    /// <summary>
+    /// Bật / tắt bóng xáo trộn (hiện icon). Bóng xáo trộn vẫn bấm được bình thường.
+    /// </summary>
+    public void SetShuffling(bool shuffling)
+    {
+        isShuffling = shuffling;
+
+        if (shufflingIcon == null)
+            return;
+
+        shufflingIcon.DOKill();
+        shufflingIcon.rotation = Quaternion.identity;
+        shufflingIcon.gameObject.SetActive(shuffling);
+    }
+
+    /// <summary>
+    /// Đổi chỗ các con mèo còn trong bóng: đổi loại mèo ngay (logic luôn đúng),
+    /// hình mèo trượt từ chỗ cũ sang chỗ mới cho giống đang đổi chỗ. Trả về true nếu có đổi.
+    /// </summary>
+    public bool ShuffleCats()
+    {
+        if (!isShuffling || cats == null || !gameObject.activeInHierarchy)
+            return false;
+
+        // Mèo còn nằm trong bóng
+        System.Collections.Generic.List<Cat> remainingCats = new System.Collections.Generic.List<Cat>();
+        foreach (Cat cat in cats)
+        {
+            if (cat.gameObject.activeSelf && !cat.IsFlying)
+                remainingCats.Add(cat);
+        }
+
+        if (remainingCats.Count < 2)
+            return false;
+
+        // Hoán vị vòng ngẫu nhiên: mỗi con lấy loại + vị trí của con kế tiếp -> chắc chắn mọi con đều đổi chỗ
+        for (int i = remainingCats.Count - 1; i > 0; i--)
+        {
+            int j = UnityEngine.Random.Range(0, i + 1);
+            (remainingCats[i], remainingCats[j]) = (remainingCats[j], remainingCats[i]);
+        }
+
+        int count = remainingCats.Count;
+        int[] oldIDs = new int[count];
+        Vector2[] oldPositions = new Vector2[count];
+
+        for (int i = 0; i < count; i++)
+        {
+            oldIDs[i] = remainingCats[i].CatID;
+            oldPositions[i] = remainingCats[i].HomeAnchoredPosition;
+        }
+
+        for (int i = 0; i < count; i++)
+        {
+            int from = (i + 1) % count;     // con mèo i nhận loại của con "from", hình trượt từ chỗ con "from" về
+            remainingCats[i].PlayShuffleFrom(oldIDs[from], oldPositions[from], shuffleMoveDuration);
+        }
+
+        // Icon xoay 1 vòng
+        if (shufflingIcon != null)
+        {
+            shufflingIcon.DOKill();
+            shufflingIcon.rotation = Quaternion.identity;
+            shufflingIcon.DORotate(new Vector3(0f, 0f, -360f), shuffleMoveDuration, RotateMode.FastBeyond360)
+                .SetEase(Ease.OutQuad);
+        }
+
+        return true;
+    }
+
+    #endregion
+
+
+    #region MYSTERY METHODS
+
+    /// <summary>
+    /// Bật / tắt lớp phủ bí ẩn ngay (không hiệu ứng). Bóng bí ẩn che mèo, không bấm được cho tới khi lộ.
+    /// </summary>
+    public void SetMystery(bool mystery)
+    {
+        isMystery = mystery;
+
+        if (mysteryBubbleImage == null)
+            return;
+
+        ResetMysteryImage();
+        mysteryBubbleImage.gameObject.SetActive(mystery);
+    }
+
+    /// <summary>
+    /// Lộ mèo: lớp phủ phồng lên rồi mờ đi, chạy VFX. animate = false thì tắt lớp phủ ngay.
+    /// </summary>
+    public void RevealMystery(bool animate)
+    {
+        if (!isMystery)
+            return;
+
+        isMystery = false;
+
+        if (mysteryBubbleImage == null)
+            return;
+
+        ResetMysteryImage();
+
+        if (!animate || mysteryRevealDuration <= 0f || !mysteryBubbleImage.gameObject.activeInHierarchy)
+        {
+            mysteryBubbleImage.gameObject.SetActive(false);
+            return;
+        }
+
+        PlayVfx(mysteryRevealVfxPrefab, ref mysteryRevealVfx, "Mystery Reveal VFX");
+
+        RectTransform rect = mysteryBubbleImage.rectTransform;
+
+        Sequence revealSeq = DOTween.Sequence().SetTarget(mysteryBubbleImage);
+        revealSeq.Append(rect.DOScale(mysteryImageScale * 1.15f, mysteryRevealDuration).SetEase(Ease.OutQuad));
+        revealSeq.Join(mysteryCanvasGroup.DOFade(0f, mysteryRevealDuration).SetEase(Ease.InQuad));
+        revealSeq.OnComplete(() =>
+        {
+            mysteryBubbleImage.gameObject.SetActive(false);
+            ResetMysteryImage();
+        });
+    }
+
+    void CheckMysteryReveal(Collider2D other)
+    {
+        if (!isMystery || remainingCat <= 0 || other == null)
+            return;
+
+        if ((mysteryRevealLayers.value & (1 << other.gameObject.layer)) != 0)
+            RevealMystery(true);
+    }
+
+    /// <summary>
+    /// Lớp phủ rung nhẹ khi bấm vào bóng bí ẩn.
+    /// </summary>
+    public void PlayMysteryShake()
+    {
+        if (!isMystery || mysteryBubbleImage == null || mysteryShakeStrength <= 0f)
+            return;
+
+        RectTransform rect = mysteryBubbleImage.rectTransform;
+        rect.DOKill();
+        rect.anchoredPosition = mysteryImagePosition;
+        rect.DOShakeAnchorPos(0.25f, mysteryShakeStrength, 20)
+            .OnComplete(() => rect.anchoredPosition = mysteryImagePosition);
+    }
+
+    // Dừng tween, trả lớp phủ về alpha / scale / vị trí gốc
+    void ResetMysteryImage()
+    {
+        DOTween.Kill(mysteryBubbleImage);
+
+        RectTransform rect = mysteryBubbleImage.rectTransform;
+        rect.DOKill();
+        rect.localScale = mysteryImageScale;
+        rect.anchoredPosition = mysteryImagePosition;
+
+        if (mysteryCanvasGroup != null)
+            mysteryCanvasGroup.alpha = 1f;
     }
 
     #endregion

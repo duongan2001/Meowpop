@@ -9,6 +9,13 @@ public enum ChallengeType
 {
     FrozenBubble,   // bóng đóng băng
     LockedBubble,   // bóng khóa + chìa khóa
+    MysteryBubble,
+    ShufflingBubble,
+    WoodenBox,
+    ShadowCat,
+    TwinCats,
+    BombBubble,
+    ShadowCatBed
 }
 
 [Serializable]

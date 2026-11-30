@@ -43,6 +43,24 @@ public class LevelData
     [Tooltip("Tự đặt thứ tự sinh của từng cặp (bắt đầu từ 1): keyOrder = bóng chìa khóa, lockOrder = bóng bị khóa. Để trống thì dùng lockedBubbleCount + vị trí ngẫu nhiên")]
     public LockedBubblePair[] lockedBubbleOrders;
 
+    [Tooltip("Số bóng bí ẩn (lớp phủ che mèo, chạm đáy hộp mới lộ), chọn ngẫu nhiên trong các bóng thường. Bỏ qua nếu đã điền mysteryBubbleOrders")]
+    [Min(0)] public int mysteryBubbleCount;
+
+    [Tooltip("Tự đặt thứ tự sinh của bóng bí ẩn (bắt đầu từ 1). Phải trùng với bóng thường, không trùng bóng băng / khóa / chìa. Để trống thì dùng mysteryBubbleCount + vị trí ngẫu nhiên")]
+    public int[] mysteryBubbleOrders;
+
+    [Tooltip("Số bóng xáo trộn (mèo tự đổi chỗ sau mỗi lượt bấm), chọn ngẫu nhiên trong các bóng thường có từ 2 mèo. Bỏ qua nếu đã điền shufflingBubbleOrders")]
+    [Min(0)] public int shufflingBubbleCount;
+
+    [Tooltip("Tự đặt thứ tự sinh của bóng xáo trộn (bắt đầu từ 1). Phải là bóng thường có từ 2 mèo, không trùng bóng băng / khóa / chìa / bí ẩn. Để trống thì dùng shufflingBubbleCount + vị trí ngẫu nhiên")]
+    public int[] shufflingBubbleOrders;
+
+    [Tooltip("Số thùng gỗ (vật cản chiếm chỗ giữa các bóng), xuất hiện ngẫu nhiên. Bỏ qua nếu đã điền woodenBoxOrders")]
+    [Min(0)] public int woodenBoxCount;
+
+    [Tooltip("Tự đặt lúc xuất hiện của từng thùng gỗ: thùng hiện ngay sau bóng thứ N (0 = hiện ngay đầu level). Để trống thì dùng woodenBoxCount + thời điểm ngẫu nhiên")]
+    public int[] woodenBoxOrders;
+
     #endregion
 
 
@@ -55,6 +73,18 @@ public class LevelData
     // Có điền thứ tự sinh thì số cặp khóa - chìa = số phần tử, không thì dùng lockedBubbleCount
     public bool HasCustomLockedOrders => lockedBubbleOrders != null && lockedBubbleOrders.Length > 0;
     public int LockedPairTotal => HasCustomLockedOrders ? lockedBubbleOrders.Length : lockedBubbleCount;
+
+    // Có điền thứ tự sinh thì số bóng bí ẩn = số phần tử, không thì dùng mysteryBubbleCount
+    public bool HasCustomMysteryOrders => mysteryBubbleOrders != null && mysteryBubbleOrders.Length > 0;
+    public int MysteryBubbleTotal => HasCustomMysteryOrders ? mysteryBubbleOrders.Length : mysteryBubbleCount;
+
+    // Có điền thứ tự sinh thì số bóng xáo trộn = số phần tử, không thì dùng shufflingBubbleCount
+    public bool HasCustomShufflingOrders => shufflingBubbleOrders != null && shufflingBubbleOrders.Length > 0;
+    public int ShufflingBubbleTotal => HasCustomShufflingOrders ? shufflingBubbleOrders.Length : shufflingBubbleCount;
+
+    // Có điền thời điểm xuất hiện thì số thùng gỗ = số phần tử, không thì dùng woodenBoxCount
+    public bool HasCustomWoodenBoxOrders => woodenBoxOrders != null && woodenBoxOrders.Length > 0;
+    public int WoodenBoxTotal => HasCustomWoodenBoxOrders ? woodenBoxOrders.Length : woodenBoxCount;
 
     // Mỗi bóng khóa có 1 bóng chìa khóa tương ứng
     public int KeyCount => LockedPairTotal;
@@ -134,6 +164,38 @@ public class LevelData
                 if (!CheckOrder(pair.keyOrder, $"bóng chìa khóa (cặp {i})", usedOrders, out error) ||
                     !CheckOrder(pair.lockOrder, $"bóng khóa (cặp {i})", usedOrders, out error))
                     return false;
+            }
+        }
+
+        // Bóng bí ẩn là lớp phủ trên bóng thường, không được trùng thứ tự với bóng băng / khóa / chìa
+        if (HasCustomMysteryOrders)
+        {
+            foreach (int order in mysteryBubbleOrders)
+            {
+                if (!CheckOrder(order, "bóng bí ẩn", usedOrders, out error))
+                    return false;
+            }
+        }
+
+        if (HasCustomShufflingOrders)
+        {
+            foreach (int order in shufflingBubbleOrders)
+            {
+                if (!CheckOrder(order, "bóng xáo trộn", usedOrders, out error))
+                    return false;
+            }
+        }
+
+        // Thùng gỗ không phải bóng nên thứ tự riêng, chỉ cần >= 0 (0 = hiện ngay đầu level)
+        if (HasCustomWoodenBoxOrders)
+        {
+            foreach (int order in woodenBoxOrders)
+            {
+                if (order < 0)
+                {
+                    error = $"Level {level}: thời điểm xuất hiện thùng gỗ phải từ 0 trở lên (đang có {order})";
+                    return false;
+                }
             }
         }
 

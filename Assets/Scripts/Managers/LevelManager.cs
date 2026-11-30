@@ -22,6 +22,9 @@ public class LevelManager : MonoBehaviour
     readonly HashSet<int> frozenBubbleIndexes = new HashSet<int>();   // index các bóng bị đóng băng
     readonly Dictionary<int, int> lockedBubblePairs = new Dictionary<int, int>();  // index bóng khóa -> id cặp
     readonly Dictionary<int, int> keyBubblePairs = new Dictionary<int, int>();     // index bóng chìa khóa -> id cặp
+    readonly HashSet<int> mysteryBubbleIndexes = new HashSet<int>();  // index các bóng bí ẩn (là bóng thường có lớp phủ)
+    readonly HashSet<int> shufflingBubbleIndexes = new HashSet<int>();    // index các bóng xáo trộn
+    readonly List<int> woodenBoxShowAfter = new List<int>();             // mỗi thùng gỗ hiện ngay sau bóng thứ N
 
     #endregion
 
@@ -34,6 +37,11 @@ public class LevelManager : MonoBehaviour
     public IReadOnlyList<int[]> BubbleCatIDs => bubbleCatIDs;
 
     public bool IsBubbleFrozen(int bubbleIndex) => frozenBubbleIndexes.Contains(bubbleIndex);
+    public bool IsBubbleMystery(int bubbleIndex) => mysteryBubbleIndexes.Contains(bubbleIndex);
+    public bool IsBubbleShuffling(int bubbleIndex) => shufflingBubbleIndexes.Contains(bubbleIndex);
+
+    // Mỗi phần tử là 1 thùng gỗ: hiện ngay sau khi bóng thứ N xuất hiện (0 = đầu level)
+    public IReadOnlyList<int> WoodenBoxShowAfter => woodenBoxShowAfter;
 
     /// <summary>
     /// Bóng là bóng khóa / bóng chìa khóa / bóng thường. pairId: id cặp khóa - chìa (bóng thường = -1).
@@ -198,6 +206,8 @@ public class LevelManager : MonoBehaviour
         frozenBubbleIndexes.Clear();
         lockedBubblePairs.Clear();
         keyBubblePairs.Clear();
+        mysteryBubbleIndexes.Clear();
+        shufflingBubbleIndexes.Clear();
 
         // 1. Lấy trước mèo cho các bóng đặc biệt
         int startIndex = 0;
@@ -278,6 +288,94 @@ public class LevelManager : MonoBehaviour
             if (pairId >= 0)
                 keyBubblePairs[i] = pairId;
         }
+
+        // 6. Chọn bóng có lớp phủ trong các bóng thường (bí ẩn trước, xáo trộn sau, không trùng nhau)
+        ChooseOverlayBubbles(currentLevel.MysteryBubbleTotal, currentLevel.mysteryBubbleOrders,
+            currentLevel.HasCustomMysteryOrders, mysteryBubbleIndexes, "bí ẩn", 1);
+
+        ChooseOverlayBubbles(currentLevel.ShufflingBubbleTotal, currentLevel.shufflingBubbleOrders,
+            currentLevel.HasCustomShufflingOrders, shufflingBubbleIndexes, "xáo trộn", 2);
+
+        // 7. Thời điểm xuất hiện của thùng gỗ
+        ChooseWoodenBoxes();
+    }
+
+    /// <summary>
+    /// Thùng gỗ hiện ngay sau bóng thứ N: theo woodenBoxOrders nếu có, không thì ngẫu nhiên trong cả level.
+    /// N lớn hơn tổng số bóng thì hiện sau bóng cuối.
+    /// </summary>
+    void ChooseWoodenBoxes()
+    {
+        woodenBoxShowAfter.Clear();
+
+        int bubbleCount = bubbleCatIDs.Count;
+
+        if (currentLevel.HasCustomWoodenBoxOrders)
+        {
+            foreach (int order in currentLevel.woodenBoxOrders)
+                woodenBoxShowAfter.Add(Mathf.Clamp(order, 0, bubbleCount));
+        }
+        else
+        {
+            for (int i = 0; i < currentLevel.WoodenBoxTotal; i++)
+                woodenBoxShowAfter.Add(Random.Range(0, bubbleCount + 1));
+        }
+
+        woodenBoxShowAfter.Sort();
+    }
+
+    /// <summary>
+    /// Chọn total bóng thường (không phải băng / khóa / chìa, chưa có lớp phủ khác, có ít nhất minCats mèo)
+    /// cho vào result. Có thứ tự tự điền thì lấy đúng thứ tự đó, không thì chọn ngẫu nhiên.
+    /// </summary>
+    void ChooseOverlayBubbles(int total, int[] customOrders, bool useCustomOrders, HashSet<int> result, string bubbleName, int minCats)
+    {
+        if (total <= 0)
+            return;
+
+        if (useCustomOrders)
+        {
+            foreach (int order in customOrders)
+            {
+                int index = order - 1;
+
+                if (index >= bubbleCatIDs.Count || !IsNormalBubble(index, minCats))
+                {
+                    Debug.LogWarning($"[LevelManager] Level {currentLevel.level}: bóng thứ tự {order} không phải bóng thường có từ {minCats} mèo (hoặc vượt quá {bubbleCatIDs.Count} bóng), bỏ qua bóng {bubbleName} này");
+                    continue;
+                }
+
+                result.Add(index);
+            }
+
+            return;
+        }
+
+        List<int> normalIndexes = new List<int>();
+        for (int i = 0; i < bubbleCatIDs.Count; i++)
+        {
+            if (IsNormalBubble(i, minCats))
+                normalIndexes.Add(i);
+        }
+
+        if (normalIndexes.Count < total)
+            Debug.LogWarning($"[LevelManager] Level {currentLevel.level}: cần {total} bóng {bubbleName} nhưng chỉ có {normalIndexes.Count} bóng thường phù hợp");
+
+        Shuffle(normalIndexes);
+
+        for (int i = 0; i < total && i < normalIndexes.Count; i++)
+            result.Add(normalIndexes[i]);
+    }
+
+    // Bóng thường: không phải băng / khóa / chìa, chưa có lớp phủ, đủ số mèo tối thiểu
+    bool IsNormalBubble(int index, int minCats = 1)
+    {
+        return !frozenBubbleIndexes.Contains(index)
+            && !lockedBubblePairs.ContainsKey(index)
+            && !keyBubblePairs.ContainsKey(index)
+            && !mysteryBubbleIndexes.Contains(index)
+            && !shufflingBubbleIndexes.Contains(index)
+            && bubbleCatIDs[index].Length >= minCats;
     }
 
     /// <summary>

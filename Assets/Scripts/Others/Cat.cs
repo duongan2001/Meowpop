@@ -53,6 +53,8 @@ public class Cat : MonoBehaviour
     public bool IsFlying => isFlying;
     public CatBubble Bubble => catBubble;
     public Image Image => image;
+    // Vị trí gốc của mèo trong bóng
+    public Vector2 HomeAnchoredPosition => originalAnchoredPosition;
 
     #endregion
 
@@ -240,6 +242,27 @@ public class Cat : MonoBehaviour
             ReturnToOriginalParent();
             gameObject.SetActive(false);
         });
+    }
+
+    #endregion
+
+
+    #region SHUFFLE METHODS
+
+    /// <summary>
+    /// Bóng xáo trộn gọi: đổi ngay sang loại mèo mới, hình mèo đặt ở vị trí cũ của con đó rồi trượt về chỗ mình.
+    /// Bị bấm giữa chừng thì OnCatClick DOKill và bay đi từ vị trí hiện tại, loại mèo đã đúng.
+    /// </summary>
+    public void PlayShuffleFrom(int newCatID, Vector2 fromAnchoredPosition, float duration)
+    {
+        if (isFlying || rectTransform == null)
+            return;
+
+        SetUpCat(newCatID);
+
+        rectTransform.DOKill();
+        rectTransform.anchoredPosition = fromAnchoredPosition;
+        rectTransform.DOAnchorPos(originalAnchoredPosition, duration).SetEase(Ease.OutQuad);
     }
 
     #endregion

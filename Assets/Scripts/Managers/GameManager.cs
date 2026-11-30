@@ -39,6 +39,12 @@ public class GameManager : MonoBehaviour
     [Tooltip("Bóng đóng băng: khoảng hở tối đa giữa 2 viền bóng để tính là \"bên cạnh\" (bấm mèo ở bóng bên cạnh thì phá băng)")]
     [SerializeField] float frozenNeighborDistance = 60f;
 
+    [Header("Wooden Box")]
+    [Tooltip("Prefab Wooden Box (có component WoodenBox)")]
+    [SerializeField] WoodenBox woodenBoxPrefab;
+    [Tooltip("Khoảng hở tối đa giữa collider bóng và BoxCollider2D của thùng (đơn vị UI) để tính là \"gần\" (bóng vỡ thì thùng nứt)")]
+    [SerializeField] float woodenBoxNeighborDistance = 60f;
+
     [Header("Locked Bubble")]
     [Tooltip("Chìa khóa nảy to lên trước khi bay")]
     [SerializeField] float keyPopDuration = 0.15f;
@@ -78,6 +84,10 @@ public class GameManager : MonoBehaviour
     readonly List<float> placedRadiuses = new List<float>();
     readonly List<ParticleSystem> catTrailPool = new List<ParticleSystem>();
     readonly List<Image> keyFlyPool = new List<Image>();
+    readonly List<WoodenBox> spawnedBoxes = new List<WoodenBox>();
+    readonly List<int> boxShowAfter = new List<int>();     // thùng thứ i hiện sau bóng thứ N
+    int shownBoxCount;          // số thùng đã hiện (thùng xếp theo thứ tự hiện)
+    int levelBoxCount;
 
     int levelBubbleCount;       // số bóng của level hiện tại (bóng thừa của level trước nằm sau trong pool)
     int placedBubbleCount;      // số bóng (theo thứ tự sinh) đã được chọn vị trí, chờ hoặc đã hiện
@@ -130,6 +140,7 @@ public class GameManager : MonoBehaviour
 
         LoadLevel();
     }
+
 
     #endregion
 
@@ -282,6 +293,8 @@ public class GameManager : MonoBehaviour
         {
             if (sourceBubble.IsFrozen)
                 sourceBubble.PlayFrozenShake();
+            else if (sourceBubble.IsMystery)
+                sourceBubble.PlayMysteryShake();
             else
                 sourceBubble.PlayLockedShake();
 
@@ -297,6 +310,9 @@ public class GameManager : MonoBehaviour
             // Mèo đã rời bóng (không bị kẹt vì khay đầy) thì trừ băng các bóng bên cạnh
             if (sourceBubble != null)
                 UnfreezeNeighborBubbles(sourceBubble);
+
+            // Mỗi lượt bấm, mèo trong các bóng xáo trộn tự đổi chỗ
+            ShuffleShufflingBubbles();
         }
 
         // Bấm mèo có thể làm bóng vỡ -> bóng sau lọt vào nhóm bóng đầu, mèo của nó xoay thẳng
@@ -615,6 +631,8 @@ public class GameManager : MonoBehaviour
 
             BubbleLockType lockType = LevelManager.Instance.GetBubbleLockType(i, out int pairId);
             bubble.SetLockType(lockType, pairId);
+            bubble.SetMystery(LevelManager.Instance.IsBubbleMystery(i));
+            bubble.SetShuffling(LevelManager.Instance.IsBubbleShuffling(i));
 
             // Ẩn đi, chờ tới lượt mới hiện
             bubble.gameObject.SetActive(false);
@@ -627,10 +645,15 @@ public class GameManager : MonoBehaviour
             spawnedBubbles[i].gameObject.SetActive(false);
         }
 
+        SetUpWoodenBoxes();
+
         PlaceFirstBubbles();
 
         // Mèo trong các bóng đầu đứng thẳng ngay từ lúc sinh
         RefreshUprightCats(false);
+
+        // Thùng gỗ hiện ngay đầu level (sau bóng thứ 0)
+        ShowPendingBoxes();
 
         StartShowBubbles();
     }
@@ -677,6 +700,8 @@ public class GameManager : MonoBehaviour
         if (poppedBubble.IsKey)
             UseKey(poppedBubble);
 
+        HitNearbyBoxes(poppedBubble);
+
         bool hasNewBubble = false;
 
         while (placedBubbleCount < levelBubbleCount && GetAliveBubbleCount() < maxActiveBubbles)
@@ -715,6 +740,8 @@ public class GameManager : MonoBehaviour
             placedPositions.Add(placed.transform.localPosition);
             placedRadiuses.Add(GetBubbleRadius(placed));
         }
+
+        AddActiveBoxesToPlaced();
 
         bubble.transform.localPosition = FindBubblePosition(GetBubbleRadius(bubble));
         placedBubbleCount++;
@@ -755,6 +782,9 @@ public class GameManager : MonoBehaviour
 
             bubble.gameObject.SetActive(true);
             bubble.PlayAppear();
+
+            // Thùng gỗ hẹn hiện sau bóng này
+            ShowPendingBoxes();
 
             // Bóng cuối không cần chờ
             if (shownBubbleCount < placedBubbleCount)
@@ -896,8 +926,8 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Chống kẹt: đã đặt hết bóng mà không còn bóng nào bấm được (chỉ còn bóng đóng băng / bị khóa)
-    /// thì phá băng tất cả. Không còn băng mà vẫn kẹt (chỉ còn bóng khóa) thì mở khóa luôn.
+    /// Chống kẹt: đã đặt hết bóng mà không còn bóng nào bấm được (chỉ còn bóng đóng băng / bí ẩn / bị khóa)
+    /// thì phá băng + lộ hết bóng bí ẩn. Không còn băng / bí ẩn mà vẫn kẹt (chỉ còn bóng khóa) thì mở khóa luôn.
     /// Chìa khóa đang bay thì chờ chìa tới nơi rồi mới kiểm tra.
     /// </summary>
     void ReleaseIfNoPlayableBubble()
@@ -905,7 +935,7 @@ public class GameManager : MonoBehaviour
         if (placedBubbleCount < levelBubbleCount || activeKeyFlights > 0)
             return;
 
-        bool hasFrozenBubble = false;
+        bool hasFrozenOrMystery = false;
         bool hasLockedBubble = false;
 
         for (int i = 0; i < placedBubbleCount; i++)
@@ -917,11 +947,11 @@ public class GameManager : MonoBehaviour
             if (!bubble.IsBlocked)
                 return;
 
-            hasFrozenBubble |= bubble.IsFrozen;
+            hasFrozenOrMystery |= bubble.IsFrozen || bubble.IsMystery;
             hasLockedBubble |= bubble.IsLocked;
         }
 
-        if (!hasFrozenBubble && !hasLockedBubble)
+        if (!hasFrozenOrMystery && !hasLockedBubble)
             return;
 
         for (int i = 0; i < placedBubbleCount; i++)
@@ -930,10 +960,154 @@ public class GameManager : MonoBehaviour
             if (bubble.RemainingCat <= 0)
                 continue;
 
-            if (hasFrozenBubble)
+            if (hasFrozenOrMystery)
+            {
                 bubble.Unfreeze();
+                bubble.RevealMystery(true);
+            }
             else
                 bubble.Unlock(true);
+        }
+    }
+
+
+
+    #endregion
+
+
+    #region WOODEN BOX METHODS
+
+    /// <summary>
+    /// Chuẩn bị thùng gỗ cho level: dùng lại thùng cũ trong pool, ẩn hết, chờ tới lượt hiện.
+    /// </summary>
+    void SetUpWoodenBoxes()
+    {
+        boxShowAfter.Clear();
+        boxShowAfter.AddRange(LevelManager.Instance.WoodenBoxShowAfter);
+
+        levelBoxCount = boxShowAfter.Count;
+        shownBoxCount = 0;
+
+        if (levelBoxCount > 0 && woodenBoxPrefab == null)
+        {
+            Debug.LogError("[GameManager] Level có thùng gỗ nhưng chưa gán woodenBoxPrefab");
+            levelBoxCount = 0;
+        }
+
+        for (int i = 0; i < Mathf.Max(levelBoxCount, spawnedBoxes.Count); i++)
+        {
+            WoodenBox box = i < spawnedBoxes.Count ? spawnedBoxes[i] : CreateWoodenBox();
+            box.ResetBox();
+        }
+    }
+
+    WoodenBox CreateWoodenBox()
+    {
+        WoodenBox box = Instantiate(woodenBoxPrefab, bubbleContainer);
+        spawnedBoxes.Add(box);
+        return box;
+    }
+
+    /// <summary>
+    /// Hiện các thùng đã tới lượt (hẹn sau bóng thứ N, N <= số bóng đã hiện), đặt vào chỗ trống giữa các bóng.
+    /// </summary>
+    void ShowPendingBoxes()
+    {
+        while (shownBoxCount < levelBoxCount && boxShowAfter[shownBoxCount] <= shownBubbleCount)
+        {
+            WoodenBox box = spawnedBoxes[shownBoxCount];
+            shownBoxCount++;
+
+            placedPositions.Clear();
+            placedRadiuses.Clear();
+
+            // Tránh bóng còn mèo đã được đặt và các thùng đang có
+            for (int i = 0; i < placedBubbleCount; i++)
+            {
+                CatBubble placed = spawnedBubbles[i];
+                if (placed.RemainingCat <= 0)
+                    continue;
+
+                placedPositions.Add(placed.transform.localPosition);
+                placedRadiuses.Add(GetBubbleRadius(placed));
+            }
+
+            AddActiveBoxesToPlaced();
+
+            box.Show(FindBubblePosition(box.Radius));
+        }
+    }
+
+    // Thêm thùng đang có trên màn hình vào danh sách vật cản khi tìm chỗ đặt bóng / thùng mới
+    void AddActiveBoxesToPlaced()
+    {
+        for (int i = 0; i < shownBoxCount && i < spawnedBoxes.Count; i++)
+        {
+            WoodenBox box = spawnedBoxes[i];
+            if (!box.IsActive)
+                continue;
+
+            placedPositions.Add(box.transform.localPosition);
+            placedRadiuses.Add(box.Radius);
+        }
+    }
+
+    /// <summary>
+    /// Bóng vừa vỡ: mọi thùng gỗ gần đó nứt thêm 1 lần.
+    /// </summary>
+    void HitNearbyBoxes(CatBubble poppedBubble)
+    {
+        for (int i = 0; i < shownBoxCount && i < spawnedBoxes.Count; i++)
+        {
+            WoodenBox box = spawnedBoxes[i];
+
+            if (box.IsActive && GetBubbleBoxGap(poppedBubble, box) <= woodenBoxNeighborDistance)
+                box.Hit();
+        }
+    }
+
+    /// <summary>
+    /// Khoảng hở giữa bóng và thùng (đơn vị UI của bubbleContainer, chạm / đè nhau thì &lt;= 0).
+    /// Có collider thì đo đúng hình: hình tròn của bóng với hình chữ nhật (BoxCollider2D, kể cả khi thùng xoay).
+    /// Thiếu collider thì ước lượng bằng 2 hình tròn.
+    /// </summary>
+    float GetBubbleBoxGap(CatBubble bubble, WoodenBox box)
+    {
+        Collider2D bubbleCollider = bubble.Collider;
+        Collider2D boxCollider = box.BoxCollider;
+
+        if (bubbleCollider != null && boxCollider != null && bubbleCollider.enabled && boxCollider.enabled)
+        {
+            ColliderDistance2D distance = Physics2D.Distance(bubbleCollider, boxCollider);
+
+            if (distance.isValid)
+            {
+                // Physics2D đo theo đơn vị world, đổi sang đơn vị UI của bubbleContainer
+                float worldToLocal = bubbleContainer.lossyScale.x != 0f ? 1f / bubbleContainer.lossyScale.x : 1f;
+                return distance.distance * worldToLocal;
+            }
+        }
+
+        float centerDistance = Vector2.Distance(bubble.transform.localPosition, box.transform.localPosition);
+        return centerDistance - GetBubbleRadius(bubble) - box.Radius;
+    }
+
+    #endregion
+
+
+    #region SHUFFLING BUBBLE METHODS
+
+    /// <summary>
+    /// Mọi bóng xáo trộn đang hiện (còn mèo, không bị băng / khóa / bí ẩn che) đổi chỗ mèo bên trong.
+    /// </summary>
+    void ShuffleShufflingBubbles()
+    {
+        for (int i = 0; i < shownBubbleCount && i < spawnedBubbles.Count; i++)
+        {
+            CatBubble bubble = spawnedBubbles[i];
+
+            if (bubble.IsShuffling && !bubble.IsBlocked && bubble.RemainingCat > 1)
+                bubble.ShuffleCats();
         }
     }
 
