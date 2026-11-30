@@ -136,9 +136,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6
@@ -677,9 +677,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6
@@ -936,9 +936,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6
@@ -1100,9 +1100,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6
@@ -1300,9 +1300,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6
@@ -1464,9 +1464,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6
@@ -1628,9 +1628,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6
@@ -1792,9 +1792,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6
@@ -1956,9 +1956,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6
@@ -2120,9 +2120,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6
@@ -2324,9 +2324,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6
@@ -2563,9 +2563,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6
@@ -2802,9 +2802,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6
@@ -2966,9 +2966,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6
@@ -3130,9 +3130,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   image: {fileID: 0}
   button: {fileID: 0}
-  animator: {fileID: 0}
-  minWinkDelay: 6
-  maxWinkDelay: 10
+  minWinkDelay: 25
+  maxWinkDelay: 120
+  winkDuration: 0.15
   uprightRotateSpeed: 720
   flyDuration: 0.45
   flyEndScale: 0.6

@@ -9,10 +9,6 @@ public class Cat : MonoBehaviour
 {
     #region VARIABLES
 
-    // Tên state trong Animator Controller
-    const string IDLE_STATE = "CatIdleAnim";
-    const string WINK_STATE = "CatWinkAnim";
-
     int catID;
     bool isFlying;
     Coroutine winkCoroutine;
@@ -31,11 +27,13 @@ public class Cat : MonoBehaviour
 
     [SerializeField] Image image;
     [SerializeField] Button button;
-    [SerializeField] Animator animator;
 
     [Header("Wink")]
+    [Tooltip("Thời gian chờ ngẫu nhiên giữa 2 lần nháy mắt (giây)")]
     [SerializeField] float minWinkDelay = 6f;
     [SerializeField] float maxWinkDelay = 10f;
+    [Tooltip("Thời gian nhắm mắt mỗi lần nháy (giây)")]
+    [SerializeField] float winkDuration = 0.15f;
 
     [Header("Upright")]
     [Tooltip("Tốc độ xoay mèo về thẳng đứng (độ/giây). Mèo đã thẳng thì luôn được giữ thẳng dù bóng xoay")]
@@ -76,13 +74,8 @@ public class Cat : MonoBehaviour
         if (button == null)
             button = GetComponent<Button>();
 
-        if (animator == null)
-            animator = GetComponent<Animator>();
-
         if (button != null)
-        {
             button.onClick.AddListener(OnButtonClick);
-        }
     }
 
     private void OnEnable()
@@ -94,17 +87,12 @@ public class Cat : MonoBehaviour
         if (button != null)
             button.interactable = true;
 
-        winkCoroutine = StartCoroutine(PlayWinkAnimation());
+        StartWink();
     }
 
     private void OnDisable()
     {
-        if (winkCoroutine != null)
-        {
-            StopCoroutine(winkCoroutine);
-            winkCoroutine = null;
-        }
-
+        StopWink();
         transform.DOKill();
     }
 
@@ -134,43 +122,7 @@ public class Cat : MonoBehaviour
     public void SetUpCat(int targetCatID)
     {
         catID = targetCatID;
-
-        SetUpCatSprite();
-        SetUpCatAnimator();
-    }
-
-    /// <summary>
-    /// Gán sprite theo loại mèo (chạy được cả khi chưa có animation).
-    /// </summary>
-    void SetUpCatSprite()
-    {
-        Sprite[] sprites = GameManager.Instance.catSprites;
-
-        if (image == null || sprites == null || catID < 0 || catID >= sprites.Length)
-            return;
-
-        image.sprite = sprites[catID];
-    }
-
-    /// <summary>
-    /// Gán animator controller theo loại mèo nếu có, chưa có thì bỏ qua.
-    /// </summary>
-    void SetUpCatAnimator()
-    {
-        if (animator == null)
-            animator = GetComponent<Animator>();
-
-        if (animator == null)
-            return;
-
-        RuntimeAnimatorController[] controllers = GameManager.Instance.catAnimatorControllers;
-        bool hasController = controllers != null && catID >= 0 && catID < controllers.Length && controllers[catID] != null;
-
-        // Chưa có controller cho loại mèo này thì tắt Animator để không đè lên sprite tĩnh
-        animator.runtimeAnimatorController = hasController ? controllers[catID] : null;
-        animator.enabled = hasController;
-
-        PlayAnimation(IDLE_STATE);
+        SetEyesOpen(true);
     }
 
     /// <summary>
@@ -190,6 +142,7 @@ public class Cat : MonoBehaviour
         isFlying = false;
         isUpright = false;
         transform.localScale = originalScale;
+        SetEyesOpen(true);
     }
 
     /// <summary>
@@ -256,12 +209,9 @@ public class Cat : MonoBehaviour
 
         isFlying = true;
 
-        if (winkCoroutine != null)
-        {
-            StopCoroutine(winkCoroutine);
-            winkCoroutine = null;
-        }
-        PlayAnimation(IDLE_STATE);
+        // Đang nhắm mắt thì mở lại, bay đi không nháy nữa
+        StopWink();
+        SetEyesOpen(true);
 
         transform.SetParent(GameManager.Instance.catFlyContainer);
         flyTrail = GameManager.Instance.AttachCatTrail(transform);
@@ -295,24 +245,71 @@ public class Cat : MonoBehaviour
     #endregion
 
 
-    #region ANIMATION METHODS
+    #region WINK METHODS
 
-    bool CanPlayAnimation()
+    void StartWink()
     {
-        return animator != null && animator.enabled && animator.runtimeAnimatorController != null;
+        StopWink();
+        winkCoroutine = StartCoroutine(WinkRoutine());
     }
 
-    void PlayAnimation(string animState)
+    void StopWink()
     {
-        if (!CanPlayAnimation())
+        if (winkCoroutine == null)
             return;
 
-        int stateHash = Animator.StringToHash(animState);
-        if (!animator.HasState(0, stateHash))
-            return;
-
-        animator.Play(stateHash, 0, 0f);
+        StopCoroutine(winkCoroutine);
+        winkCoroutine = null;
     }
+
+    /// <summary>
+    /// Chờ ngẫu nhiên rồi đổi sang sprite nhắm mắt trong winkDuration giây, sau đó mở mắt lại. Lặp mãi.
+    /// </summary>
+    IEnumerator WinkRoutine()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(UnityEngine.Random.Range(minWinkDelay, maxWinkDelay));
+
+            if (isFlying)
+                yield break;
+
+            SetEyesOpen(false);
+            yield return new WaitForSeconds(winkDuration);
+            SetEyesOpen(true);
+        }
+    }
+
+    /// <summary>
+    /// Đổi sprite mở mắt (catSprites) / nhắm mắt (catWinkSprites) theo loại mèo.
+    /// Loại mèo chưa có sprite nhắm mắt thì giữ sprite mở mắt.
+    /// </summary>
+    void SetEyesOpen(bool isOpen)
+    {
+        if (image == null)
+            return;
+
+        Sprite sprite = isOpen ? null : GetSprite(GameManager.Instance.catWinkSprites);
+
+        if (sprite == null)
+            sprite = GetSprite(GameManager.Instance.catSprites);
+
+        if (sprite != null)
+            image.sprite = sprite;
+    }
+
+    Sprite GetSprite(Sprite[] sprites)
+    {
+        if (sprites == null || catID < 0 || catID >= sprites.Length)
+            return null;
+
+        return sprites[catID];
+    }
+
+    #endregion
+
+
+    #region HELPER METHODS
 
     /// <summary>
     /// Lấy vị trí world của target theo hệ tọa độ canvas của mèo.
@@ -341,34 +338,6 @@ public class Cat : MonoBehaviour
 
         canvas = canvas.rootCanvas;
         return canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-    }
-
-    IEnumerator PlayWinkAnimation()
-    {
-        while (true)
-        {
-            // Random 1 khoảng thời gian rồi chuyển idle -> nháy mắt
-            yield return new WaitForSeconds(UnityEngine.Random.Range(minWinkDelay, maxWinkDelay));
-
-            if (isFlying)
-                yield break;
-
-            // Chưa có animation thì bỏ qua lượt này, chờ lượt sau
-            if (!CanPlayAnimation())
-                continue;
-
-            PlayAnimation(WINK_STATE);
-
-            // Đợi 1 frame để Animator cập nhật sang state wink rồi mới lấy độ dài clip
-            yield return null;
-            float winkLength = CanPlayAnimation() ? animator.GetCurrentAnimatorStateInfo(0).length : 0f;
-            yield return new WaitForSeconds(winkLength);
-
-            if (isFlying)
-                yield break;
-
-            PlayAnimation(IDLE_STATE);
-        }
     }
 
     #endregion

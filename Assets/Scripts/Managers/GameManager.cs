@@ -10,15 +10,17 @@ public class GameManager : MonoBehaviour
 
     public static GameManager Instance;
 
-    public RuntimeAnimatorController[] catAnimatorControllers;
-
     public CatBed[] catBeds;
 
     public CatTray catTray;
 
     public RectTransform catFlyContainer;
 
+    [Tooltip("Sprite mèo mở mắt, index = ID loại mèo")]
     public Sprite[] catSprites;
+
+    [Tooltip("Sprite mèo nhắm mắt (nháy mắt), cùng thứ tự với catSprites. Loại nào để trống thì không nháy")]
+    public Sprite[] catWinkSprites;
 
     [Header("Bubble")]
     [SerializeField] GameObject catBubblePrefab;
