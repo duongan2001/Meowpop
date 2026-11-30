@@ -160,10 +160,10 @@ RectTransform:
   - {fileID: 1919891430}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 152.51923}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 168.75, y: 0}
+  m_SizeDelta: {x: 257.5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8076139
 MonoBehaviour:
@@ -1003,13 +1003,13 @@ MonoBehaviour:
   - type: 0
     unlockLevel: 4
     title: Frozen Bubble
-    description: 
+    description: Pick cats next to the frozen bubble to break the ice
     icon: {fileID: 21300000, guid: 62f3083ffd1e08f469e83cef6d1cff2b, type: 3}
   - type: 1
     unlockLevel: 9
     title: Locked Bubble
-    description: 
-    icon: {fileID: 0}
+    description: Clear the bubble with the key to unlock the locked bubble
+    icon: {fileID: 21300000, guid: 331f8899a4b2b6f4c8e0e8312140d1ec, type: 3}
   newChallengePanel: {fileID: 2069413134}
 --- !u!1 &52371092
 GameObject:
@@ -5915,10 +5915,10 @@ RectTransform:
   - {fileID: 1238068828}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 152.51923}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 703.75, y: 0}
+  m_SizeDelta: {x: 257.5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &347683247
 MonoBehaviour:
@@ -14475,10 +14475,10 @@ RectTransform:
   - {fileID: 1613894423}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 152.51923}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 436.25, y: 0}
+  m_SizeDelta: {x: 257.5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1015292448
 MonoBehaviour:
@@ -16106,7 +16106,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1124160484
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16178,7 +16178,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 1
+          m_IntArgument: 9
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -16419,6 +16419,8 @@ MonoBehaviour:
   uprightBubbleCount: 30
   maxActiveBubbles: 30
   frozenNeighborDistance: 60
+  keyPopDuration: 0.15
+  keyFlyDuration: 0.5
   catTrailVfxPrefab: {fileID: 19811078, guid: 6ee44458d5aba73429f4786b52c6f3d4, type: 3}
   levelText: {fileID: 1286588169}
   victoryPanel: {fileID: 1157007468}
@@ -19293,7 +19295,7 @@ MonoBehaviour:
     m_Font: {fileID: 12800000, guid: ef7d38d2a3dd65c47a18eaeb759ed6f2, type: 3}
     m_FontSize: 57
     m_FontStyle: 0
-    m_BestFit: 0
+    m_BestFit: 1
     m_MinSize: 4
     m_MaxSize: 63
     m_Alignment: 4
@@ -19302,7 +19304,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Challenge Des
+  m_Text: 
 --- !u!222 &1351167046
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -21133,10 +21135,10 @@ RectTransform:
   - {fileID: 2144054587}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 152.51923}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 971.25, y: 0}
+  m_SizeDelta: {x: 257.5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1508016004
 MonoBehaviour:
@@ -23956,18 +23958,6 @@ PrefabInstance:
       value: SparkleExplosionYellow
       objectReference: {fileID: 0}
     - target: {fileID: 4467409991048568, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 300
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467409991048568, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 300
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467409991048568, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 300
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467409991048568, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -24006,74 +23996,6 @@ PrefabInstance:
     - target: {fileID: 4467409991048568, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4467409991048568, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 82663085517725542, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 198047574560339528, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: playOnAwake
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 198116332576827032, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: playOnAwake
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 198360418936956786, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: playOnAwake
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 198378895854164210, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: playOnAwake
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 198835997679715566, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: playOnAwake
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 199129290115673994, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 199129290115673994, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_SortingLayerID
-      value: 1289020393
-      objectReference: {fileID: 0}
-    - target: {fileID: 199452286821932348, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 199452286821932348, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_SortingLayerID
-      value: 1289020393
-      objectReference: {fileID: 0}
-    - target: {fileID: 199641695163301554, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 199641695163301554, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_SortingLayerID
-      value: 1289020393
-      objectReference: {fileID: 0}
-    - target: {fileID: 199641901152344226, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 199641901152344226, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_SortingLayerID
-      value: 1289020393
-      objectReference: {fileID: 0}
-    - target: {fileID: 199687695193678144, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_SortingLayer
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 199687695193678144, guid: 70d6dfe08ec8a1447b4822e95e56918e, type: 3}
-      propertyPath: m_SortingLayerID
-      value: 1289020393
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26641,6 +26563,7 @@ MonoBehaviour:
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
+    lockedBubbleOrders: []
   - level: 2
     totalCatCount: 87
     catTypeCount: 10
@@ -26649,6 +26572,7 @@ MonoBehaviour:
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
+    lockedBubbleOrders: []
   - level: 3
     totalCatCount: 96
     catTypeCount: 10
@@ -26657,6 +26581,7 @@ MonoBehaviour:
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
+    lockedBubbleOrders: []
   - level: 4
     totalCatCount: 123
     catTypeCount: 12
@@ -26665,6 +26590,7 @@ MonoBehaviour:
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
+    lockedBubbleOrders: []
   - level: 5
     totalCatCount: 117
     catTypeCount: 12
@@ -26673,6 +26599,7 @@ MonoBehaviour:
     frozenBubbleCount: 3
     frozenBubbleOrders: 010000000f0000001e000000
     lockedBubbleCount: 0
+    lockedBubbleOrders: []
   - level: 6
     totalCatCount: 126
     catTypeCount: 12
@@ -26681,6 +26608,7 @@ MonoBehaviour:
     frozenBubbleCount: 4
     frozenBubbleOrders: 010000000a000000190000001e000000
     lockedBubbleCount: 0
+    lockedBubbleOrders: []
   - level: 7
     totalCatCount: 102
     catTypeCount: 12
@@ -26689,6 +26617,7 @@ MonoBehaviour:
     frozenBubbleCount: 2
     frozenBubbleOrders: 0100000014000000
     lockedBubbleCount: 0
+    lockedBubbleOrders: []
   - level: 8
     totalCatCount: 132
     catTypeCount: 14
@@ -26697,6 +26626,18 @@ MonoBehaviour:
     frozenBubbleCount: 3
     frozenBubbleOrders: 0a000000140000001e000000
     lockedBubbleCount: 0
+    lockedBubbleOrders: []
+  - level: 9
+    totalCatCount: 162
+    catTypeCount: 16
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders:
+    - keyOrder: 5
+      lockOrder: 1
 --- !u!1 &1910299212
 GameObject:
   m_ObjectHideFlags: 0
@@ -28399,7 +28340,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1981484897
 RectTransform:
   m_ObjectHideFlags: 0

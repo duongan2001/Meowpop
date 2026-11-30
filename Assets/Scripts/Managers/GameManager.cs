@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -36,6 +37,12 @@ public class GameManager : MonoBehaviour
     [Tooltip("Bóng đóng băng: khoảng hở tối đa giữa 2 viền bóng để tính là \"bên cạnh\" (bấm mèo ở bóng bên cạnh thì phá băng)")]
     [SerializeField] float frozenNeighborDistance = 60f;
 
+    [Header("Locked Bubble")]
+    [Tooltip("Chìa khóa nảy to lên trước khi bay")]
+    [SerializeField] float keyPopDuration = 0.15f;
+    [Tooltip("Thời gian chìa khóa bay từ bóng chìa tới ổ khóa")]
+    [SerializeField] float keyFlyDuration = 0.5f;
+
     [Header("VFX")]
     [Tooltip("SparkleTrail - vệt sáng đi theo mèo khi bay (Simulation Space của các ParticleSystem nên để World)")]
     [SerializeField] ParticleSystem catTrailVfxPrefab;
@@ -68,10 +75,12 @@ public class GameManager : MonoBehaviour
     readonly List<Vector2> placedPositions = new List<Vector2>();
     readonly List<float> placedRadiuses = new List<float>();
     readonly List<ParticleSystem> catTrailPool = new List<ParticleSystem>();
+    readonly List<Image> keyFlyPool = new List<Image>();
 
     int levelBubbleCount;       // số bóng của level hiện tại (bóng thừa của level trước nằm sau trong pool)
     int placedBubbleCount;      // số bóng (theo thứ tự sinh) đã được chọn vị trí, chờ hoặc đã hiện
     int shownBubbleCount;       // số bóng đã hiện lên màn hình
+    int activeKeyFlights;       // số chìa khóa đang bay tới ổ khóa
 
     #endregion
 
@@ -265,11 +274,15 @@ public class GameManager : MonoBehaviour
         if (PowerUpManager.Instance != null && PowerUpManager.Instance.IsBusy)
             return;
 
-        // Bóng đang đóng băng thì không bấm được, lớp băng rung nhẹ
+        // Bóng đang đóng băng / bị khóa thì không bấm được, lớp băng / ổ khóa rung nhẹ
         CatBubble sourceBubble = cat.Bubble;
-        if (sourceBubble != null && sourceBubble.IsFrozen)
+        if (sourceBubble != null && sourceBubble.IsBlocked)
         {
-            sourceBubble.PlayFrozenShake();
+            if (sourceBubble.IsFrozen)
+                sourceBubble.PlayFrozenShake();
+            else
+                sourceBubble.PlayLockedShake();
+
             return;
         }
 
@@ -583,6 +596,9 @@ public class GameManager : MonoBehaviour
             spawnCoroutine = null;
         }
 
+        // Chìa khóa của level cũ đang bay dở thì dừng
+        StopKeyFlights();
+
         IReadOnlyList<int[]> bubbleCatIDs = LevelManager.Instance.BubbleCatIDs;
         levelBubbleCount = bubbleCatIDs.Count;
         placedBubbleCount = 0;
@@ -594,6 +610,9 @@ public class GameManager : MonoBehaviour
             CatBubble bubble = GetBubble(i);
             bubble.SetUpCatBubble(bubbleCatIDs[i]);
             bubble.SetFrozen(LevelManager.Instance.IsBubbleFrozen(i));
+
+            BubbleLockType lockType = LevelManager.Instance.GetBubbleLockType(i, out int pairId);
+            bubble.SetLockType(lockType, pairId);
 
             // Ẩn đi, chờ tới lượt mới hiện
             bubble.gameObject.SetActive(false);
@@ -644,13 +663,17 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// CatBubble gọi khi vỡ: còn bóng chờ và chưa đủ maxActiveBubbles bóng trên màn hình thì bật thêm.
+    /// CatBubble gọi khi vỡ: bóng chìa khóa thì mở bóng khóa cùng cặp,
+    /// còn bóng chờ và chưa đủ maxActiveBubbles bóng trên màn hình thì bật thêm.
     /// </summary>
     void OnBubblePopped(CatBubble poppedBubble)
     {
         int index = spawnedBubbles.IndexOf(poppedBubble);
         if (index < 0 || index >= levelBubbleCount)
             return;
+
+        if (poppedBubble.IsKey)
+            UseKey(poppedBubble);
 
         bool hasNewBubble = false;
 
@@ -667,7 +690,7 @@ public class GameManager : MonoBehaviour
             StartShowBubbles();
         }
 
-        UnfreezeIfOnlyFrozenLeft();
+        ReleaseIfNoPlayableBubble();
     }
 
     /// <summary>
@@ -871,15 +894,17 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Chống kẹt: đã đặt hết bóng mà bóng còn mèo đều đóng băng (không còn bóng nào để bấm phá băng)
-    /// thì phá băng tất cả.
+    /// Chống kẹt: đã đặt hết bóng mà không còn bóng nào bấm được (chỉ còn bóng đóng băng / bị khóa)
+    /// thì phá băng tất cả. Không còn băng mà vẫn kẹt (chỉ còn bóng khóa) thì mở khóa luôn.
+    /// Chìa khóa đang bay thì chờ chìa tới nơi rồi mới kiểm tra.
     /// </summary>
-    void UnfreezeIfOnlyFrozenLeft()
+    void ReleaseIfNoPlayableBubble()
     {
-        if (placedBubbleCount < levelBubbleCount)
+        if (placedBubbleCount < levelBubbleCount || activeKeyFlights > 0)
             return;
 
         bool hasFrozenBubble = false;
+        bool hasLockedBubble = false;
 
         for (int i = 0; i < placedBubbleCount; i++)
         {
@@ -887,20 +912,149 @@ public class GameManager : MonoBehaviour
             if (bubble.RemainingCat <= 0)
                 continue;
 
-            if (!bubble.IsFrozen)
+            if (!bubble.IsBlocked)
                 return;
 
-            hasFrozenBubble = true;
+            hasFrozenBubble |= bubble.IsFrozen;
+            hasLockedBubble |= bubble.IsLocked;
         }
 
-        if (!hasFrozenBubble)
+        if (!hasFrozenBubble && !hasLockedBubble)
             return;
 
         for (int i = 0; i < placedBubbleCount; i++)
         {
-            if (spawnedBubbles[i].RemainingCat > 0)
-                spawnedBubbles[i].Unfreeze();
+            CatBubble bubble = spawnedBubbles[i];
+            if (bubble.RemainingCat <= 0)
+                continue;
+
+            if (hasFrozenBubble)
+                bubble.Unfreeze();
+            else
+                bubble.Unlock(true);
         }
+    }
+
+    #endregion
+
+
+    #region LOCKED BUBBLE METHODS
+
+    /// <summary>
+    /// Bóng chìa khóa vừa vỡ: chìa khóa nảy lên rồi bay tới ổ khóa của bóng khóa cùng cặp, tới nơi thì mở khóa.
+    /// Bóng khóa chưa hiện trên màn hình thì mở luôn không cần hiệu ứng.
+    /// </summary>
+    void UseKey(CatBubble keyBubble)
+    {
+        CatBubble lockedBubble = FindLockedBubble(keyBubble.LockPairId);
+        if (lockedBubble == null)
+            return;
+
+        int lockedIndex = spawnedBubbles.IndexOf(lockedBubble);
+        bool isLockVisible = lockedIndex < shownBubbleCount && lockedBubble.gameObject.activeInHierarchy;
+        Image keyImage = keyBubble.KeyImage;
+
+        if (!isLockVisible || keyImage == null || catFlyContainer == null)
+        {
+            lockedBubble.Unlock(isLockVisible);
+            return;
+        }
+
+        // Bản sao chìa khóa bay trên cùng, đúng vị trí + kích thước chìa trên bóng
+        Image flyKey = GetKeyFlyImage();
+        RectTransform flyRect = flyKey.rectTransform;
+        RectTransform keyRect = keyImage.rectTransform;
+
+        flyKey.sprite = keyImage.sprite;
+        flyKey.color = keyImage.color;
+        flyKey.material = keyImage.material;
+        flyKey.preserveAspect = keyImage.preserveAspect;
+
+        float scaleRatio = keyRect.lossyScale.x / catFlyContainer.lossyScale.x;
+        flyRect.sizeDelta = keyRect.rect.size * scaleRatio;
+        flyRect.position = keyRect.TransformPoint(keyRect.rect.center);
+        flyRect.rotation = Quaternion.identity;
+        flyRect.localScale = Vector3.one;
+        flyRect.SetAsLastSibling();
+
+        keyBubble.HideKeyImage();
+        activeKeyFlights++;
+
+        Vector3 startPos = flyRect.position;
+
+        Sequence keySeq = DOTween.Sequence().SetTarget(flyRect);
+
+        // Nảy to lên
+        keySeq.Append(flyRect.DOScale(Vector3.one * 1.3f, keyPopDuration).SetEase(Ease.OutBack));
+
+        // Bay tới ổ khóa (tính lại đích mỗi frame phòng bóng khóa bị di chuyển), xoay 1 vòng, thu về kích thước cũ
+        keySeq.Append(DOTween.To(() => 0f,
+                t => flyRect.position = Vector3.LerpUnclamped(startPos, lockedBubble.LockWorldPosition, t),
+                1f, keyFlyDuration)
+            .SetEase(Ease.InOutSine));
+        keySeq.Join(flyRect.DOScale(Vector3.one, keyFlyDuration).SetEase(Ease.InQuad));
+        keySeq.Join(flyRect.DORotate(new Vector3(0f, 0f, -360f), keyFlyDuration, RotateMode.FastBeyond360).SetEase(Ease.InOutSine));
+
+        keySeq.OnComplete(() =>
+        {
+            flyKey.gameObject.SetActive(false);
+            activeKeyFlights = Mathf.Max(0, activeKeyFlights - 1);
+
+            lockedBubble.Unlock(true);
+            ReleaseIfNoPlayableBubble();
+        });
+    }
+
+    CatBubble FindLockedBubble(int pairId)
+    {
+        for (int i = 0; i < levelBubbleCount; i++)
+        {
+            CatBubble bubble = spawnedBubbles[i];
+
+            if (bubble.IsLocked && bubble.LockPairId == pairId)
+                return bubble;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Ảnh chìa khóa bay: tạo "sạch" (chỉ RectTransform + Image) trong catFlyContainer, dùng lại qua pool.
+    /// </summary>
+    Image GetKeyFlyImage()
+    {
+        foreach (Image pooledKey in keyFlyPool)
+        {
+            if (!pooledKey.gameObject.activeSelf)
+            {
+                pooledKey.gameObject.SetActive(true);
+                return pooledKey;
+            }
+        }
+
+        GameObject keyObject = new GameObject("Key Fly Image", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        keyObject.layer = catFlyContainer.gameObject.layer;
+
+        RectTransform rect = (RectTransform)keyObject.transform;
+        rect.SetParent(catFlyContainer, false);
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+
+        Image keyImage = keyObject.GetComponent<Image>();
+        keyImage.raycastTarget = false;
+
+        keyFlyPool.Add(keyImage);
+        return keyImage;
+    }
+
+    void StopKeyFlights()
+    {
+        foreach (Image flyKey in keyFlyPool)
+        {
+            flyKey.rectTransform.DOKill();
+            flyKey.gameObject.SetActive(false);
+        }
+
+        activeKeyFlights = 0;
     }
 
     #endregion
@@ -924,8 +1078,8 @@ public class GameManager : MonoBehaviour
         {
             CatBubble bubble = spawnedBubbles[i];
 
-            // Bóng đã vỡ, chưa hiện lên màn hình hoặc đang đóng băng thì bỏ qua
-            if (bubble.RemainingCat <= 0 || bubble.Cats == null || !bubble.gameObject.activeInHierarchy || bubble.IsFrozen)
+            // Bóng đã vỡ, chưa hiện lên màn hình, đang đóng băng hoặc bị khóa thì bỏ qua
+            if (bubble.RemainingCat <= 0 || bubble.Cats == null || !bubble.gameObject.activeInHierarchy || bubble.IsBlocked)
                 continue;
 
             checkedBubbles++;
@@ -1013,8 +1167,8 @@ public class GameManager : MonoBehaviour
         {
             CatBubble bubble = spawnedBubbles[i];
 
-            // Bóng đã vỡ / đang đóng băng (chưa lấy được mèo) thì bỏ qua, không tính vào 20 bóng
-            if (bubble.RemainingCat <= 0 || bubble.Cats == null || bubble.IsFrozen)
+            // Bóng đã vỡ / đang đóng băng / bị khóa (chưa lấy được mèo) thì bỏ qua, không tính vào 20 bóng
+            if (bubble.RemainingCat <= 0 || bubble.Cats == null || bubble.IsBlocked)
                 continue;
 
             checkedBubbles++;

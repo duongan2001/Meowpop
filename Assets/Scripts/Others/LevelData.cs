@@ -11,6 +11,7 @@ public class LevelData
     public const int MIN_CAT_IN_BUBBLE = 1;
     public const int MAX_CAT_IN_BUBBLE = 5;
     public const int FROZEN_BUBBLE_CAT_COUNT = 5;   // bóng đóng băng luôn chứa đủ 5 mèo
+    public const int LOCK_BUBBLE_CAT_COUNT = 5;     // bóng khóa và bóng chứa chìa khóa luôn chứa đủ 5 mèo
 
     [Tooltip("Số thứ tự level")]
     [Min(1)] public int level = 1;
@@ -36,8 +37,11 @@ public class LevelData
     [Tooltip("Tự đặt thứ tự sinh của bóng đóng băng (bắt đầu từ 1, VD: 3, 10 = bóng thứ 3 và thứ 10). Để trống thì dùng frozenBubbleCount + vị trí ngẫu nhiên")]
     public int[] frozenBubbleOrders;
 
-    [Tooltip("Số lượng bóng bị khóa (mỗi bóng khóa đi kèm 1 chìa khóa)")]
+    [Tooltip("Số cặp bóng khóa + bóng chứa chìa khóa (mỗi bóng luôn 5 mèo), vị trí ngẫu nhiên, chìa luôn sinh trước khóa. Bỏ qua nếu đã điền lockedBubbleOrders")]
     [Min(0)] public int lockedBubbleCount;
+
+    [Tooltip("Tự đặt thứ tự sinh của từng cặp (bắt đầu từ 1): keyOrder = bóng chìa khóa, lockOrder = bóng bị khóa. Để trống thì dùng lockedBubbleCount + vị trí ngẫu nhiên")]
+    public LockedBubblePair[] lockedBubbleOrders;
 
     #endregion
 
@@ -48,8 +52,15 @@ public class LevelData
     public bool HasCustomFrozenOrders => frozenBubbleOrders != null && frozenBubbleOrders.Length > 0;
     public int FrozenBubbleTotal => HasCustomFrozenOrders ? frozenBubbleOrders.Length : frozenBubbleCount;
 
-    // Mỗi bóng khóa có 1 chìa khóa tương ứng
-    public int KeyCount => lockedBubbleCount;
+    // Có điền thứ tự sinh thì số cặp khóa - chìa = số phần tử, không thì dùng lockedBubbleCount
+    public bool HasCustomLockedOrders => lockedBubbleOrders != null && lockedBubbleOrders.Length > 0;
+    public int LockedPairTotal => HasCustomLockedOrders ? lockedBubbleOrders.Length : lockedBubbleCount;
+
+    // Mỗi bóng khóa có 1 bóng chìa khóa tương ứng
+    public int KeyCount => LockedPairTotal;
+
+    // Số mèo lấy trước cho các bóng đặc biệt (đóng băng, khóa, chìa khóa)
+    public int SpecialCatCount => FrozenBubbleTotal * FROZEN_BUBBLE_CAT_COUNT + LockedPairTotal * 2 * LOCK_BUBBLE_CAT_COUNT;
 
     // Số bóng ít nhất / nhiều nhất có thể tạo ra từ tổng số mèo
     public int MinBubbleCount => Mathf.CeilToInt((float)totalCatCount / maxCatInBubble);
@@ -96,41 +107,65 @@ public class LevelData
             return false;
         }
 
-        if (FrozenBubbleTotal + lockedBubbleCount > MinBubbleCount)
-        {
-            error = $"Level {level}: số bóng đóng băng + bóng khóa ({FrozenBubbleTotal + lockedBubbleCount}) có thể vượt quá số bóng tạo ra (tối thiểu {MinBubbleCount})";
-            return false;
-        }
+        // Thứ tự sinh tự đặt (băng + khóa + chìa) phải từ 1 trở lên và không được trùng nhau
+        System.Collections.Generic.HashSet<int> usedOrders = new System.Collections.Generic.HashSet<int>();
 
         if (HasCustomFrozenOrders)
         {
             foreach (int order in frozenBubbleOrders)
             {
-                if (order < 1)
-                {
-                    error = $"Level {level}: thứ tự sinh bóng đóng băng phải từ 1 trở lên (đang có {order})";
+                if (!CheckOrder(order, "bóng đóng băng", usedOrders, out error))
                     return false;
-                }
-            }
-
-            if (new System.Collections.Generic.HashSet<int>(frozenBubbleOrders).Count != frozenBubbleOrders.Length)
-            {
-                error = $"Level {level}: frozenBubbleOrders bị trùng thứ tự";
-                return false;
             }
         }
 
-        // Bóng đóng băng lấy trước 5 mèo / bóng, phần còn lại vẫn phải chia được theo min-max
-        int restCatCount = totalCatCount - FrozenBubbleTotal * FROZEN_BUBBLE_CAT_COUNT;
+        if (HasCustomLockedOrders)
+        {
+            for (int i = 0; i < lockedBubbleOrders.Length; i++)
+            {
+                LockedBubblePair pair = lockedBubbleOrders[i];
+
+                if (pair == null)
+                {
+                    error = $"Level {level}: lockedBubbleOrders phần tử {i} đang trống";
+                    return false;
+                }
+
+                if (!CheckOrder(pair.keyOrder, $"bóng chìa khóa (cặp {i})", usedOrders, out error) ||
+                    !CheckOrder(pair.lockOrder, $"bóng khóa (cặp {i})", usedOrders, out error))
+                    return false;
+            }
+        }
+
+        // Bóng đặc biệt (đóng băng / khóa / chìa khóa) lấy trước 5 mèo / bóng, phần còn lại vẫn phải chia được theo min-max
+        int restCatCount = totalCatCount - SpecialCatCount;
         if (restCatCount < 0)
         {
-            error = $"Level {level}: {FrozenBubbleTotal} bóng đóng băng cần {FrozenBubbleTotal * FROZEN_BUBBLE_CAT_COUNT} mèo, level chỉ có {totalCatCount}";
+            error = $"Level {level}: {FrozenBubbleTotal} bóng đóng băng + {LockedPairTotal} cặp bóng khóa / chìa khóa cần {SpecialCatCount} mèo, level chỉ có {totalCatCount}";
             return false;
         }
 
         if (restCatCount > 0 && Mathf.CeilToInt((float)restCatCount / maxCatInBubble) * minCatInBubble > restCatCount)
         {
-            error = $"Level {level}: sau khi lấy mèo cho bóng đóng băng còn {restCatCount} mèo, không chia được thành bóng {minCatInBubble}-{maxCatInBubble} mèo";
+            error = $"Level {level}: sau khi lấy mèo cho bóng đặc biệt còn {restCatCount} mèo, không chia được thành bóng {minCatInBubble}-{maxCatInBubble} mèo";
+            return false;
+        }
+
+        error = null;
+        return true;
+    }
+
+    bool CheckOrder(int order, string bubbleName, System.Collections.Generic.HashSet<int> usedOrders, out string error)
+    {
+        if (order < 1)
+        {
+            error = $"Level {level}: thứ tự sinh {bubbleName} phải từ 1 trở lên (đang có {order})";
+            return false;
+        }
+
+        if (!usedOrders.Add(order))
+        {
+            error = $"Level {level}: thứ tự sinh {order} bị trùng ({bubbleName})";
             return false;
         }
 
@@ -139,4 +174,18 @@ public class LevelData
     }
 
     #endregion
+}
+
+
+/// <summary>
+/// Thứ tự sinh của 1 cặp bóng chìa khóa + bóng bị khóa (bắt đầu từ 1).
+/// </summary>
+[Serializable]
+public class LockedBubblePair
+{
+    [Tooltip("Thứ tự sinh của bóng chứa chìa khóa")]
+    [Min(1)] public int keyOrder = 1;
+
+    [Tooltip("Thứ tự sinh của bóng bị khóa")]
+    [Min(1)] public int lockOrder = 2;
 }

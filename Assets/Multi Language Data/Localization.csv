@@ -33,6 +33,8 @@ newpowerup.title,New Power Up,Vật phẩm mới,Power Up Baru,พาวเว�
 ,,,,,,,,,,,
 # NEW CHALLENGE,,,,,,,,,,,
 newchallenge.title,New Challenge,Thử thách mới,Tantangan Baru,ความท้าทายใหม่,새로운 도전,新しいチャレンジ,新挑战,Nouveau défi,Novo desafio,Nuevo desafío,Новое испытание
+challenge.FrozenBubble.description,Pick cats next to the frozen bubble to break the ice,Chọn những chú mèo bên cạnh bong bóng đóng băng để phá vỡ lớp băng.,Pilih kucing di sebelah gelembung beku untuk memecahkan kebekuan.,เลือกแมวที่อยู่ข้างๆ ฟองน้ำแข็งเพื่อทำลายกำแพงน้ำแข็ง,얼어붙은 거품 옆에 있는 고양이를 골라 얼음을 깨세요.,凍った泡の隣にいる猫を選んで氷を割る,选择冰冻泡泡旁边的猫来打破冰块,Choisissez des chats près de la bulle gelée pour briser la glace.,Escolha gatos próximos à bolha congelada para quebrar o gelo.,Escoge gatos junto a la burbuja congelada para romper el hielo.,"Выберите кошек рядом с замерзшим пузырем, чтобы растопить лед."
+challenge.LockedBubble.description,Clear the bubble with the key to unlock the locked bubble,"Dùng chìa khóa để làm sạch bong bóng, sau đó mở khóa bong bóng bị khóa.",Singkirkan gelembung dengan kunci untuk membuka gelembung yang terkunci.,ใช้กุญแจเคลียร์ฟองอากาศเพื่อปลดล็อกฟองอากาศที่ถูกล็อกไว้,열쇠로 말풍선을 제거하여 잠긴 말풍선을 잠금 해제하세요.,鍵を使ってバブルを消して、ロックされたバブルのロックを解除します。,用钥匙清除气泡即可解锁气泡,Effacez la bulle avec la clé pour déverrouiller la bulle verrouillée.,Use a chave para eliminar a bolha e destrancar a bolha bloqueada.,Borra la burbuja con la llave para desbloquear la burbuja bloqueada.,"Удалите пузырь с помощью ключа, чтобы разблокировать заблокированный пузырь."
 ,,,,,,,,,,,
 # POWER-UPS (key = powerup.<PowerUpType>.title / .description),,,,,,,,,,,
 powerup.FillBed.title,Magic Wand,Đũa Thần,Tongkat Ajaib,ไม้กายสิทธิ์,마법 지팡이,魔法のステッキ,魔法棒,Baguette magique,Varinha mágica,Varita mágica,Волшебная палочка

@@ -20,6 +20,8 @@ public class LevelManager : MonoBehaviour
     List<int> allCats = new List<int>();               // toàn bộ mèo của level (đã trộn)
     List<int[]> bubbleCatIDs = new List<int[]>();      // mèo trong từng bóng
     readonly HashSet<int> frozenBubbleIndexes = new HashSet<int>();   // index các bóng bị đóng băng
+    readonly Dictionary<int, int> lockedBubblePairs = new Dictionary<int, int>();  // index bóng khóa -> id cặp
+    readonly Dictionary<int, int> keyBubblePairs = new Dictionary<int, int>();     // index bóng chìa khóa -> id cặp
 
     #endregion
 
@@ -32,6 +34,21 @@ public class LevelManager : MonoBehaviour
     public IReadOnlyList<int[]> BubbleCatIDs => bubbleCatIDs;
 
     public bool IsBubbleFrozen(int bubbleIndex) => frozenBubbleIndexes.Contains(bubbleIndex);
+
+    /// <summary>
+    /// Bóng là bóng khóa / bóng chìa khóa / bóng thường. pairId: id cặp khóa - chìa (bóng thường = -1).
+    /// </summary>
+    public BubbleLockType GetBubbleLockType(int bubbleIndex, out int pairId)
+    {
+        if (lockedBubblePairs.TryGetValue(bubbleIndex, out pairId))
+            return BubbleLockType.Locked;
+
+        if (keyBubblePairs.TryGetValue(bubbleIndex, out pairId))
+            return BubbleLockType.Key;
+
+        pairId = -1;
+        return BubbleLockType.None;
+    }
 
     #endregion
 
@@ -173,23 +190,20 @@ public class LevelManager : MonoBehaviour
 
     /// <summary>
     /// Chia mèo vào các bóng, mỗi bóng có từ minCatInBubble đến maxCatInBubble con.
-    /// Bóng đóng băng (luôn 5 mèo) được lấy trước, sau đó chèn vào vị trí ngẫu nhiên.
+    /// Bóng đặc biệt (đóng băng, khóa, chìa khóa - luôn 5 mèo) được lấy trước rồi chèn vào thứ tự sinh.
     /// </summary>
     void SplitCatsIntoBubbles()
     {
         bubbleCatIDs.Clear();
         frozenBubbleIndexes.Clear();
+        lockedBubblePairs.Clear();
+        keyBubblePairs.Clear();
 
-        // 1. Lấy trước mèo cho các bóng đóng băng
-        int frozenTotal = currentLevel.FrozenBubbleTotal;
-        List<int[]> frozenBubbles = new List<int[]>(frozenTotal);
+        // 1. Lấy trước mèo cho các bóng đặc biệt
         int startIndex = 0;
-
-        for (int i = 0; i < frozenTotal; i++)
-        {
-            frozenBubbles.Add(allCats.GetRange(startIndex, LevelData.FROZEN_BUBBLE_CAT_COUNT).ToArray());
-            startIndex += LevelData.FROZEN_BUBBLE_CAT_COUNT;
-        }
+        List<int[]> frozenBubbles = TakeSpecialBubbles(currentLevel.FrozenBubbleTotal, LevelData.FROZEN_BUBBLE_CAT_COUNT, ref startIndex);
+        List<int[]> lockedBubbles = TakeSpecialBubbles(currentLevel.LockedPairTotal, LevelData.LOCK_BUBBLE_CAT_COUNT, ref startIndex);
+        List<int[]> keyBubbles = TakeSpecialBubbles(currentLevel.LockedPairTotal, LevelData.LOCK_BUBBLE_CAT_COUNT, ref startIndex);
 
         // 2. Chia phần còn lại thành bóng thường
         // Min phải >= 1, nếu không size = 0 sẽ lặp vô hạn
@@ -219,43 +233,107 @@ public class LevelManager : MonoBehaviour
             remaining -= size;
         }
 
-        // 3. Chèn bóng đóng băng vào thứ tự sinh: theo frozenBubbleOrders nếu có, không thì ngẫu nhiên
-        if (currentLevel.HasCustomFrozenOrders)
-            InsertFrozenBubblesByOrder(frozenBubbles);
-        else
+        // 3. Bóng đặc biệt KHÔNG tự đặt thứ tự: chèn ngẫu nhiên trước
+        if (!currentLevel.HasCustomLockedOrders)
+        {
+            // Chìa khóa luôn đứng trước bóng khóa của nó
+            for (int i = 0; i < lockedBubbles.Count; i++)
+            {
+                int lockIndex = Random.Range(Mathf.Min(1, bubbleCatIDs.Count), bubbleCatIDs.Count + 1);
+                bubbleCatIDs.Insert(lockIndex, lockedBubbles[i]);
+
+                // Chèn chìa vào trước bóng khóa (bóng khóa bị đẩy lùi 1 vị trí)
+                bubbleCatIDs.Insert(Random.Range(0, lockIndex + 1), keyBubbles[i]);
+            }
+        }
+
+        if (!currentLevel.HasCustomFrozenOrders)
         {
             foreach (int[] frozenBubble in frozenBubbles)
                 bubbleCatIDs.Insert(Random.Range(0, bubbleCatIDs.Count + 1), frozenBubble);
         }
 
+        // 4. Bóng đặc biệt CÓ tự đặt thứ tự (băng / khóa / chìa): gom lại rồi chèn đúng thứ tự sinh
+        InsertCustomOrderBubbles(frozenBubbles, lockedBubbles, keyBubbles);
+
+        // 5. Ghi lại index của từng loại bóng đặc biệt (so sánh theo tham chiếu mảng)
         for (int i = 0; i < bubbleCatIDs.Count; i++)
         {
-            if (frozenBubbles.Contains(bubbleCatIDs[i]))
+            int[] bubble = bubbleCatIDs[i];
+
+            if (frozenBubbles.Contains(bubble))
+            {
                 frozenBubbleIndexes.Add(i);
+                continue;
+            }
+
+            int pairId = lockedBubbles.IndexOf(bubble);
+            if (pairId >= 0)
+            {
+                lockedBubblePairs[i] = pairId;
+                continue;
+            }
+
+            pairId = keyBubbles.IndexOf(bubble);
+            if (pairId >= 0)
+                keyBubblePairs[i] = pairId;
         }
     }
 
     /// <summary>
-    /// Đặt bóng đóng băng đúng thứ tự sinh đã điền (bắt đầu từ 1).
-    /// Chèn theo thứ tự tăng dần để vị trí của bóng chèn trước không bị lệch.
+    /// Lấy count bóng, mỗi bóng catCount mèo, từ đầu danh sách mèo đã trộn.
+    /// </summary>
+    List<int[]> TakeSpecialBubbles(int count, int catCount, ref int startIndex)
+    {
+        List<int[]> bubbles = new List<int[]>(count);
+
+        for (int i = 0; i < count; i++)
+        {
+            bubbles.Add(allCats.GetRange(startIndex, catCount).ToArray());
+            startIndex += catCount;
+        }
+
+        return bubbles;
+    }
+
+    /// <summary>
+    /// Đặt các bóng đặc biệt có thứ tự tự điền (frozenBubbleOrders, lockedBubbleOrders) đúng thứ tự sinh (bắt đầu từ 1).
+    /// Gom chung rồi chèn theo thứ tự tăng dần để vị trí của bóng chèn trước không bị lệch.
     /// Thứ tự vượt quá tổng số bóng thì đặt cuối cùng.
     /// </summary>
-    void InsertFrozenBubblesByOrder(List<int[]> frozenBubbles)
+    void InsertCustomOrderBubbles(List<int[]> frozenBubbles, List<int[]> lockedBubbles, List<int[]> keyBubbles)
     {
-        List<int> orders = new List<int>(currentLevel.frozenBubbleOrders);
-        orders.Sort();
+        List<KeyValuePair<int, int[]>> customBubbles = new List<KeyValuePair<int, int[]>>();
 
-        for (int i = 0; i < orders.Count; i++)
+        if (currentLevel.HasCustomFrozenOrders)
         {
-            int index = orders[i] - 1;
+            for (int i = 0; i < frozenBubbles.Count; i++)
+                customBubbles.Add(new KeyValuePair<int, int[]>(currentLevel.frozenBubbleOrders[i], frozenBubbles[i]));
+        }
+
+        if (currentLevel.HasCustomLockedOrders)
+        {
+            for (int i = 0; i < lockedBubbles.Count; i++)
+            {
+                LockedBubblePair pair = currentLevel.lockedBubbleOrders[i];
+                customBubbles.Add(new KeyValuePair<int, int[]>(pair.keyOrder, keyBubbles[i]));
+                customBubbles.Add(new KeyValuePair<int, int[]>(pair.lockOrder, lockedBubbles[i]));
+            }
+        }
+
+        customBubbles.Sort((a, b) => a.Key.CompareTo(b.Key));
+
+        foreach (KeyValuePair<int, int[]> customBubble in customBubbles)
+        {
+            int index = customBubble.Key - 1;
 
             if (index > bubbleCatIDs.Count)
             {
-                Debug.LogWarning($"[LevelManager] Level {currentLevel.level}: bóng đóng băng thứ tự {orders[i]} vượt quá số bóng ({bubbleCatIDs.Count + 1}), đặt ở cuối");
+                Debug.LogWarning($"[LevelManager] Level {currentLevel.level}: bóng đặc biệt thứ tự {customBubble.Key} vượt quá số bóng ({bubbleCatIDs.Count + 1}), đặt ở cuối");
                 index = bubbleCatIDs.Count;
             }
 
-            bubbleCatIDs.Insert(index, frozenBubbles[i]);
+            bubbleCatIDs.Insert(index, customBubble.Value);
         }
     }
 
