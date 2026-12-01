@@ -79,6 +79,30 @@ public class CatBubble : MonoBehaviour
     [Tooltip("Thời gian mèo trượt từ chỗ cũ sang chỗ mới khi xáo")]
     [SerializeField] float shuffleMoveDuration = 0.3f;
 
+    [Header("Twin Cats")]
+    [Tooltip("Rope - dây nối 2 mèo sinh đôi (Image, pivot giữa), bóng thường thì tắt")]
+    [SerializeField] RectTransform twinRope;
+    [Tooltip("Vị trí đầu dây so với tâm mỗi con mèo (theo hệ tọa độ của mèo, xoay theo mèo)")]
+    [SerializeField] Vector2 ropeEndOffset = new Vector2(-20f, -50f);
+    [Tooltip("Dây dài thêm so với khoảng cách 2 đầu dây (âm = ngắn lại)")]
+    [SerializeField] float ropeExtraLength = 0f;
+    [Tooltip("Thời gian dây đứt (thu mỏng + mờ) khi 1 con bay đi")]
+    [SerializeField] float ropeBreakDuration = 0.2f;
+
+    [Header("Bomb")]
+    [Tooltip("Bomb Image - quả bom trên bóng, bóng thường thì tắt")]
+    [SerializeField] RectTransform bombImage;
+    [Tooltip("Bomb Explosion Count Text - số lượt bấm còn lại trước khi nổ")]
+    [SerializeField] Text bombCountText;
+    [Tooltip("Prefab VFX bom nổ (để trống thì không chạy)")]
+    [SerializeField] ParticleSystem bombExplodeVfxPrefab;
+    [Tooltip("Còn bao nhiêu lượt thì bom bắt đầu rung báo nguy hiểm")]
+    [SerializeField] int bombWarningCount = 3;
+    [Tooltip("Còn 1 lượt: bom phóng to / thu nhỏ liên tục, to nhất bằng scale gốc x số này")]
+    [SerializeField] float bombLastPulseScale = 1.25f;
+    [Tooltip("Thời gian 1 nhịp phóng to hoặc thu nhỏ khi còn 1 lượt")]
+    [SerializeField] float bombLastPulseDuration = 0.3f;
+
     readonly Vector2 bubbleBaseSize = new Vector2(463, 463);
 
     Cat[] cats;
@@ -105,6 +129,16 @@ public class CatBubble : MonoBehaviour
 
     bool isShuffling;
 
+    int bombCountLeft;          // > 0: là bóng bom, còn bao nhiêu lượt thì nổ
+    ParticleSystem bombExplodeVfx;
+    Vector3 bombImageScale = Vector3.one;
+    Vector3 bombTextScale = Vector3.one;
+
+    Cat twinA;
+    Cat twinB;
+    bool isRopeConnected;
+    Vector3 ropeScale = Vector3.one;
+
     bool isMystery;
     ParticleSystem mysteryRevealVfx;
     CanvasGroup mysteryCanvasGroup;     // fade cả lớp phủ lẫn dấu hỏi
@@ -127,6 +161,9 @@ public class CatBubble : MonoBehaviour
     public bool IsKey => lockType == BubbleLockType.Key;
     public bool IsMystery => isMystery;
     public bool IsShuffling => isShuffling;
+    public bool HasTwinCats => isRopeConnected;
+    public bool IsBomb => bombCountLeft > 0;
+    public int BombCountLeft => bombCountLeft;
     public int LockPairId => lockPairId;
     public Image KeyImage => keyBubbleImage;
 
@@ -183,6 +220,15 @@ public class CatBubble : MonoBehaviour
         if (keyBubbleImage != null)
             keyImageScale = keyBubbleImage.rectTransform.localScale;
 
+        if (twinRope != null)
+            ropeScale = twinRope.localScale;
+
+        if (bombImage != null)
+            bombImageScale = bombImage.localScale;
+
+        if (bombCountText != null)
+            bombTextScale = bombCountText.transform.localScale;
+
         if (mysteryBubbleImage != null)
         {
             mysteryImageScale = mysteryBubbleImage.rectTransform.localScale;
@@ -212,6 +258,12 @@ public class CatBubble : MonoBehaviour
         // Icon xáo đang xoay (tween) thì không ép thẳng
         if (isShuffling && shufflingIcon != null && !DOTween.IsTweening(shufflingIcon))
             KeepUpright(shufflingIcon);
+
+        // Quả bom + số đếm luôn đứng thẳng
+        if (IsBomb)
+            KeepUpright(bombImage);
+
+        UpdateTwinRope();
     }
 
     private void OnDisable()
@@ -270,6 +322,8 @@ public class CatBubble : MonoBehaviour
         SetLockType(BubbleLockType.None, -1);
         SetMystery(false);
         SetShuffling(false);
+        SetTwinCats(-1, -1);
+        SetBomb(0);
 
         if (allCats == null)
             return;
@@ -322,6 +376,18 @@ public class CatBubble : MonoBehaviour
             PopBubble();
             OnPopped?.Invoke(this);
         }
+    }
+
+    /// <summary>
+    /// Đặt mèo bóng đen theo thứ tự mèo trong bóng (shadowFlags[i] = true thì con thứ i là bóng đen).
+    /// </summary>
+    public void SetShadowCats(bool[] shadowFlags)
+    {
+        if (cats == null)
+            return;
+
+        for (int i = 0; i < cats.Length; i++)
+            cats[i].SetShadow(shadowFlags != null && i < shadowFlags.Length && shadowFlags[i]);
     }
 
     /// <summary>
@@ -561,6 +627,238 @@ public class CatBubble : MonoBehaviour
         rect.anchoredPosition = lockImagePosition;
 
         lockedBubbleImage.color = lockImageColor;
+    }
+
+    #endregion
+
+
+    #region BOMB METHODS
+
+    /// <summary>
+    /// Đặt bóng bom với countdown lượt bấm, 0 = bóng thường (tắt quả bom).
+    /// </summary>
+    public void SetBomb(int countdown)
+    {
+        bombCountLeft = Mathf.Max(0, countdown);
+
+        if (bombImage != null)
+        {
+            bombImage.DOKill();
+            bombImage.localScale = bombImageScale;
+            bombImage.gameObject.SetActive(IsBomb);
+        }
+
+        UpdateBombText();
+
+        if (bombCountLeft == 1)
+            PlayBombLastPulse();
+    }
+
+    /// <summary>
+    /// Trừ 1 lượt. Trả về true nếu bom về 0 (GameManager đẩy mèo vào khay rồi gọi ExplodeBomb).
+    /// </summary>
+    public bool TickBomb()
+    {
+        if (!IsBomb || remainingCat <= 0)
+            return false;
+
+        bombCountLeft--;
+        UpdateBombText();
+
+        if (bombCountLeft <= 0)
+            return true;
+
+        // Số nảy lên mỗi lượt, gần nổ thì cả quả bom rung
+        if (bombCountText != null)
+        {
+            Transform text = bombCountText.transform;
+            text.DOKill();
+            text.localScale = bombTextScale;
+            text.DOPunchScale(bombTextScale * 0.3f, 0.25f, 1);
+        }
+
+        // Còn 1 lượt: phóng to / thu nhỏ liên tục cho tới khi nổ hoặc bóng vỡ
+        if (bombCountLeft == 1)
+            PlayBombLastPulse();
+        else if (bombImage != null && bombCountLeft <= bombWarningCount)
+        {
+            bombImage.DOKill();
+            bombImage.localScale = bombImageScale;
+            bombImage.DOShakeScale(0.3f, 0.15f, 15);
+        }
+
+        return false;
+    }
+
+    void PlayBombLastPulse()
+    {
+        if (bombImage == null)
+            return;
+
+        bombImage.DOKill();
+        bombImage.localScale = bombImageScale;
+        bombImage.DOScale(bombImageScale * bombLastPulseScale, bombLastPulseDuration)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1, LoopType.Yoyo);
+    }
+
+    /// <summary>
+    /// Bom nổ: chạy VFX, quả bom biến mất. Mèo trong bóng do GameManager đẩy vào khay.
+    /// </summary>
+    public void ExplodeBomb()
+    {
+        bombCountLeft = 0;
+
+        PlayVfx(bombExplodeVfxPrefab, ref bombExplodeVfx, "Bomb Explode VFX");
+        SoundManager.Play(SoundGroup.Bubble, "BombExplode");
+
+        if (bombImage == null)
+            return;
+
+        bombImage.DOKill();
+
+        if (!bombImage.gameObject.activeInHierarchy)
+        {
+            bombImage.gameObject.SetActive(false);
+            return;
+        }
+
+        bombImage.DOScale(bombImageScale * 1.4f, 0.15f)
+            .SetEase(Ease.OutQuad)
+            .OnComplete(() =>
+            {
+                bombImage.gameObject.SetActive(false);
+                bombImage.localScale = bombImageScale;
+            });
+    }
+
+    /// <summary>
+    /// Mèo còn trong bóng (chưa bay đi) - dùng khi bom nổ đẩy mèo vào khay.
+    /// </summary>
+    public System.Collections.Generic.List<Cat> GetRemainingCats()
+    {
+        System.Collections.Generic.List<Cat> result = new System.Collections.Generic.List<Cat>();
+
+        if (cats == null)
+            return result;
+
+        foreach (Cat cat in cats)
+        {
+            if (cat.gameObject.activeSelf && !cat.IsFlying)
+                result.Add(cat);
+        }
+
+        return result;
+    }
+
+    void UpdateBombText()
+    {
+        if (bombCountText != null)
+            bombCountText.text = bombCountLeft.ToString();
+    }
+
+    #endregion
+
+
+    #region TWIN CAT METHODS
+
+    /// <summary>
+    /// Nối 2 con mèo thứ indexA và indexB trong bóng bằng dây. Truyền -1 để bỏ nối.
+    /// </summary>
+    public void SetTwinCats(int indexA, int indexB)
+    {
+        // Bỏ nối cũ
+        if (twinA != null) twinA.TwinPartner = null;
+        if (twinB != null) twinB.TwinPartner = null;
+        twinA = twinB = null;
+        isRopeConnected = false;
+
+        if (cats != null && indexA >= 0 && indexB >= 0 && indexA != indexB && indexA < cats.Length && indexB < cats.Length)
+        {
+            twinA = cats[indexA];
+            twinB = cats[indexB];
+            twinA.TwinPartner = twinB;
+            twinB.TwinPartner = twinA;
+            isRopeConnected = true;
+        }
+
+        if (twinRope == null)
+            return;
+
+        twinRope.DOKill();
+        twinRope.localScale = ropeScale;
+        twinRope.gameObject.SetActive(isRopeConnected);
+
+        if (isRopeConnected)
+            UpdateTwinRope();
+    }
+
+    /// <summary>
+    /// Mỗi frame: dây nằm giữa 2 mèo, dài bằng khoảng cách 2 tâm, xoay theo hướng nối (bóng lăn vẫn khớp).
+    /// 1 trong 2 con bay đi / biến mất thì dây đứt.
+    /// </summary>
+    void UpdateTwinRope()
+    {
+        if (!isRopeConnected)
+            return;
+
+        if (twinA == null || twinB == null || twinA.IsFlying || twinB.IsFlying
+            || !twinA.gameObject.activeSelf || !twinB.gameObject.activeSelf)
+        {
+            BreakTwinRope();
+            return;
+        }
+
+        if (twinRope == null)
+            return;
+
+        Transform ropeParent = twinRope.parent;
+        Vector3 posA = ropeParent.InverseTransformPoint(GetRopeEnd(twinA));
+        Vector3 posB = ropeParent.InverseTransformPoint(GetRopeEnd(twinB));
+        Vector3 direction = posB - posA;
+
+        twinRope.localPosition = (posA + posB) * 0.5f;
+        twinRope.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+
+        Vector2 size = twinRope.sizeDelta;
+        size.x = Mathf.Max(0f, direction.magnitude + ropeExtraLength);
+        twinRope.sizeDelta = size;
+    }
+
+    /// <summary>
+    /// Dây đứt: bỏ nối 2 con, dây thu mỏng + mờ rồi tắt.
+    /// </summary>
+    void BreakTwinRope()
+    {
+        if (twinA != null) twinA.TwinPartner = null;
+        if (twinB != null) twinB.TwinPartner = null;
+        twinA = twinB = null;
+        isRopeConnected = false;
+
+        if (twinRope == null || !twinRope.gameObject.activeSelf)
+            return;
+
+        if (ropeBreakDuration <= 0f || !twinRope.gameObject.activeInHierarchy)
+        {
+            twinRope.gameObject.SetActive(false);
+            return;
+        }
+
+        twinRope.DOKill();
+        twinRope.DOScale(new Vector3(ropeScale.x, 0f, ropeScale.z), ropeBreakDuration)
+            .SetEase(Ease.InBack)
+            .OnComplete(() =>
+            {
+                twinRope.gameObject.SetActive(false);
+                twinRope.localScale = ropeScale;
+            });
+    }
+
+    // Điểm buộc dây trên mèo: tâm mèo + ropeEndOffset (theo hệ tọa độ của mèo)
+    Vector3 GetRopeEnd(Cat cat)
+    {
+        RectTransform rect = (RectTransform)cat.transform;
+        return rect.TransformPoint(rect.rect.center + ropeEndOffset);
     }
 
     #endregion

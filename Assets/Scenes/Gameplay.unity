@@ -160,10 +160,10 @@ RectTransform:
   - {fileID: 1919891430}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 152.51923}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 168.75, y: 0}
+  m_SizeDelta: {x: 257.5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8076139
 MonoBehaviour:
@@ -242,6 +242,7 @@ MonoBehaviour:
   zoomTarget: {fileID: 0}
   zoomOutDuration: 0.2
   zoomInDuration: 0.25
+  revealVfxPrefab: {fileID: 0}
 --- !u!1 &11353589
 GameObject:
   m_ObjectHideFlags: 0
@@ -1014,37 +1015,37 @@ MonoBehaviour:
     unlockLevel: 16
     title: Mystery Bubble
     description: 
-    icon: {fileID: 21300000, guid: fc69f804c1c6c60498a77254ac25d9df, type: 3}
+    icon: {fileID: 21300000, guid: fb7af00580353294f9ade9baef38792a, type: 3}
   - type: 3
     unlockLevel: 26
     title: Shuffling Bubble
     description: 
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: 10446e027e481f346bab02d23d5c64f2, type: 3}
   - type: 4
     unlockLevel: 40
     title: Wooden Box
     description: 
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: a1870edf46fbfdb498bd1c5f7b0600f1, type: 3}
   - type: 5
     unlockLevel: 59
     title: Shadow Cat
     description: 
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: 5671bfa62973b664e91a17a86669745a, type: 3}
   - type: 6
     unlockLevel: 84
     title: Twin Cats
     description: 
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: 64cdcccb95f0d034fa7979c668b21c6e, type: 3}
   - type: 7
     unlockLevel: 116
     title: Bomb Bubble
     description: 
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: 7d53120cc17c8b84c84b104661bc7dfa, type: 3}
   - type: 8
     unlockLevel: 156
     title: Shadow Cat Bed
     description: 
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: d663a8fbe6e575348868e53f16bcc146, type: 3}
   newChallengePanel: {fileID: 2069413134}
 --- !u!1 &52371092
 GameObject:
@@ -5950,10 +5951,10 @@ RectTransform:
   - {fileID: 1238068828}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 152.51923}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 703.75, y: 0}
+  m_SizeDelta: {x: 257.5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &347683247
 MonoBehaviour:
@@ -6032,6 +6033,7 @@ MonoBehaviour:
   zoomTarget: {fileID: 0}
   zoomOutDuration: 0.2
   zoomInDuration: 0.25
+  revealVfxPrefab: {fileID: 0}
 --- !u!1 &353306071
 GameObject:
   m_ObjectHideFlags: 0
@@ -13108,6 +13110,12 @@ MonoBehaviour:
     pitch: 1
     loop: 0
     source: {fileID: 0}
+  - name: BombExplode
+    clip: {fileID: 8300000, guid: 5cd691c7632755d499fbbb55bc1f0fac, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
   powerUpSounds:
   - name: UsePowerUp
     clip: {fileID: 8300000, guid: af94a3550fd67764498341566a4c7594, type: 3}
@@ -14522,10 +14530,10 @@ RectTransform:
   - {fileID: 1613894423}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 152.51923}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 436.25, y: 0}
+  m_SizeDelta: {x: 257.5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1015292448
 MonoBehaviour:
@@ -14604,6 +14612,7 @@ MonoBehaviour:
   zoomTarget: {fileID: 0}
   zoomOutDuration: 0.2
   zoomInDuration: 0.25
+  revealVfxPrefab: {fileID: 0}
 --- !u!1 &1017815799
 GameObject:
   m_ObjectHideFlags: 0
@@ -16474,6 +16483,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e7cc7bb695f8d134aa36984adabf130e, type: 3}
   - {fileID: 21300000, guid: fdc182e56f83fbd4791b64da587350d8, type: 3}
   - {fileID: 21300000, guid: e6a019176aa930547b93b2a548026b5c, type: 3}
+  catShadowSprite: {fileID: 21300000, guid: ce6a1b28562b19846b106c26b1670259, type: 3}
+  catShadowSprites: []
   catBubblePrefab: {fileID: 1135980466550461613, guid: 038d0a876e8ce3f43a751ef40adc0063, type: 3}
   bubbleContainer: {fileID: 149191794}
   bubbleSpacing: 10
@@ -21200,10 +21211,10 @@ RectTransform:
   - {fileID: 2144054587}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 152.51923}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 971.25, y: 0}
+  m_SizeDelta: {x: 257.5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1508016004
 MonoBehaviour:
@@ -21282,6 +21293,7 @@ MonoBehaviour:
   zoomTarget: {fileID: 0}
   zoomOutDuration: 0.2
   zoomInDuration: 0.25
+  revealVfxPrefab: {fileID: 0}
 --- !u!1 &1511686711
 GameObject:
   m_ObjectHideFlags: 0
@@ -26635,6 +26647,15 @@ MonoBehaviour:
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
   - level: 2
     totalCatCount: 87
     catTypeCount: 10
@@ -26648,8 +26669,17 @@ MonoBehaviour:
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
-    woodenBoxCount: 1
-    woodenBoxOrders: 05000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 5
+    shadowCatBedCount: 1
+    shadowCatBedOrders: 01000000
   - level: 3
     totalCatCount: 96
     catTypeCount: 10
@@ -26665,6 +26695,15 @@ MonoBehaviour:
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
   - level: 4
     totalCatCount: 123
     catTypeCount: 12
@@ -26680,6 +26719,15 @@ MonoBehaviour:
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
   - level: 5
     totalCatCount: 117
     catTypeCount: 12
@@ -26695,6 +26743,15 @@ MonoBehaviour:
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
   - level: 6
     totalCatCount: 126
     catTypeCount: 12
@@ -26710,6 +26767,15 @@ MonoBehaviour:
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
   - level: 7
     totalCatCount: 102
     catTypeCount: 12
@@ -26725,6 +26791,15 @@ MonoBehaviour:
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
   - level: 8
     totalCatCount: 132
     catTypeCount: 14
@@ -26740,6 +26815,15 @@ MonoBehaviour:
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
   - level: 9
     totalCatCount: 162
     catTypeCount: 16
@@ -26757,6 +26841,15 @@ MonoBehaviour:
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
 --- !u!1 &1910299212
 GameObject:
   m_ObjectHideFlags: 0

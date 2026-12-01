@@ -11,6 +11,7 @@ public class Cat : MonoBehaviour
 
     int catID;
     bool isFlying;
+    bool isShadow;      // mèo bóng đen: chỉ hiện hình bóng, bay đi mới lộ loại
     Coroutine winkCoroutine;
 
     RectTransform rectTransform;
@@ -51,7 +52,11 @@ public class Cat : MonoBehaviour
 
     public int CatID => catID;
     public bool IsFlying => isFlying;
+    public bool IsShadow => isShadow;
     public CatBubble Bubble => catBubble;
+
+    // Mèo sinh đôi nối dây với con này (bấm 1 con thì con kia bay theo), null nếu không có
+    public Cat TwinPartner { get; set; }
     public Image Image => image;
     // Vị trí gốc của mèo trong bóng
     public Vector2 HomeAnchoredPosition => originalAnchoredPosition;
@@ -143,6 +148,7 @@ public class Cat : MonoBehaviour
 
         isFlying = false;
         isUpright = false;
+        isShadow = false;
         transform.localScale = originalScale;
         SetEyesOpen(true);
     }
@@ -210,6 +216,9 @@ public class Cat : MonoBehaviour
             return;
 
         isFlying = true;
+
+        // Mèo bóng đen bay đi thì lộ loại
+        isShadow = false;
 
         // Đang nhắm mắt thì mở lại, bay đi không nháy nữa
         StopWink();
@@ -297,6 +306,10 @@ public class Cat : MonoBehaviour
             if (isFlying)
                 yield break;
 
+            // Mèo bóng đen không nháy mắt
+            if (isShadow)
+                continue;
+
             SetEyesOpen(false);
             yield return new WaitForSeconds(winkDuration);
             SetEyesOpen(true);
@@ -304,13 +317,35 @@ public class Cat : MonoBehaviour
     }
 
     /// <summary>
+    /// Bật / tắt mèo bóng đen (hiện sprite bóng đen thay cho hình thật, không nháy mắt).
+    /// </summary>
+    public void SetShadow(bool shadow)
+    {
+        isShadow = shadow;
+        SetEyesOpen(true);
+    }
+
+    /// <summary>
     /// Đổi sprite mở mắt (catSprites) / nhắm mắt (catWinkSprites) theo loại mèo.
-    /// Loại mèo chưa có sprite nhắm mắt thì giữ sprite mở mắt.
+    /// Loại mèo chưa có sprite nhắm mắt thì giữ sprite mở mắt. Mèo bóng đen luôn hiện sprite bóng đen.
     /// </summary>
     void SetEyesOpen(bool isOpen)
     {
         if (image == null)
             return;
+
+        if (isShadow)
+        {
+            Sprite shadowSprite = GetSprite(GameManager.Instance.catShadowSprites);
+            if (shadowSprite == null)
+                shadowSprite = GameManager.Instance.catShadowSprite;
+
+            if (shadowSprite != null)
+            {
+                image.sprite = shadowSprite;
+                return;
+            }
+        }
 
         Sprite sprite = isOpen ? null : GetSprite(GameManager.Instance.catWinkSprites);
 

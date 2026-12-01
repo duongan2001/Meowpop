@@ -22,6 +22,12 @@ public class GameManager : MonoBehaviour
     [Tooltip("Sprite mèo nhắm mắt (nháy mắt), cùng thứ tự với catSprites. Loại nào để trống thì không nháy")]
     public Sprite[] catWinkSprites;
 
+    [Tooltip("Sprite mèo bóng đen dùng chung cho mọi loại mèo")]
+    public Sprite catShadowSprite;
+
+    [Tooltip("(Không bắt buộc) Sprite bóng đen riêng từng loại, cùng thứ tự với catSprites. Loại nào để trống thì dùng catShadowSprite")]
+    public Sprite[] catShadowSprites;
+
     [Header("Bubble")]
     [SerializeField] GameObject catBubblePrefab;
     [Tooltip("Vùng sàn chứa bóng, bóng được sinh ngẫu nhiên trong rect này")]
@@ -75,6 +81,7 @@ public class GameManager : MonoBehaviour
     Coroutine spawnCoroutine;
     Coroutine fullTrayCoroutine;
     int fullTrayContinueCount;  // số lần đã cứu bằng Panel - Full Tray trong level này
+    bool isCheckingTrayFull;    // khay vừa đầy, đang chờ mèo bay tới để xét thua (vẫn tính ổ hoàn thành)
     bool isGameOver;            // dừng chơi (thắng hoặc thua)
     int collectedCatCount;      // số mèo đã thu thập, cộng mỗi khi 1 ổ hoàn thành
     int playingLevelNumber;     // level đang chơi (OnLevelWin lưu trước level tiếp theo nên không lấy từ LevelManager được)
@@ -159,6 +166,7 @@ public class GameManager : MonoBehaviour
         StopFullTrayCoroutine();
 
         isGameOver = false;
+        isCheckingTrayFull = false;
         collectedCatCount = 0;
         fullTrayContinueCount = 0;
         UpdateCollectedCountUI();
@@ -185,7 +193,8 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void OnCatBedCompleted(int catCount)
     {
-        if (isGameOver)
+        // Đang chờ xét khay đầy thì vẫn tính ổ hoàn thành (mèo từ khay bay lên ổ)
+        if (isGameOver && !isCheckingTrayFull)
             return;
 
         collectedCatCount += catCount;
@@ -241,6 +250,10 @@ public class GameManager : MonoBehaviour
 
     void OnLevelWin()
     {
+        // Thắng trong lúc đang chờ xét khay đầy thì bỏ việc xét thua
+        StopFullTrayCoroutine();
+        isCheckingTrayFull = false;
+
         isGameOver = true;
         Debug.Log("[GameManager] Thu thập đủ mèo - THẮNG");
 
@@ -253,6 +266,9 @@ public class GameManager : MonoBehaviour
 
     void SetUpCatBeds()
     {
+        // Đánh dấu ổ bóng đen trước khi các ổ chọn loại mèo
+        SetUpShadowCatBeds();
+
         // Dọn hết trước để các ổ không bị trùng loại với dữ liệu của level cũ
         foreach (CatBed bed in catBeds)
         {
@@ -301,11 +317,18 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        // Lấy mèo sinh đôi trước khi bay (bay đi thì dây đứt, mất liên kết)
+        Cat twinCat = cat.TwinPartner;
+
         SendCatToTarget(cat);
 
         if (cat.IsFlying)
         {
             SoundManager.PlayCatMeow();
+
+            // Mèo sinh đôi bay theo (có thể vào khay nếu không có ổ nhận)
+            if (twinCat != null && !twinCat.IsFlying && twinCat.gameObject.activeInHierarchy && !isGameOver)
+                SendCatToTarget(twinCat);
 
             // Mèo đã rời bóng (không bị kẹt vì khay đầy) thì trừ băng các bóng bên cạnh
             if (sourceBubble != null)
@@ -313,6 +336,9 @@ public class GameManager : MonoBehaviour
 
             // Mỗi lượt bấm, mèo trong các bóng xáo trộn tự đổi chỗ
             ShuffleShufflingBubbles();
+
+            // Mỗi lượt bấm, bom đang hiện đếm ngược 1
+            TickBombBubbles();
         }
 
         // Bấm mèo có thể làm bóng vỡ -> bóng sau lọt vào nhóm bóng đầu, mèo của nó xoay thẳng
@@ -331,12 +357,21 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        if (catTray == null)
-            return;
+        SendCatToTray(cat);
+    }
 
+    /// <summary>
+    /// Cho mèo bay thẳng vào khay (khay đầy thì mèo đứng yên). Trả về true nếu mèo bay đi.
+    /// </summary>
+    bool SendCatToTray(Cat cat)
+    {
+        if (catTray == null)
+            return false;
+
+        int catID = cat.CatID;
         int cellIndex = catTray.AddCatToTray(catID);
         if (cellIndex < 0)
-            return;
+            return false;
 
         cat.OnCatClick(catTray.GetCellRect(cellIndex), () =>
         {
@@ -345,6 +380,8 @@ public class GameManager : MonoBehaviour
             // Trong lúc bay có thể ổ đã đổi sang nhận đúng loại này -> bay tiếp lên ổ
             SendTrayCatsToBeds();
         });
+
+        return true;
     }
 
     /// <summary>
@@ -425,29 +462,42 @@ public class GameManager : MonoBehaviour
         if (isGameOver)
             return;
 
+        // Tạm dừng chơi, chờ mèo bay tới khay xong rồi mới quyết định thua hay không
         isGameOver = true;
+        isCheckingTrayFull = true;
+
+        StopFullTrayCoroutine();
+        fullTrayCoroutine = StartCoroutine(TrayFullRoutine());
+    }
+
+    /// <summary>
+    /// Chờ mọi mèo bay tới khay. Mèo tới nơi mà có ổ nhận đúng loại thì tự bay lên ổ, khay trống bớt
+    /// (VD bom nổ đẩy nhiều mèo vào khay cùng lúc). Lúc đó khay hết đầy thì chơi tiếp, còn đầy mới hiện Full Tray / thua.
+    /// </summary>
+    IEnumerator TrayFullRoutine()
+    {
+        while (catTray != null && !catTray.AreAllCatsArrived)
+            yield return null;
+
+        // Chờ thêm 1 frame cho mèo trong khay kịp chuyển lên ổ
+        yield return null;
+
+        fullTrayCoroutine = null;
+        isCheckingTrayFull = false;
+
+        if (catTray != null && !catTray.IsFull)
+        {
+            isGameOver = false;
+            yield break;
+        }
 
         bool canContinue = fullTrayPanel != null
             && (maxFullTrayContinues < 0 || fullTrayContinueCount < maxFullTrayContinues);
 
-        if (!canContinue)
-        {
+        if (canContinue)
+            fullTrayPanel.ShowFullTray();
+        else
             ShowLosePanel();
-            return;
-        }
-
-        StopFullTrayCoroutine();
-        fullTrayCoroutine = StartCoroutine(ShowFullTrayRoutine());
-    }
-
-    IEnumerator ShowFullTrayRoutine()
-    {
-        // Chờ mèo cuối bay tới khay (để lúc dọn khay hút được hết)
-        while (catTray != null && !catTray.AreAllCatsArrived)
-            yield return null;
-
-        fullTrayCoroutine = null;
-        fullTrayPanel.ShowFullTray();
     }
 
     /// <summary>
@@ -633,6 +683,12 @@ public class GameManager : MonoBehaviour
             bubble.SetLockType(lockType, pairId);
             bubble.SetMystery(LevelManager.Instance.IsBubbleMystery(i));
             bubble.SetShuffling(LevelManager.Instance.IsBubbleShuffling(i));
+            bubble.SetShadowCats(LevelManager.Instance.GetShadowCatFlags(i));
+
+            LevelManager.Instance.GetTwinCatIndexes(i, out int twinA, out int twinB);
+            bubble.SetTwinCats(twinA, twinB);
+
+            bubble.SetBomb(LevelManager.Instance.GetBombCountdown(i));
 
             // Ẩn đi, chờ tới lượt mới hiện
             bubble.gameObject.SetActive(false);
@@ -1090,6 +1146,98 @@ public class GameManager : MonoBehaviour
 
         float centerDistance = Vector2.Distance(bubble.transform.localPosition, box.transform.localPosition);
         return centerDistance - GetBubbleRadius(bubble) - box.Radius;
+    }
+
+    #endregion
+
+
+    #region SHADOW CAT BED METHODS
+
+    /// <summary>
+    /// Chọn ổ bóng đen của level: theo shadowCatBedOrders (ổ thứ mấy từ trái sang) nếu có,
+    /// không thì chọn ngẫu nhiên shadowCatBedCount ổ trong các ổ đang mở.
+    /// </summary>
+    void SetUpShadowCatBeds()
+    {
+        LevelData level = LevelManager.Instance.CurrentLevel;
+
+        foreach (CatBed bed in catBeds)
+        {
+            if (bed != null)
+                bed.SetShadowBed(false);
+        }
+
+        if (level == null)
+            return;
+
+        if (level.HasCustomShadowCatBedOrders)
+        {
+            foreach (int order in level.shadowCatBedOrders)
+            {
+                int index = order - 1;
+
+                if (index < 0 || index >= catBeds.Length || catBeds[index] == null)
+                {
+                    Debug.LogWarning($"[GameManager] Level {level.level}: không có ổ thứ {order}, bỏ qua ổ bóng đen này");
+                    continue;
+                }
+
+                catBeds[index].SetShadowBed(true);
+            }
+
+            return;
+        }
+
+        if (level.shadowCatBedCount <= 0)
+            return;
+
+        List<CatBed> unlockedBeds = new List<CatBed>();
+        foreach (CatBed bed in catBeds)
+        {
+            if (bed != null && bed.IsUnlocked)
+                unlockedBeds.Add(bed);
+        }
+
+        for (int i = 0; i < level.shadowCatBedCount && unlockedBeds.Count > 0; i++)
+        {
+            int pick = Random.Range(0, unlockedBeds.Count);
+            unlockedBeds[pick].SetShadowBed(true);
+            unlockedBeds.RemoveAt(pick);
+        }
+    }
+
+    #endregion
+
+
+    #region BOMB BUBBLE METHODS
+
+    /// <summary>
+    /// Mọi bóng bom đang hiện trên màn hình (còn mèo) trừ 1 lượt; về 0 thì nổ.
+    /// </summary>
+    void TickBombBubbles()
+    {
+        for (int i = 0; i < shownBubbleCount && i < spawnedBubbles.Count; i++)
+        {
+            CatBubble bubble = spawnedBubbles[i];
+
+            if (!bubble.IsBomb || bubble.RemainingCat <= 0 || !bubble.gameObject.activeInHierarchy)
+                continue;
+
+            if (bubble.TickBomb())
+                ExplodeBomb(bubble);
+        }
+    }
+
+    /// <summary>
+    /// Bom nổ: mọi mèo còn trong bóng bị đẩy thẳng vào khay (khay đầy thì thua như bình thường).
+    /// </summary>
+    void ExplodeBomb(CatBubble bubble)
+    {
+        bubble.ExplodeBomb();
+
+        // Khay hết chỗ thì mèo còn lại ở yên trong bóng (khay đầy sẽ xử lý thua / Full Tray sau khi mèo bay tới)
+        foreach (Cat cat in bubble.GetRemainingCats())
+            SendCatToTray(cat);
     }
 
     #endregion

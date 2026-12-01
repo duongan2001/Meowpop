@@ -24,7 +24,10 @@ public class LevelManager : MonoBehaviour
     readonly Dictionary<int, int> keyBubblePairs = new Dictionary<int, int>();     // index bóng chìa khóa -> id cặp
     readonly HashSet<int> mysteryBubbleIndexes = new HashSet<int>();  // index các bóng bí ẩn (là bóng thường có lớp phủ)
     readonly HashSet<int> shufflingBubbleIndexes = new HashSet<int>();    // index các bóng xáo trộn
+    readonly HashSet<int> bombBubbleIndexes = new HashSet<int>();         // index các bóng bom
     readonly List<int> woodenBoxShowAfter = new List<int>();             // mỗi thùng gỗ hiện ngay sau bóng thứ N
+    readonly List<bool[]> shadowCatFlags = new List<bool[]>();          // [bóng][mèo] = true nếu là mèo bóng đen
+    readonly Dictionary<int, Vector2Int> twinCatPairs = new Dictionary<int, Vector2Int>();  // index bóng -> 2 index mèo sinh đôi
 
     #endregion
 
@@ -39,6 +42,32 @@ public class LevelManager : MonoBehaviour
     public bool IsBubbleFrozen(int bubbleIndex) => frozenBubbleIndexes.Contains(bubbleIndex);
     public bool IsBubbleMystery(int bubbleIndex) => mysteryBubbleIndexes.Contains(bubbleIndex);
     public bool IsBubbleShuffling(int bubbleIndex) => shufflingBubbleIndexes.Contains(bubbleIndex);
+
+    // Số lượt đếm ngược của bóng bom, 0 nếu không phải bóng bom
+    public int GetBombCountdown(int bubbleIndex) => bombBubbleIndexes.Contains(bubbleIndex) ? currentLevel.bombCountdown : 0;
+
+    /// <summary>
+    /// Cờ mèo bóng đen của bóng thứ bubbleIndex (cùng thứ tự với mèo trong bóng), null nếu không có.
+    /// </summary>
+    public bool[] GetShadowCatFlags(int bubbleIndex)
+    {
+        return bubbleIndex >= 0 && bubbleIndex < shadowCatFlags.Count ? shadowCatFlags[bubbleIndex] : null;
+    }
+
+    /// <summary>
+    /// 2 con mèo sinh đôi (index trong bóng) của bóng thứ bubbleIndex, không có thì trả về -1, -1.
+    /// </summary>
+    public void GetTwinCatIndexes(int bubbleIndex, out int catA, out int catB)
+    {
+        if (twinCatPairs.TryGetValue(bubbleIndex, out Vector2Int pair))
+        {
+            catA = pair.x;
+            catB = pair.y;
+            return;
+        }
+
+        catA = catB = -1;
+    }
 
     // Mỗi phần tử là 1 thùng gỗ: hiện ngay sau khi bóng thứ N xuất hiện (0 = đầu level)
     public IReadOnlyList<int> WoodenBoxShowAfter => woodenBoxShowAfter;
@@ -208,6 +237,7 @@ public class LevelManager : MonoBehaviour
         keyBubblePairs.Clear();
         mysteryBubbleIndexes.Clear();
         shufflingBubbleIndexes.Clear();
+        bombBubbleIndexes.Clear();
 
         // 1. Lấy trước mèo cho các bóng đặc biệt
         int startIndex = 0;
@@ -296,8 +326,194 @@ public class LevelManager : MonoBehaviour
         ChooseOverlayBubbles(currentLevel.ShufflingBubbleTotal, currentLevel.shufflingBubbleOrders,
             currentLevel.HasCustomShufflingOrders, shufflingBubbleIndexes, "xáo trộn", 2);
 
+        ChooseOverlayBubbles(currentLevel.BombBubbleTotal, currentLevel.bombBubbleOrders,
+            currentLevel.HasCustomBombOrders, bombBubbleIndexes, "bom", 1);
+
         // 7. Thời điểm xuất hiện của thùng gỗ
         ChooseWoodenBoxes();
+
+        // 8. Mèo bóng đen
+        ChooseShadowCats();
+
+        // 9. Cặp mèo sinh đôi
+        ChooseTwinCats();
+    }
+
+    /// <summary>
+    /// Mỗi bóng được chọn có 1 cặp mèo sinh đôi (2 con ngẫu nhiên trong bóng).
+    /// Bóng phải có từ 2 mèo và không phải bóng bí ẩn. Theo twinCatBubbleOrders nếu có, không thì ngẫu nhiên.
+    /// </summary>
+    void ChooseTwinCats()
+    {
+        twinCatPairs.Clear();
+
+        List<int> bubbleIndexes = new List<int>();
+
+        if (currentLevel.HasCustomTwinCatOrders)
+        {
+            // Các bóng đã đặt sẵn cho mèo sinh đôi (để khi dời không dời trúng bóng có rope khác)
+            HashSet<int> reservedIndexes = new HashSet<int>();
+            foreach (int order in currentLevel.twinCatBubbleOrders)
+                reservedIndexes.Add(order - 1);
+
+            List<int> orders = new List<int>(currentLevel.twinCatBubbleOrders);
+            orders.Sort();
+
+            foreach (int order in orders)
+            {
+                int index = order - 1;
+
+                // Bóng không đủ 2 mèo (hoặc bóng bí ẩn) thì dời sang bóng sau nó,
+                // bóng sau cũng có rope (đã chọn / đã đặt sẵn) thì tìm tiếp bóng sau nữa
+                if (!CanHaveTwinCats(index) || bubbleIndexes.Contains(index))
+                {
+                    int nextIndex = FindNextTwinBubble(index, reservedIndexes, bubbleIndexes);
+
+                    if (nextIndex < 0)
+                    {
+                        Debug.LogWarning($"[LevelManager] Level {currentLevel.level}: từ bóng thứ {order} trở về sau không còn bóng nào có từ 2 mèo, bỏ qua cặp mèo sinh đôi này");
+                        continue;
+                    }
+
+                    index = nextIndex;
+                }
+
+                bubbleIndexes.Add(index);
+            }
+        }
+        else if (currentLevel.twinCatCount > 0)
+        {
+            List<int> candidates = new List<int>();
+            for (int i = 0; i < bubbleCatIDs.Count; i++)
+            {
+                if (CanHaveTwinCats(i))
+                    candidates.Add(i);
+            }
+
+            if (candidates.Count < currentLevel.twinCatCount)
+                Debug.LogWarning($"[LevelManager] Level {currentLevel.level}: cần {currentLevel.twinCatCount} bóng có mèo sinh đôi nhưng chỉ có {candidates.Count} bóng phù hợp");
+
+            Shuffle(candidates);
+
+            for (int i = 0; i < currentLevel.twinCatCount && i < candidates.Count; i++)
+                bubbleIndexes.Add(candidates[i]);
+        }
+
+        foreach (int bubbleIndex in bubbleIndexes)
+        {
+            // Chọn ngẫu nhiên 2 con khác nhau trong bóng
+            int catCount = bubbleCatIDs[bubbleIndex].Length;
+            int catA = Random.Range(0, catCount);
+            int catB = (catA + Random.Range(1, catCount)) % catCount;
+
+            twinCatPairs[bubbleIndex] = new Vector2Int(catA, catB);
+        }
+    }
+
+    /// <summary>
+    /// Bóng đầu tiên sau index có thể có mèo sinh đôi, bỏ qua bóng đã có / đã đặt rope. Không có thì -1.
+    /// </summary>
+    int FindNextTwinBubble(int index, HashSet<int> reservedIndexes, List<int> chosenIndexes)
+    {
+        for (int i = Mathf.Max(0, index + 1); i < bubbleCatIDs.Count; i++)
+        {
+            if (reservedIndexes.Contains(i) || chosenIndexes.Contains(i))
+                continue;
+
+            if (CanHaveTwinCats(i))
+                return i;
+        }
+
+        return -1;
+    }
+
+    bool CanHaveTwinCats(int bubbleIndex)
+    {
+        return bubbleIndex >= 0 && bubbleIndex < bubbleCatIDs.Count
+            && bubbleCatIDs[bubbleIndex].Length >= 2
+            && !mysteryBubbleIndexes.Contains(bubbleIndex);
+    }
+
+    /// <summary>
+    /// Chọn ngẫu nhiên shadowCatCount con mèo làm bóng đen, trong mọi bóng trừ bóng bí ẩn (đã bị che sẵn).
+    /// </summary>
+    void ChooseShadowCats()
+    {
+        shadowCatFlags.Clear();
+
+        List<Vector2Int> candidates = new List<Vector2Int>();   // (index bóng, index mèo trong bóng)
+
+        for (int b = 0; b < bubbleCatIDs.Count; b++)
+        {
+            shadowCatFlags.Add(null);
+
+            if (mysteryBubbleIndexes.Contains(b))
+                continue;
+
+            for (int c = 0; c < bubbleCatIDs[b].Length; c++)
+                candidates.Add(new Vector2Int(b, c));
+        }
+
+        if (currentLevel.HasCustomShadowCatOrders)
+        {
+            ChooseShadowCatsByOrder();
+            return;
+        }
+
+        int total = currentLevel.shadowCatCount;
+        if (total <= 0)
+            return;
+
+        if (candidates.Count < total)
+            Debug.LogWarning($"[LevelManager] Level {currentLevel.level}: cần {total} mèo bóng đen nhưng chỉ có {candidates.Count} mèo phù hợp");
+
+        Shuffle(candidates);
+
+        for (int i = 0; i < total && i < candidates.Count; i++)
+        {
+            Vector2Int cat = candidates[i];
+
+            if (shadowCatFlags[cat.x] == null)
+                shadowCatFlags[cat.x] = new bool[bubbleCatIDs[cat.x].Length];
+
+            shadowCatFlags[cat.x][cat.y] = true;
+        }
+    }
+
+    /// <summary>
+    /// Mèo bóng đen theo shadowCatOrders: ở bóng thứ bubbleOrder, chọn ngẫu nhiên catCount con trong bóng đó.
+    /// Bóng bí ẩn / vượt quá số bóng thì bỏ qua và cảnh báo.
+    /// </summary>
+    void ChooseShadowCatsByOrder()
+    {
+        foreach (ShadowCatOrder order in currentLevel.shadowCatOrders)
+        {
+            int bubbleIndex = order.bubbleOrder - 1;
+
+            if (bubbleIndex >= bubbleCatIDs.Count || mysteryBubbleIndexes.Contains(bubbleIndex))
+            {
+                Debug.LogWarning($"[LevelManager] Level {currentLevel.level}: bóng thứ {order.bubbleOrder} là bóng bí ẩn hoặc vượt quá {bubbleCatIDs.Count} bóng, bỏ qua mèo bóng đen này");
+                continue;
+            }
+
+            int catCount = bubbleCatIDs[bubbleIndex].Length;
+
+            if (shadowCatFlags[bubbleIndex] == null)
+                shadowCatFlags[bubbleIndex] = new bool[catCount];
+
+            // Chọn ngẫu nhiên các con chưa là bóng đen trong bóng
+            List<int> catIndexes = new List<int>();
+            for (int c = 0; c < catCount; c++)
+            {
+                if (!shadowCatFlags[bubbleIndex][c])
+                    catIndexes.Add(c);
+            }
+
+            Shuffle(catIndexes);
+
+            for (int i = 0; i < order.catCount && i < catIndexes.Count; i++)
+                shadowCatFlags[bubbleIndex][catIndexes[i]] = true;
+        }
     }
 
     /// <summary>
@@ -375,6 +591,7 @@ public class LevelManager : MonoBehaviour
             && !keyBubblePairs.ContainsKey(index)
             && !mysteryBubbleIndexes.Contains(index)
             && !shufflingBubbleIndexes.Contains(index)
+            && !bombBubbleIndexes.Contains(index)
             && bubbleCatIDs[index].Length >= minCats;
     }
 

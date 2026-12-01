@@ -18,6 +18,10 @@ public class CatBed : MonoBehaviour
     Coroutine completeCoroutine;
     Vector3 zoomTargetScale;
 
+    bool isShadowBed;       // ổ bóng đen: icon mèo của ổ là bóng đen cho tới khi có mèo đúng loại bay vào
+    bool isRevealed;        // ổ bóng đen đã lộ loại mèo (của lượt hiện tại)
+    Vector3 targetIconScale = Vector3.one;
+
     [SerializeField] bool isDefaultCatBed;
 
     [SerializeField] Image[] catImages;
@@ -34,6 +38,12 @@ public class CatBed : MonoBehaviour
     [SerializeField] float zoomOutDuration = 0.2f;
     [SerializeField] float zoomInDuration = 0.25f;
 
+    [Header("Shadow Cat Bed")]
+    [Tooltip("Prefab VFX khi ổ bóng đen lộ loại mèo (để trống thì không chạy)")]
+    [SerializeField] ParticleSystem revealVfxPrefab;
+
+    ParticleSystem revealVfx;
+
     #endregion
 
 
@@ -47,6 +57,7 @@ public class CatBed : MonoBehaviour
     public int FreeSlotCount => Capacity - reservedCount;
     // Ổ đã mở nhưng chưa nhận loại mèo nào
     public bool IsWaiting => IsUnlocked && catID == NO_CAT;
+    public bool IsShadowBed => isShadowBed;
 
     #endregion
 
@@ -59,6 +70,9 @@ public class CatBed : MonoBehaviour
             zoomTarget = transform;
 
         zoomTargetScale = zoomTarget.localScale;
+
+        if (targetCatBackgroundImage != null)
+            targetIconScale = targetCatBackgroundImage.transform.localScale;
     }
 
     private void OnDisable()
@@ -167,6 +181,7 @@ public class CatBed : MonoBehaviour
     void ApplyTargetCat(int targetCatID)
     {
         catID = targetCatID;
+        isRevealed = false;
 
         // Không còn loại mèo nào cho ổ này thì tắt icon, ổ đứng chờ
         bool hasTarget = catID != NO_CAT;
@@ -176,7 +191,7 @@ public class CatBed : MonoBehaviour
         if (!hasTarget)
             return;
 
-        targetCatImage.sprite = GetCatSprite(catID);
+        UpdateTargetIcon();
         UpdateCollectedCountText();
 
         PullCatsFromTray();
@@ -282,12 +297,17 @@ public class CatBed : MonoBehaviour
         catID = NO_CAT;
         reservedCount = 0;
         arrivedCount = 0;
+        isRevealed = false;
 
         foreach (Image catImage in catImages)
             catImage.gameObject.SetActive(false);
 
         if (targetCatBackgroundImage != null)
+        {
+            targetCatBackgroundImage.transform.DOKill();
+            targetCatBackgroundImage.transform.localScale = targetIconScale;
             targetCatBackgroundImage.gameObject.SetActive(false);
+        }
     }
 
     /// <summary>
@@ -307,6 +327,85 @@ public class CatBed : MonoBehaviour
     #endregion
 
 
+    #region SHADOW BED METHODS
+
+    /// <summary>
+    /// Bật / tắt ổ bóng đen cho cả level: mỗi lần ổ nhận loại mèo mới, icon là bóng đen
+    /// cho tới khi có con mèo đúng loại bay vào. GameManager gọi trước khi setup ổ.
+    /// </summary>
+    public void SetShadowBed(bool shadow)
+    {
+        isShadowBed = shadow;
+        isRevealed = false;
+
+        if (catID != NO_CAT)
+            UpdateTargetIcon();
+    }
+
+    /// <summary>
+    /// Có mèo đúng loại bay vào: icon đổi từ bóng đen sang mèo thật, nảy lên + VFX.
+    /// </summary>
+    void RevealTargetCat()
+    {
+        if (!isShadowBed || isRevealed || catID == NO_CAT)
+            return;
+
+        isRevealed = true;
+        UpdateTargetIcon();
+
+        if (targetCatBackgroundImage != null)
+        {
+            Transform icon = targetCatBackgroundImage.transform;
+            icon.DOKill();
+            icon.localScale = targetIconScale;
+            icon.DOPunchScale(targetIconScale * 0.3f, 0.3f, 1);
+
+            PlayRevealVfx(icon.position);
+        }
+    }
+
+    /// <summary>
+    /// Icon loại mèo của ổ: ổ bóng đen chưa lộ thì hiện sprite bóng đen, còn lại hiện mèo thật.
+    /// </summary>
+    void UpdateTargetIcon()
+    {
+        if (targetCatImage == null || catID == NO_CAT)
+            return;
+
+        Sprite sprite = isShadowBed && !isRevealed ? GetShadowSprite(catID) : null;
+        targetCatImage.sprite = sprite != null ? sprite : GetCatSprite(catID);
+    }
+
+    Sprite GetShadowSprite(int targetCatID)
+    {
+        Sprite[] sprites = GameManager.Instance.catShadowSprites;
+
+        if (sprites != null && targetCatID >= 0 && targetCatID < sprites.Length && sprites[targetCatID] != null)
+            return sprites[targetCatID];
+
+        return GameManager.Instance.catShadowSprite;
+    }
+
+    void PlayRevealVfx(Vector3 position)
+    {
+        if (revealVfxPrefab == null)
+            return;
+
+        if (revealVfx == null)
+        {
+            revealVfx = Instantiate(revealVfxPrefab, transform);
+            revealVfx.name = $"{name} - Reveal VFX";
+        }
+
+        revealVfx.transform.position = position;
+        revealVfx.gameObject.SetActive(true);
+        revealVfx.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        revealVfx.Play(true);
+    }
+
+    #endregion
+
+
     #region CAT METHODS
 
     /// <summary>
@@ -319,11 +418,14 @@ public class CatBed : MonoBehaviour
 
     /// <summary>
     /// Giữ 1 chỗ trong ổ ngay khi bấm mèo. Trả về index chỗ để mèo bay tới, -1 nếu ổ đầy.
+    /// Ổ bóng đen: con mèo đúng loại đầu tiên được nhận thì lộ loại mèo của ổ.
     /// </summary>
     public int ReserveSlot()
     {
         if (IsFull)
             return NO_CAT;
+
+        RevealTargetCat();
 
         return reservedCount++;
     }
