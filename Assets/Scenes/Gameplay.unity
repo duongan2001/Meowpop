@@ -26657,10 +26657,10 @@ MonoBehaviour:
     shadowCatBedCount: 0
     shadowCatBedOrders: 
   - level: 2
-    totalCatCount: 87
-    catTypeCount: 10
+    totalCatCount: 84
+    catTypeCount: 8
     minCatInBubble: 1
-    maxCatInBubble: 5
+    maxCatInBubble: 3
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
@@ -26677,14 +26677,14 @@ MonoBehaviour:
     twinCatBubbleOrders: 
     bombBubbleCount: 0
     bombBubbleOrders: 
-    bombCountdown: 5
-    shadowCatBedCount: 1
-    shadowCatBedOrders: 01000000
+    bombCountdown: 1
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
   - level: 3
-    totalCatCount: 96
-    catTypeCount: 10
+    totalCatCount: 99
+    catTypeCount: 9
     minCatInBubble: 1
-    maxCatInBubble: 5
+    maxCatInBubble: 3
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
@@ -26705,12 +26705,12 @@ MonoBehaviour:
     shadowCatBedCount: 0
     shadowCatBedOrders: 
   - level: 4
-    totalCatCount: 123
-    catTypeCount: 12
+    totalCatCount: 84
+    catTypeCount: 8
     minCatInBubble: 1
-    maxCatInBubble: 5
-    frozenBubbleCount: 0
-    frozenBubbleOrders: 
+    maxCatInBubble: 3
+    frozenBubbleCount: 2
+    frozenBubbleOrders: 060000000f000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
@@ -26729,12 +26729,12 @@ MonoBehaviour:
     shadowCatBedCount: 0
     shadowCatBedOrders: 
   - level: 5
-    totalCatCount: 117
-    catTypeCount: 12
+    totalCatCount: 99
+    catTypeCount: 9
     minCatInBubble: 1
-    maxCatInBubble: 5
-    frozenBubbleCount: 3
-    frozenBubbleOrders: 010000000f0000001e000000
+    maxCatInBubble: 3
+    frozenBubbleCount: 1
+    frozenBubbleOrders: 08000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
@@ -26753,12 +26753,12 @@ MonoBehaviour:
     shadowCatBedCount: 0
     shadowCatBedOrders: 
   - level: 6
-    totalCatCount: 126
-    catTypeCount: 12
+    totalCatCount: 102
+    catTypeCount: 9
     minCatInBubble: 1
-    maxCatInBubble: 5
-    frozenBubbleCount: 4
-    frozenBubbleOrders: 010000000a000000190000001e000000
+    maxCatInBubble: 4
+    frozenBubbleCount: 1
+    frozenBubbleOrders: 09000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
@@ -26777,12 +26777,12 @@ MonoBehaviour:
     shadowCatBedCount: 0
     shadowCatBedOrders: 
   - level: 7
-    totalCatCount: 102
-    catTypeCount: 12
+    totalCatCount: 117
+    catTypeCount: 10
     minCatInBubble: 1
-    maxCatInBubble: 5
+    maxCatInBubble: 4
     frozenBubbleCount: 2
-    frozenBubbleOrders: 0100000014000000
+    frozenBubbleOrders: 050000000c000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
@@ -26801,12 +26801,12 @@ MonoBehaviour:
     shadowCatBedCount: 0
     shadowCatBedOrders: 
   - level: 8
-    totalCatCount: 132
-    catTypeCount: 14
+    totalCatCount: 84
+    catTypeCount: 8
     minCatInBubble: 1
-    maxCatInBubble: 5
-    frozenBubbleCount: 3
-    frozenBubbleOrders: 0a000000140000001e000000
+    maxCatInBubble: 4
+    frozenBubbleCount: 1
+    frozenBubbleOrders: 06000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
@@ -26825,16 +26825,4812 @@ MonoBehaviour:
     shadowCatBedCount: 0
     shadowCatBedOrders: 
   - level: 9
-    totalCatCount: 162
-    catTypeCount: 16
+    totalCatCount: 105
+    catTypeCount: 9
+    minCatInBubble: 1
+    maxCatInBubble: 4
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 7
+      lockOrder: 4
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 10
+    totalCatCount: 120
+    catTypeCount: 10
+    minCatInBubble: 1
+    maxCatInBubble: 4
+    frozenBubbleCount: 2
+    frozenBubbleOrders: 050000000d000000
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 24
+      lockOrder: 10
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 11
+    totalCatCount: 84
+    catTypeCount: 8
+    minCatInBubble: 1
+    maxCatInBubble: 4
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 12
+    totalCatCount: 105
+    catTypeCount: 9
+    minCatInBubble: 1
+    maxCatInBubble: 4
+    frozenBubbleCount: 1
+    frozenBubbleOrders: 07000000
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 15
+      lockOrder: 3
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 13
+    totalCatCount: 105
+    catTypeCount: 9
+    minCatInBubble: 1
+    maxCatInBubble: 4
+    frozenBubbleCount: 2
+    frozenBubbleOrders: 060000000c000000
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 15
+      lockOrder: 3
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 14
+    totalCatCount: 123
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 4
+    frozenBubbleCount: 2
+    frozenBubbleOrders: 090000000e000000
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 20
+      lockOrder: 6
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 15
+    totalCatCount: 87
+    catTypeCount: 8
+    minCatInBubble: 1
+    maxCatInBubble: 4
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 14
+      lockOrder: 8
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 16
+    totalCatCount: 87
+    catTypeCount: 8
+    minCatInBubble: 1
+    maxCatInBubble: 4
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 2
+    mysteryBubbleOrders: 0a00000010000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 17
+    totalCatCount: 126
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 4
+    frozenBubbleCount: 2
+    frozenBubbleOrders: 0a00000010000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 3
+    mysteryBubbleOrders: 0f000000140000001b000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 18
+    totalCatCount: 111
+    catTypeCount: 10
+    minCatInBubble: 1
+    maxCatInBubble: 4
+    frozenBubbleCount: 2
+    frozenBubbleOrders: 020000000b000000
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 13
+      lockOrder: 6
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 19
+    totalCatCount: 87
+    catTypeCount: 8
+    minCatInBubble: 1
+    maxCatInBubble: 4
+    frozenBubbleCount: 1
+    frozenBubbleOrders: 0f000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 20
+    totalCatCount: 144
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 4
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 050000000a00000012000000
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 26
+      lockOrder: 6
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0c000000160000001900000023000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 21
+    totalCatCount: 90
+    catTypeCount: 8
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 2
+    mysteryBubbleOrders: 0a0000000e000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 22
+    totalCatCount: 111
+    catTypeCount: 10
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 1
     lockedBubbleOrders:
-    - keyOrder: 5
-      lockOrder: 1
+    - keyOrder: 22
+      lockOrder: 10
+    mysteryBubbleCount: 2
+    mysteryBubbleOrders: 0b00000015000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 23
+    totalCatCount: 114
+    catTypeCount: 10
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 12
+      lockOrder: 4
+    mysteryBubbleCount: 2
+    mysteryBubbleOrders: 0e00000016000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 24
+    totalCatCount: 132
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 020000000a00000012000000
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 16
+      lockOrder: 4
+    mysteryBubbleCount: 3
+    mysteryBubbleOrders: 0f0000001300000017000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 25
+    totalCatCount: 90
+    catTypeCount: 8
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 26
+    totalCatCount: 93
+    catTypeCount: 8
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 0b00000012000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 27
+    totalCatCount: 132
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 3
+    mysteryBubbleOrders: 0f0000001100000019000000
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 0400000010000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 28
+    totalCatCount: 117
+    catTypeCount: 10
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 1
+    shufflingBubbleOrders: 05000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 29
+    totalCatCount: 93
+    catTypeCount: 8
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 2
+    mysteryBubbleOrders: 0d0000000f000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 30
+    totalCatCount: 153
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 020000000b00000013000000
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 26
+      lockOrder: 8
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0e0000000f000000180000001b000000
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 0600000017000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 31
+    totalCatCount: 93
+    catTypeCount: 9
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 1
+    shufflingBubbleOrders: 06000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 32
+    totalCatCount: 117
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 3
+    mysteryBubbleOrders: 0a0000001200000016000000
+    shufflingBubbleCount: 1
+    shufflingBubbleOrders: 13000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 33
+    totalCatCount: 120
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 3
+    mysteryBubbleOrders: 0e0000000f00000014000000
+    shufflingBubbleCount: 1
+    shufflingBubbleOrders: 16000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 34
+    totalCatCount: 138
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 020000000d0000000e000000
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 21
+      lockOrder: 5
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 0800000011000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 35
+    totalCatCount: 96
+    catTypeCount: 9
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 2
+    frozenBubbleOrders: 070000000b000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 36
+    totalCatCount: 120
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 3
+    mysteryBubbleOrders: 0a0000001200000017000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 37
+    totalCatCount: 138
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 02000000090000000f000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0c000000100000001300000019000000
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 0600000014000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 38
+    totalCatCount: 123
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 9
+      lockOrder: 3
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 39
+    totalCatCount: 99
+    catTypeCount: 9
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 2
+    mysteryBubbleOrders: 0b00000014000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 40
+    totalCatCount: 99
+    catTypeCount: 9
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 2
+    woodenBoxOrders: 000000000c000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 41
+    totalCatCount: 99
+    catTypeCount: 9
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 1
+    woodenBoxOrders: 00000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 42
+    totalCatCount: 123
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 1
+    woodenBoxOrders: 00000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 43
+    totalCatCount: 126
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 1
+    shufflingBubbleOrders: 10000000
+    woodenBoxCount: 1
+    woodenBoxOrders: 00000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 44
+    totalCatCount: 144
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 22
+      lockOrder: 9
+    - keyOrder: 29
+      lockOrder: 15
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 0500000019000000
+    woodenBoxCount: 2
+    woodenBoxOrders: 0000000010000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 45
+    totalCatCount: 99
+    catTypeCount: 9
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 1
+    woodenBoxOrders: 00000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 46
+    totalCatCount: 126
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 1
+    woodenBoxOrders: 00000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 47
+    totalCatCount: 147
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0d00000011000000180000001b000000
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 080000001a000000
+    woodenBoxCount: 2
+    woodenBoxOrders: 000000000e000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 48
+    totalCatCount: 126
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 020000000b00000010000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 1
+    woodenBoxOrders: 00000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 49
+    totalCatCount: 102
+    catTypeCount: 9
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 8
+      lockOrder: 4
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 50
+    totalCatCount: 168
+    catTypeCount: 13
+    minCatInBubble: 2
+    maxCatInBubble: 5
+    frozenBubbleCount: 4
+    frozenBubbleOrders: 020000000c0000000e00000012000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 050000001000000020000000
+    woodenBoxCount: 2
+    woodenBoxOrders: 0000000010000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 51
+    totalCatCount: 102
+    catTypeCount: 9
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 52
+    totalCatCount: 129
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 16
+      lockOrder: 4
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 53
+    totalCatCount: 129
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 1
+    woodenBoxOrders: 00000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 54
+    totalCatCount: 150
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 4
+    frozenBubbleOrders: 05000000080000000c00000014000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 0a00000019000000
+    woodenBoxCount: 2
+    woodenBoxOrders: 0000000010000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 55
+    totalCatCount: 105
+    catTypeCount: 10
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 1
+    shufflingBubbleOrders: 15000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 56
+    totalCatCount: 132
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 0f00000016000000
+    woodenBoxCount: 1
+    woodenBoxOrders: 00000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 57
+    totalCatCount: 153
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 4
+    frozenBubbleOrders: 030000000a0000000e00000013000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 050000001b000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 58
+    totalCatCount: 132
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 04000000090000000e000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 1
+    woodenBoxOrders: 00000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 59
+    totalCatCount: 105
+    catTypeCount: 10
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 3
+    shadowCatOrders:
+    - bubbleOrder: 7
+      catCount: 2
+    - bubbleOrder: 19
+      catCount: 1
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 60
+    totalCatCount: 174
+    catTypeCount: 14
+    minCatInBubble: 2
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 29
+      lockOrder: 9
+    - keyOrder: 32
+      lockOrder: 17
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 3
+    woodenBoxOrders: 000000000c00000018000000
+    shadowCatCount: 7
+    shadowCatOrders:
+    - bubbleOrder: 2
+      catCount: 2
+    - bubbleOrder: 14
+      catCount: 2
+    - bubbleOrder: 20
+      catCount: 2
+    - bubbleOrder: 28
+      catCount: 1
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 61
+    totalCatCount: 108
+    catTypeCount: 10
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 1
+    shufflingBubbleOrders: 08000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 62
+    totalCatCount: 135
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 2
+    woodenBoxOrders: 000000000d000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 63
+    totalCatCount: 135
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 0f00000010000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 64
+    totalCatCount: 156
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 4
+    frozenBubbleOrders: 030000000b0000001000000015000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 0e0000001d000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 65
+    totalCatCount: 108
+    catTypeCount: 10
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 1
+    woodenBoxOrders: 00000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 66
+    totalCatCount: 135
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 060000000700000011000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 67
+    totalCatCount: 156
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 5
+    mysteryBubbleOrders: 0a0000001200000013000000180000001e000000
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 060000001400000017000000
+    woodenBoxCount: 2
+    woodenBoxOrders: 0000000012000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 68
+    totalCatCount: 138
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 2
+    woodenBoxOrders: 0000000010000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 69
+    totalCatCount: 111
+    catTypeCount: 10
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 1
+    woodenBoxOrders: 00000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 70
+    totalCatCount: 180
+    catTypeCount: 14
+    minCatInBubble: 2
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 22
+      lockOrder: 9
+    - keyOrder: 28
+      lockOrder: 15
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 0a0000001800000024000000
+    woodenBoxCount: 3
+    woodenBoxOrders: 000000000a00000016000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 71
+    totalCatCount: 111
+    catTypeCount: 10
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 0b00000010000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 72
+    totalCatCount: 138
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 2
+    woodenBoxOrders: 000000000f000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 73
+    totalCatCount: 141
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 2
+    woodenBoxOrders: 000000000f000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 74
+    totalCatCount: 162
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 17
+      lockOrder: 4
+    - keyOrder: 21
+      lockOrder: 11
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 7
+    shadowCatOrders:
+    - bubbleOrder: 5
+      catCount: 1
+    - bubbleOrder: 13
+      catCount: 2
+    - bubbleOrder: 16
+      catCount: 1
+    - bubbleOrder: 23
+      catCount: 1
+    - bubbleOrder: 31
+      catCount: 2
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 75
+    totalCatCount: 114
+    catTypeCount: 10
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 76
+    totalCatCount: 141
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 0e00000012000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 77
+    totalCatCount: 162
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 050000000e00000020000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 7
+    shadowCatOrders:
+    - bubbleOrder: 8
+      catCount: 2
+    - bubbleOrder: 10
+      catCount: 2
+    - bubbleOrder: 20
+      catCount: 2
+    - bubbleOrder: 31
+      catCount: 1
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 78
+    totalCatCount: 141
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 050000000900000012000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 79
+    totalCatCount: 114
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 80
+    totalCatCount: 186
+    catTypeCount: 15
+    minCatInBubble: 2
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 25
+      lockOrder: 8
+    - keyOrder: 33
+      lockOrder: 18
+    mysteryBubbleCount: 6
+    mysteryBubbleOrders: 0b00000011000000170000001c0000002000000026000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 8
+    shadowCatOrders:
+    - bubbleOrder: 6
+      catCount: 1
+    - bubbleOrder: 12
+      catCount: 2
+    - bubbleOrder: 16
+      catCount: 2
+    - bubbleOrder: 22
+      catCount: 1
+    - bubbleOrder: 30
+      catCount: 1
+    - bubbleOrder: 35
+      catCount: 1
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 81
+    totalCatCount: 114
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 0c00000016000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 82
+    totalCatCount: 144
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0c00000010000000160000001b000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 83
+    totalCatCount: 144
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0b00000010000000160000001a000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 84
+    totalCatCount: 117
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 2
+    twinCatBubbleOrders: 0700000016000000
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 85
+    totalCatCount: 117
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 2
+    woodenBoxOrders: 000000000d000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 86
+    totalCatCount: 147
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 15
+      lockOrder: 7
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0d00000011000000140000001c000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 87
+    totalCatCount: 168
+    catTypeCount: 14
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 0d0000000f0000001c000000
+    woodenBoxCount: 3
+    woodenBoxOrders: 000000000b00000015000000
+    shadowCatCount: 7
+    shadowCatOrders:
+    - bubbleOrder: 8
+      catCount: 1
+    - bubbleOrder: 16
+      catCount: 2
+    - bubbleOrder: 24
+      catCount: 2
+    - bubbleOrder: 33
+      catCount: 2
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 88
+    totalCatCount: 147
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 6
+    shadowCatOrders:
+    - bubbleOrder: 8
+      catCount: 1
+    - bubbleOrder: 15
+      catCount: 2
+    - bubbleOrder: 20
+      catCount: 2
+    - bubbleOrder: 25
+      catCount: 1
+    twinCatCount: 1
+    twinCatBubbleOrders: 1d000000
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 89
+    totalCatCount: 117
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 90
+    totalCatCount: 192
+    catTypeCount: 15
+    minCatInBubble: 2
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 4
+    shufflingBubbleOrders: 0b000000140000001c00000021000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 9
+    shadowCatOrders:
+    - bubbleOrder: 4
+      catCount: 2
+    - bubbleOrder: 13
+      catCount: 2
+    - bubbleOrder: 21
+      catCount: 2
+    - bubbleOrder: 29
+      catCount: 1
+    - bubbleOrder: 36
+      catCount: 2
+    twinCatCount: 3
+    twinCatBubbleOrders: 090000001600000025000000
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 91
+    totalCatCount: 120
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 2
+    woodenBoxOrders: 000000000e000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 92
+    totalCatCount: 150
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 1
+    twinCatBubbleOrders: 03000000
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 93
+    totalCatCount: 150
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0e0000000f000000170000001b000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 2
+    twinCatBubbleOrders: 080000001d000000
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 94
+    totalCatCount: 171
+    catTypeCount: 14
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 4
+    frozenBubbleOrders: 040000000b0000000d00000015000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 2
+    twinCatBubbleOrders: 0900000018000000
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 95
+    totalCatCount: 120
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 96
+    totalCatCount: 150
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 2
+    woodenBoxOrders: 000000000d000000
+    shadowCatCount: 6
+    shadowCatOrders:
+    - bubbleOrder: 3
+      catCount: 2
+    - bubbleOrder: 9
+      catCount: 2
+    - bubbleOrder: 19
+      catCount: 1
+    - bubbleOrder: 27
+      catCount: 1
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 97
+    totalCatCount: 174
+    catTypeCount: 14
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 4
+    frozenBubbleOrders: 04000000090000000d00000018000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 5
+    mysteryBubbleOrders: 0c00000010000000150000001b00000021000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 98
+    totalCatCount: 153
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 12
+      lockOrder: 3
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 7
+    shadowCatOrders:
+    - bubbleOrder: 6
+      catCount: 2
+    - bubbleOrder: 10
+      catCount: 1
+    - bubbleOrder: 18
+      catCount: 2
+    - bubbleOrder: 24
+      catCount: 2
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 99
+    totalCatCount: 123
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 5
+    shadowCatOrders:
+    - bubbleOrder: 8
+      catCount: 2
+    - bubbleOrder: 10
+      catCount: 1
+    - bubbleOrder: 19
+      catCount: 2
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 100
+    totalCatCount: 195
+    catTypeCount: 15
+    minCatInBubble: 2
+    maxCatInBubble: 5
+    frozenBubbleCount: 5
+    frozenBubbleOrders: 02000000070000000e0000001400000019000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 6
+    mysteryBubbleOrders: 0c00000012000000150000001b0000002200000025000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 10
+    shadowCatOrders:
+    - bubbleOrder: 4
+      catCount: 2
+    - bubbleOrder: 9
+      catCount: 1
+    - bubbleOrder: 16
+      catCount: 2
+    - bubbleOrder: 24
+      catCount: 2
+    - bubbleOrder: 30
+      catCount: 1
+    - bubbleOrder: 36
+      catCount: 2
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 101
+    totalCatCount: 123
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 102
+    totalCatCount: 153
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 020000000d00000013000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 2
+    twinCatBubbleOrders: 0b00000012000000
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 103
+    totalCatCount: 153
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 060000000900000011000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 0b000000150000001d000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 104
+    totalCatCount: 177
+    catTypeCount: 14
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 4
+    frozenBubbleOrders: 050000000d0000001300000019000000
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 16
+      lockOrder: 6
+    - keyOrder: 28
+      lockOrder: 15
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 0c0000001600000022000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 105
+    totalCatCount: 123
+    catTypeCount: 11
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 106
+    totalCatCount: 156
+    catTypeCount: 13
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 020000000b00000011000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 7
+    shadowCatOrders:
+    - bubbleOrder: 5
+      catCount: 1
+    - bubbleOrder: 13
+      catCount: 2
+    - bubbleOrder: 16
+      catCount: 2
+    - bubbleOrder: 25
+      catCount: 1
+    - bubbleOrder: 28
+      catCount: 1
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 107
+    totalCatCount: 180
+    catTypeCount: 14
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 5
+    mysteryBubbleOrders: 0c00000012000000160000001c00000020000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 3
+    woodenBoxOrders: 000000000a00000016000000
+    shadowCatCount: 9
+    shadowCatOrders:
+    - bubbleOrder: 2
+      catCount: 1
+    - bubbleOrder: 8
+      catCount: 2
+    - bubbleOrder: 16
+      catCount: 1
+    - bubbleOrder: 20
+      catCount: 2
+    - bubbleOrder: 30
+      catCount: 1
+    - bubbleOrder: 35
+      catCount: 2
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 108
+    totalCatCount: 156
+    catTypeCount: 14
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 2
+    twinCatBubbleOrders: 0e0000001e000000
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 109
+    totalCatCount: 126
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 2
+    woodenBoxOrders: 000000000c000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 110
+    totalCatCount: 195
+    catTypeCount: 16
+    minCatInBubble: 2
+    maxCatInBubble: 5
+    frozenBubbleCount: 5
+    frozenBubbleOrders: 04000000090000000d000000110000001b000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 6
+    mysteryBubbleOrders: 0c00000013000000180000001d0000001f00000026000000
+    shufflingBubbleCount: 4
+    shufflingBubbleOrders: 08000000120000001700000021000000
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 10
+    shadowCatOrders:
+    - bubbleOrder: 3
+      catCount: 1
+    - bubbleOrder: 10
+      catCount: 1
+    - bubbleOrder: 14
+      catCount: 1
+    - bubbleOrder: 16
+      catCount: 1
+    - bubbleOrder: 22
+      catCount: 1
+    - bubbleOrder: 26
+      catCount: 2
+    - bubbleOrder: 34
+      catCount: 2
+    - bubbleOrder: 35
+      catCount: 1
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 111
+    totalCatCount: 126
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0d0000000e0000001300000018000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 112
+    totalCatCount: 159
+    catTypeCount: 14
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 050000000f00000011000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 8
+    shadowCatOrders:
+    - bubbleOrder: 2
+      catCount: 1
+    - bubbleOrder: 13
+      catCount: 1
+    - bubbleOrder: 18
+      catCount: 2
+    - bubbleOrder: 24
+      catCount: 2
+    - bubbleOrder: 28
+      catCount: 2
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 113
+    totalCatCount: 159
+    catTypeCount: 14
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0a00000010000000170000001d000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 114
+    totalCatCount: 183
+    catTypeCount: 15
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 5
+    mysteryBubbleOrders: 0d00000010000000180000001c00000025000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 3
+    woodenBoxOrders: 000000000c00000017000000
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 3
+    twinCatBubbleOrders: 030000001700000022000000
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 115
+    totalCatCount: 129
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 116
+    totalCatCount: 129
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 1
+    bombBubbleOrders: 0d000000
+    bombCountdown: 15
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 117
+    totalCatCount: 183
+    catTypeCount: 15
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 5
+    mysteryBubbleOrders: 0a00000014000000150000001f00000025000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 3
+    twinCatBubbleOrders: 090000001100000021000000
+    bombBubbleCount: 1
+    bombBubbleOrders: 0d000000
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 118
+    totalCatCount: 162
+    catTypeCount: 14
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 030000000900000014000000
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0a00000012000000180000001d000000
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 119
+    totalCatCount: 129
+    catTypeCount: 12
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 120
+    totalCatCount: 195
+    catTypeCount: 16
+    minCatInBubble: 2
+    maxCatInBubble: 5
+    frozenBubbleCount: 5
+    frozenBubbleOrders: 02000000080000000c000000110000001b000000
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 25
+      lockOrder: 10
+    - keyOrder: 33
+      lockOrder: 15
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 4
+    twinCatBubbleOrders: 070000000d0000001600000023000000
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
+    mysteryBubbleCount: 0
+    mysteryBubbleOrders: 
+    shufflingBubbleCount: 0
+    shufflingBubbleOrders: 
+    woodenBoxCount: 0
+    woodenBoxOrders: 
+    shadowCatCount: 0
+    shadowCatOrders: []
+    twinCatCount: 0
+    twinCatBubbleOrders: 
+    bombBubbleCount: 0
+    bombBubbleOrders: 
+    bombCountdown: 10
+    shadowCatBedCount: 0
+    shadowCatBedOrders: 
+  - level: 200
+    totalCatCount: 1000
+    catTypeCount: 1000
+    minCatInBubble: 1
+    maxCatInBubble: 5
+    frozenBubbleCount: 0
+    frozenBubbleOrders: 
+    lockedBubbleCount: 0
+    lockedBubbleOrders: []
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
