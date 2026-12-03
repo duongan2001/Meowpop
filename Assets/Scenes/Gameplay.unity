@@ -160,10 +160,10 @@ RectTransform:
   - {fileID: 1919891430}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 168.75, y: 0}
-  m_SizeDelta: {x: 257.5, y: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 152.51923}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8076139
 MonoBehaviour:
@@ -3191,8 +3191,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 296023344}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1.6}
-  m_AnchorMax: {x: 1, y: 1.8}
+  m_AnchorMin: {x: 0, y: 1.15}
+  m_AnchorMax: {x: 1, y: 1.3}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -90, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -3232,8 +3232,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 25, y: 0}
-  m_SizeDelta: {x: -250, y: 0}
+  m_AnchoredPosition: {x: 50, y: 0}
+  m_SizeDelta: {x: -300, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &157811575
 MonoBehaviour:
@@ -5951,10 +5951,10 @@ RectTransform:
   - {fileID: 1238068828}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 703.75, y: 0}
-  m_SizeDelta: {x: 257.5, y: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 152.51923}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &347683247
 MonoBehaviour:
@@ -14530,10 +14530,10 @@ RectTransform:
   - {fileID: 1613894423}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 436.25, y: 0}
-  m_SizeDelta: {x: 257.5, y: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 152.51923}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1015292448
 MonoBehaviour:
@@ -16490,8 +16490,8 @@ MonoBehaviour:
   bubbleSpacing: 10
   maxPlaceAttempts: 50
   bubbleSpawnInterval: 0.5
-  uprightBubbleCount: 30
-  maxActiveBubbles: 30
+  uprightBubbleCount: 25
+  maxActiveBubbles: 25
   frozenNeighborDistance: 60
   woodenBoxPrefab: {fileID: 7286702907499147296, guid: c587ad63462a15d4cb551072717418d2, type: 3}
   woodenBoxNeighborDistance: 60
@@ -21211,10 +21211,10 @@ RectTransform:
   - {fileID: 2144054587}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 971.25, y: 0}
-  m_SizeDelta: {x: 257.5, y: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 152.51923}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1508016004
 MonoBehaviour:
@@ -29726,9 +29726,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 121
+    totalCatCount: 129
+    catTypeCount: 12
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -29741,8 +29741,16 @@ MonoBehaviour:
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
-    shadowCatCount: 0
-    shadowCatOrders: []
+    shadowCatCount: 7
+    shadowCatOrders:
+    - bubbleOrder: 6
+      catCount: 2
+    - bubbleOrder: 9
+      catCount: 1
+    - bubbleOrder: 15
+      catCount: 2
+    - bubbleOrder: 0
+      catCount: 0
     twinCatCount: 0
     twinCatBubbleOrders: 
     bombBubbleCount: 0
@@ -29750,13 +29758,13 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 122
+    totalCatCount: 162
+    catTypeCount: 14
     minCatInBubble: 1
     maxCatInBubble: 5
-    frozenBubbleCount: 0
-    frozenBubbleOrders: 
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 080000000d00000012000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
@@ -29767,16 +29775,16 @@ MonoBehaviour:
     woodenBoxOrders: 
     shadowCatCount: 0
     shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
+    twinCatCount: 2
+    twinCatBubbleOrders: 110000001a000000
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 123
+    totalCatCount: 162
+    catTypeCount: 14
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -29785,10 +29793,10 @@ MonoBehaviour:
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 050000001300000021000000
+    woodenBoxCount: 3
+    woodenBoxOrders: 000000000d00000015000000
     shadowCatCount: 0
     shadowCatOrders: []
     twinCatCount: 0
@@ -29798,15 +29806,19 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 124
+    totalCatCount: 189
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 22
+      lockOrder: 9
+    - keyOrder: 32
+      lockOrder: 17
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
@@ -29815,16 +29827,16 @@ MonoBehaviour:
     woodenBoxOrders: 
     shadowCatCount: 0
     shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
+    twinCatCount: 3
+    twinCatBubbleOrders: 03000000130000001e000000
+    bombBubbleCount: 1
+    bombBubbleOrders: 0d000000
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 125
+    totalCatCount: 132
+    catTypeCount: 12
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -29846,9 +29858,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 126
+    totalCatCount: 165
+    catTypeCount: 14
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -29861,28 +29873,38 @@ MonoBehaviour:
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
-    shadowCatCount: 0
-    shadowCatOrders: []
+    shadowCatCount: 8
+    shadowCatOrders:
+    - bubbleOrder: 2
+      catCount: 2
+    - bubbleOrder: 8
+      catCount: 1
+    - bubbleOrder: 18
+      catCount: 2
+    - bubbleOrder: 22
+      catCount: 2
+    - bubbleOrder: 31
+      catCount: 1
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    bombBubbleCount: 1
+    bombBubbleOrders: 0a000000
+    bombCountdown: 12
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 127
+    totalCatCount: 189
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
-    frozenBubbleCount: 0
-    frozenBubbleOrders: 
+    frozenBubbleCount: 4
+    frozenBubbleOrders: 060000000a0000001200000018000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 0e000000110000001d000000
     woodenBoxCount: 0
     woodenBoxOrders: 
     shadowCatCount: 0
@@ -29894,9 +29916,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 128
+    totalCatCount: 165
+    catTypeCount: 14
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -29905,22 +29927,22 @@ MonoBehaviour:
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 08000000150000001a000000
     woodenBoxCount: 0
     woodenBoxOrders: 
     shadowCatCount: 0
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    bombBubbleCount: 1
+    bombBubbleOrders: 0b000000
+    bombCountdown: 12
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 129
+    totalCatCount: 132
+    catTypeCount: 12
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -29942,10 +29964,10 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
-    minCatInBubble: 1
+  - level: 130
+    totalCatCount: 195
+    catTypeCount: 16
+    minCatInBubble: 2
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
@@ -29953,22 +29975,22 @@ MonoBehaviour:
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
+    shufflingBubbleCount: 4
+    shufflingBubbleOrders: 0c0000000e000000170000001f000000
+    woodenBoxCount: 4
+    woodenBoxOrders: 0000000009000000130000001b000000
     shadowCatCount: 0
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    bombBubbleCount: 1
+    bombBubbleOrders: 0a000000
+    bombCountdown: 8
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 131
+    totalCatCount: 132
+    catTypeCount: 12
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -29977,8 +29999,8 @@ MonoBehaviour:
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
+    shufflingBubbleCount: 2
+    shufflingBubbleOrders: 0600000018000000
     woodenBoxCount: 0
     woodenBoxOrders: 
     shadowCatCount: 0
@@ -29990,13 +30012,13 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 132
+    totalCatCount: 168
+    catTypeCount: 14
     minCatInBubble: 1
     maxCatInBubble: 5
-    frozenBubbleCount: 0
-    frozenBubbleOrders: 
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 030000000e00000017000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
@@ -30009,14 +30031,14 @@ MonoBehaviour:
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    bombBubbleCount: 1
+    bombBubbleOrders: 0a000000
+    bombCountdown: 12
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 133
+    totalCatCount: 168
+    catTypeCount: 14
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30027,8 +30049,8 @@ MonoBehaviour:
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
+    woodenBoxCount: 3
+    woodenBoxOrders: 000000000c00000017000000
     shadowCatCount: 0
     shadowCatOrders: []
     twinCatCount: 0
@@ -30038,9 +30060,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 134
+    totalCatCount: 192
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30055,16 +30077,16 @@ MonoBehaviour:
     woodenBoxOrders: 
     shadowCatCount: 0
     shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
+    twinCatCount: 4
+    twinCatBubbleOrders: 09000000110000001a0000001e000000
+    bombBubbleCount: 1
+    bombBubbleOrders: 0c000000
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 135
+    totalCatCount: 135
+    catTypeCount: 12
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30079,22 +30101,24 @@ MonoBehaviour:
     woodenBoxOrders: 
     shadowCatCount: 0
     shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
+    twinCatCount: 2
+    twinCatBubbleOrders: 0400000012000000
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 136
+    totalCatCount: 168
+    catTypeCount: 14
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 13
+      lockOrder: 7
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
@@ -30105,26 +30129,30 @@ MonoBehaviour:
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    bombBubbleCount: 1
+    bombBubbleOrders: 0b000000
+    bombCountdown: 12
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 137
+    totalCatCount: 195
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 23
+      lockOrder: 7
+    - keyOrder: 25
+      lockOrder: 15
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 0c000000160000001f000000
+    woodenBoxCount: 3
+    woodenBoxOrders: 000000000e0000001a000000
     shadowCatCount: 0
     shadowCatOrders: []
     twinCatCount: 0
@@ -30134,9 +30162,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 138
+    totalCatCount: 168
+    catTypeCount: 14
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30145,10 +30173,10 @@ MonoBehaviour:
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 050000000e0000001c000000
+    woodenBoxCount: 3
+    woodenBoxOrders: 000000000c00000016000000
     shadowCatCount: 0
     shadowCatOrders: []
     twinCatCount: 0
@@ -30158,15 +30186,17 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 139
+    totalCatCount: 135
+    catTypeCount: 12
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 13
+      lockOrder: 7
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
@@ -30182,33 +30212,49 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
-    minCatInBubble: 1
+  - level: 140
+    totalCatCount: 195
+    catTypeCount: 16
+    minCatInBubble: 2
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 19
+      lockOrder: 3
+    - keyOrder: 32
+      lockOrder: 15
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
-    shadowCatCount: 0
-    shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    shadowCatCount: 11
+    shadowCatOrders:
+    - bubbleOrder: 7
+      catCount: 2
+    - bubbleOrder: 8
+      catCount: 2
+    - bubbleOrder: 20
+      catCount: 1
+    - bubbleOrder: 24
+      catCount: 2
+    - bubbleOrder: 28
+      catCount: 2
+    - bubbleOrder: 39
+      catCount: 2
+    twinCatCount: 4
+    twinCatBubbleOrders: 06000000120000001500000026000000
+    bombBubbleCount: 1
+    bombBubbleOrders: 05000000
+    bombCountdown: 8
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 141
+    totalCatCount: 138
+    catTypeCount: 12
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30223,20 +30269,20 @@ MonoBehaviour:
     woodenBoxOrders: 
     shadowCatCount: 0
     shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
+    twinCatCount: 2
+    twinCatBubbleOrders: 0d00000018000000
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 142
+    totalCatCount: 171
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
-    frozenBubbleCount: 0
-    frozenBubbleOrders: 
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 070000000b00000014000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
@@ -30254,21 +30300,21 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 143
+    totalCatCount: 171
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
-    mysteryBubbleCount: 0
-    mysteryBubbleOrders: 
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0a000000130000001a0000001d000000
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
+    woodenBoxCount: 3
+    woodenBoxOrders: 000000000c00000017000000
     shadowCatCount: 0
     shadowCatOrders: []
     twinCatCount: 0
@@ -30278,13 +30324,13 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 144
+    totalCatCount: 195
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
-    frozenBubbleCount: 0
-    frozenBubbleOrders: 
+    frozenBubbleCount: 4
+    frozenBubbleOrders: 040000000c0000001100000015000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
@@ -30297,14 +30343,14 @@ MonoBehaviour:
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
+    bombBubbleCount: 2
+    bombBubbleOrders: 060000000e000000
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 145
+    totalCatCount: 138
+    catTypeCount: 13
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30326,9 +30372,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 146
+    totalCatCount: 174
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30339,20 +30385,20 @@ MonoBehaviour:
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
+    woodenBoxCount: 3
+    woodenBoxOrders: 000000000a00000017000000
     shadowCatCount: 0
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    bombBubbleCount: 1
+    bombBubbleOrders: 12000000
+    bombCountdown: 12
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 147
+    totalCatCount: 195
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30363,20 +30409,30 @@ MonoBehaviour:
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
-    shadowCatCount: 0
-    shadowCatOrders: []
+    woodenBoxCount: 3
+    woodenBoxOrders: 000000000c0000001b000000
+    shadowCatCount: 10
+    shadowCatOrders:
+    - bubbleOrder: 7
+      catCount: 2
+    - bubbleOrder: 13
+      catCount: 2
+    - bubbleOrder: 23
+      catCount: 2
+    - bubbleOrder: 24
+      catCount: 2
+    - bubbleOrder: 38
+      catCount: 2
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
+    bombBubbleCount: 2
+    bombBubbleOrders: 0a0000000e000000
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 148
+    totalCatCount: 174
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30393,14 +30449,14 @@ MonoBehaviour:
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    bombBubbleCount: 1
+    bombBubbleOrders: 10000000
+    bombCountdown: 12
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 149
+    totalCatCount: 137
+    catTypeCount: 13
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30422,23 +30478,41 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
-    minCatInBubble: 1
+  - level: 150
+    totalCatCount: 195
+    catTypeCount: 16
+    minCatInBubble: 2
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 24
+      lockOrder: 9
+    - keyOrder: 23
+      lockOrder: 11
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
+    shufflingBubbleCount: 4
+    shufflingBubbleOrders: 040000000e0000001e00000026000000
     woodenBoxCount: 0
     woodenBoxOrders: 
-    shadowCatCount: 0
-    shadowCatOrders: []
+    shadowCatCount: 11
+    shadowCatOrders:
+    - bubbleOrder: 6
+      catCount: 2
+    - bubbleOrder: 10
+      catCount: 1
+    - bubbleOrder: 13
+      catCount: 2
+    - bubbleOrder: 20
+      catCount: 2
+    - bubbleOrder: 26
+      catCount: 2
+    - bubbleOrder: 32
+      catCount: 1
+    - bubbleOrder: 36
+      catCount: 1
     twinCatCount: 0
     twinCatBubbleOrders: 
     bombBubbleCount: 0
@@ -30446,13 +30520,13 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 151
+    totalCatCount: 141
+    catTypeCount: 13
     minCatInBubble: 1
     maxCatInBubble: 5
-    frozenBubbleCount: 0
-    frozenBubbleOrders: 
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 06000000080000000f000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
@@ -30470,15 +30544,17 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 152
+    totalCatCount: 174
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 16
+      lockOrder: 9
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
@@ -30494,19 +30570,19 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 153
+    totalCatCount: 177
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
-    mysteryBubbleCount: 0
-    mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0d000000130000001d00000021000000
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 060000000f00000024000000
     woodenBoxCount: 0
     woodenBoxOrders: 
     shadowCatCount: 0
@@ -30518,15 +30594,19 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 154
+    totalCatCount: 195
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 20
+      lockOrder: 4
+    - keyOrder: 28
+      lockOrder: 17
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
@@ -30537,14 +30617,14 @@ MonoBehaviour:
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
+    bombBubbleCount: 2
+    bombBubbleOrders: 0900000013000000
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 155
+    totalCatCount: 141
+    catTypeCount: 13
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30566,9 +30646,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 156
+    totalCatCount: 141
+    catTypeCount: 13
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30588,35 +30668,35 @@ MonoBehaviour:
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
-    shadowCatBedCount: 0
-    shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+    shadowCatBedCount: 1
+    shadowCatBedOrders: 02000000
+  - level: 157
+    totalCatCount: 195
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
-    mysteryBubbleCount: 0
-    mysteryBubbleOrders: 
+    mysteryBubbleCount: 5
+    mysteryBubbleOrders: 0e00000011000000170000001f00000022000000
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
     shadowCatCount: 0
     shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
+    twinCatCount: 4
+    twinCatBubbleOrders: 05000000120000001500000025000000
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
-    shadowCatBedCount: 0
-    shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+    shadowCatBedCount: 1
+    shadowCatBedOrders: 01000000
+  - level: 158
+    totalCatCount: 177
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30633,14 +30713,14 @@ MonoBehaviour:
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    bombBubbleCount: 1
+    bombBubbleOrders: 0d000000
+    bombCountdown: 12
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 159
+    totalCatCount: 144
+    catTypeCount: 13
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30662,19 +30742,23 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
-    minCatInBubble: 1
+  - level: 160
+    totalCatCount: 195
+    catTypeCount: 16
+    minCatInBubble: 2
     maxCatInBubble: 5
-    frozenBubbleCount: 0
-    frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    frozenBubbleCount: 5
+    frozenBubbleOrders: 050000000a0000000f0000001400000016000000
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 21
+      lockOrder: 9
+    - keyOrder: 30
+      lockOrder: 11
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
+    shufflingBubbleCount: 4
+    shufflingBubbleOrders: 04000000120000001900000021000000
     woodenBoxCount: 0
     woodenBoxOrders: 
     shadowCatCount: 0
@@ -30686,9 +30770,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 161
+    totalCatCount: 144
+    catTypeCount: 13
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30710,9 +30794,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 162
+    totalCatCount: 180
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30732,11 +30816,11 @@ MonoBehaviour:
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
-    shadowCatBedCount: 0
-    shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+    shadowCatBedCount: 1
+    shadowCatBedOrders: 02000000
+  - level: 163
+    totalCatCount: 180
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30745,8 +30829,8 @@ MonoBehaviour:
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 080000000f0000001a000000
     woodenBoxCount: 0
     woodenBoxOrders: 
     shadowCatCount: 0
@@ -30758,9 +30842,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 164
+    totalCatCount: 195
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30773,18 +30857,30 @@ MonoBehaviour:
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
-    shadowCatCount: 0
-    shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
+    shadowCatCount: 10
+    shadowCatOrders:
+    - bubbleOrder: 2
+      catCount: 2
+    - bubbleOrder: 12
+      catCount: 2
+    - bubbleOrder: 19
+      catCount: 1
+    - bubbleOrder: 22
+      catCount: 2
+    - bubbleOrder: 29
+      catCount: 2
+    - bubbleOrder: 33
+      catCount: 1
+    twinCatCount: 4
+    twinCatBubbleOrders: 040000000e0000001c0000001f000000
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 165
+    totalCatCount: 144
+    catTypeCount: 13
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30806,15 +30902,17 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 166
+    totalCatCount: 180
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 13
+      lockOrder: 4
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
@@ -30830,9 +30928,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 167
+    totalCatCount: 195
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30845,28 +30943,38 @@ MonoBehaviour:
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
-    shadowCatCount: 0
-    shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
+    shadowCatCount: 10
+    shadowCatOrders:
+    - bubbleOrder: 2
+      catCount: 2
+    - bubbleOrder: 15
+      catCount: 2
+    - bubbleOrder: 22
+      catCount: 2
+    - bubbleOrder: 30
+      catCount: 2
+    - bubbleOrder: 39
+      catCount: 2
+    twinCatCount: 4
+    twinCatBubbleOrders: 080000000d0000001900000022000000
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
-    shadowCatBedCount: 0
-    shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+    shadowCatBedCount: 1
+    shadowCatBedOrders: 02000000
+  - level: 168
+    totalCatCount: 183
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
-    mysteryBubbleCount: 0
-    mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0d000000160000001800000020000000
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 04000000130000001b000000
     woodenBoxCount: 0
     woodenBoxOrders: 
     shadowCatCount: 0
@@ -30878,9 +30986,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 169
+    totalCatCount: 147
+    catTypeCount: 13
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30902,33 +31010,49 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
-    minCatInBubble: 1
+  - level: 170
+    totalCatCount: 195
+    catTypeCount: 16
+    minCatInBubble: 2
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 15
+      lockOrder: 3
+    - keyOrder: 32
+      lockOrder: 13
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
-    shadowCatCount: 0
-    shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
+    woodenBoxCount: 4
+    woodenBoxOrders: 000000000a000000100000001d000000
+    shadowCatCount: 11
+    shadowCatOrders:
+    - bubbleOrder: 2
+      catCount: 2
+    - bubbleOrder: 9
+      catCount: 2
+    - bubbleOrder: 16
+      catCount: 2
+    - bubbleOrder: 22
+      catCount: 2
+    - bubbleOrder: 29
+      catCount: 1
+    - bubbleOrder: 37
+      catCount: 2
+    twinCatCount: 5
+    twinCatBubbleOrders: 070000000b000000140000001b00000026000000
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 171
+    totalCatCount: 147
+    catTypeCount: 13
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30945,22 +31069,22 @@ MonoBehaviour:
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    bombBubbleCount: 1
+    bombBubbleOrders: 15000000
+    bombCountdown: 15
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 172
+    totalCatCount: 183
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
-    mysteryBubbleCount: 0
-    mysteryBubbleOrders: 
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0e000000160000001900000023000000
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
     woodenBoxCount: 0
@@ -30972,11 +31096,11 @@ MonoBehaviour:
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
-    shadowCatBedCount: 0
-    shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+    shadowCatBedCount: 1
+    shadowCatBedOrders: 01000000
+  - level: 173
+    totalCatCount: 183
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -30993,14 +31117,14 @@ MonoBehaviour:
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    bombBubbleCount: 1
+    bombBubbleOrders: 0c000000
+    bombCountdown: 12
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 174
+    totalCatCount: 195
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -31015,16 +31139,16 @@ MonoBehaviour:
     woodenBoxOrders: 
     shadowCatCount: 0
     shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
+    twinCatCount: 4
+    twinCatBubbleOrders: 080000000f0000001700000023000000
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
-    shadowCatBedCount: 0
-    shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+    shadowCatBedCount: 1
+    shadowCatBedOrders: 03000000
+  - level: 175
+    totalCatCount: 147
+    catTypeCount: 13
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -31041,20 +31165,22 @@ MonoBehaviour:
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    bombBubbleCount: 1
+    bombBubbleOrders: 12000000
+    bombCountdown: 15
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 176
+    totalCatCount: 186
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 12
+      lockOrder: 3
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
@@ -31070,43 +31196,57 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 177
+    totalCatCount: 195
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
-    mysteryBubbleCount: 0
-    mysteryBubbleOrders: 
+    mysteryBubbleCount: 5
+    mysteryBubbleOrders: 0a00000013000000180000001e00000023000000
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
-    shadowCatCount: 0
-    shadowCatOrders: []
+    shadowCatCount: 10
+    shadowCatOrders:
+    - bubbleOrder: 3
+      catCount: 1
+    - bubbleOrder: 8
+      catCount: 2
+    - bubbleOrder: 20
+      catCount: 2
+    - bubbleOrder: 23
+      catCount: 2
+    - bubbleOrder: 31
+      catCount: 2
+    - bubbleOrder: 34
+      catCount: 1
     twinCatCount: 0
     twinCatBubbleOrders: 
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
-    shadowCatBedCount: 0
-    shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+    shadowCatBedCount: 1
+    shadowCatBedOrders: 02000000
+  - level: 178
+    totalCatCount: 186
+    catTypeCount: 15
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    lockedBubbleCount: 1
+    lockedBubbleOrders:
+    - keyOrder: 12
+      lockOrder: 4
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 0a000000190000001b000000
     woodenBoxCount: 0
     woodenBoxOrders: 
     shadowCatCount: 0
@@ -31118,17 +31258,17 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 179
+    totalCatCount: 150
+    catTypeCount: 13
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
-    mysteryBubbleCount: 0
-    mysteryBubbleOrders: 
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0a000000130000001400000019000000
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
     woodenBoxCount: 0
@@ -31142,10 +31282,10 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
-    minCatInBubble: 1
+  - level: 180
+    totalCatCount: 195
+    catTypeCount: 16
+    minCatInBubble: 2
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
@@ -31153,22 +31293,22 @@ MonoBehaviour:
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
+    shufflingBubbleCount: 4
+    shufflingBubbleOrders: 06000000150000001b0000001f000000
+    woodenBoxCount: 4
+    woodenBoxOrders: 0000000008000000130000001b000000
     shadowCatCount: 0
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
-    shadowCatBedCount: 0
-    shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+    bombBubbleCount: 2
+    bombBubbleOrders: 0400000013000000
+    bombCountdown: 8
+    shadowCatBedCount: 2
+    shadowCatBedOrders: 0100000003000000
+  - level: 181
+    totalCatCount: 150
+    catTypeCount: 14
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -31190,9 +31330,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 182
+    totalCatCount: 189
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -31203,8 +31343,8 @@ MonoBehaviour:
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
+    woodenBoxCount: 3
+    woodenBoxOrders: 000000000a00000018000000
     shadowCatCount: 0
     shadowCatOrders: []
     twinCatCount: 0
@@ -31214,9 +31354,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 183
+    totalCatCount: 189
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -31227,8 +31367,8 @@ MonoBehaviour:
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
+    woodenBoxCount: 3
+    woodenBoxOrders: 000000000d00000016000000
     shadowCatCount: 0
     shadowCatOrders: []
     twinCatCount: 0
@@ -31238,41 +31378,41 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 184
+    totalCatCount: 195
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
-    mysteryBubbleCount: 0
-    mysteryBubbleOrders: 
+    mysteryBubbleCount: 5
+    mysteryBubbleOrders: 0c000000130000001b0000002000000023000000
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
     shadowCatCount: 0
     shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
+    twinCatCount: 4
+    twinCatBubbleOrders: 03000000140000001d00000026000000
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
-    shadowCatBedCount: 0
-    shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+    shadowCatBedCount: 1
+    shadowCatBedOrders: 03000000
+  - level: 185
+    totalCatCount: 150
+    catTypeCount: 14
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
-    mysteryBubbleCount: 0
-    mysteryBubbleOrders: 
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0a000000100000001700000019000000
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
     woodenBoxCount: 0
@@ -31286,17 +31426,17 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 186
+    totalCatCount: 189
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
-    mysteryBubbleCount: 0
-    mysteryBubbleOrders: 
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 10000000140000001900000026000000
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
     woodenBoxCount: 0
@@ -31310,23 +31450,33 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 187
+    totalCatCount: 195
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
-    mysteryBubbleCount: 0
-    mysteryBubbleOrders: 
+    mysteryBubbleCount: 5
+    mysteryBubbleOrders: 0e00000012000000180000001d00000026000000
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
-    shadowCatCount: 0
-    shadowCatOrders: []
+    shadowCatCount: 10
+    shadowCatOrders:
+    - bubbleOrder: 7
+      catCount: 2
+    - bubbleOrder: 15
+      catCount: 2
+    - bubbleOrder: 22
+      catCount: 2
+    - bubbleOrder: 30
+      catCount: 2
+    - bubbleOrder: 36
+      catCount: 2
     twinCatCount: 0
     twinCatBubbleOrders: 
     bombBubbleCount: 0
@@ -31334,9 +31484,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 188
+    totalCatCount: 189
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -31345,12 +31495,20 @@ MonoBehaviour:
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 060000001500000021000000
     woodenBoxCount: 0
     woodenBoxOrders: 
-    shadowCatCount: 0
-    shadowCatOrders: []
+    shadowCatCount: 8
+    shadowCatOrders:
+    - bubbleOrder: 4
+      catCount: 2
+    - bubbleOrder: 18
+      catCount: 2
+    - bubbleOrder: 26
+      catCount: 2
+    - bubbleOrder: 32
+      catCount: 2
     twinCatCount: 0
     twinCatBubbleOrders: 
     bombBubbleCount: 0
@@ -31358,9 +31516,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 189
+    totalCatCount: 153
+    catTypeCount: 14
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -31375,40 +31533,40 @@ MonoBehaviour:
     woodenBoxOrders: 
     shadowCatCount: 0
     shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
+    twinCatCount: 3
+    twinCatBubbleOrders: 070000001300000018000000
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
-    minCatInBubble: 1
+  - level: 190
+    totalCatCount: 195
+    catTypeCount: 16
+    minCatInBubble: 2
     maxCatInBubble: 5
-    frozenBubbleCount: 0
-    frozenBubbleOrders: 
+    frozenBubbleCount: 5
+    frozenBubbleOrders: 050000000b00000010000000130000001a000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
+    woodenBoxCount: 4
+    woodenBoxOrders: 0000000007000000120000001d000000
     shadowCatCount: 0
     shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    twinCatCount: 5
+    twinCatBubbleOrders: 070000000d000000160000001b00000026000000
+    bombBubbleCount: 2
+    bombBubbleOrders: 0a0000000c000000
+    bombCountdown: 8
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 191
+    totalCatCount: 153
+    catTypeCount: 14
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -31430,19 +31588,19 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 192
+    totalCatCount: 192
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
-    mysteryBubbleCount: 0
-    mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0e000000120000001c00000022000000
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 04000000130000001f000000
     woodenBoxCount: 0
     woodenBoxOrders: 
     shadowCatCount: 0
@@ -31454,13 +31612,13 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 193
+    totalCatCount: 192
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
-    frozenBubbleCount: 0
-    frozenBubbleOrders: 
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 020000000f00000016000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
@@ -31471,40 +31629,56 @@ MonoBehaviour:
     woodenBoxOrders: 
     shadowCatCount: 0
     shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
+    twinCatCount: 3
+    twinCatBubbleOrders: 0a0000001700000021000000
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 194
+    totalCatCount: 195
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 19
+      lockOrder: 8
+    - keyOrder: 30
+      lockOrder: 16
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
-    shadowCatCount: 0
-    shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
+    shadowCatCount: 10
+    shadowCatOrders:
+    - bubbleOrder: 6
+      catCount: 1
+    - bubbleOrder: 13
+      catCount: 2
+    - bubbleOrder: 18
+      catCount: 2
+    - bubbleOrder: 23
+      catCount: 2
+    - bubbleOrder: 31
+      catCount: 1
+    - bubbleOrder: 34
+      catCount: 2
+    twinCatCount: 4
+    twinCatBubbleOrders: 050000000f0000001c00000025000000
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 195
+    totalCatCount: 153
+    catTypeCount: 14
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -31521,24 +31695,24 @@ MonoBehaviour:
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    bombBubbleCount: 1
+    bombBubbleOrders: 15000000
+    bombCountdown: 15
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 196
+    totalCatCount: 192
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
-    frozenBubbleCount: 0
-    frozenBubbleOrders: 
+    frozenBubbleCount: 3
+    frozenBubbleOrders: 080000000b00000013000000
     lockedBubbleCount: 0
     lockedBubbleOrders: []
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
-    shufflingBubbleCount: 0
-    shufflingBubbleOrders: 
+    shufflingBubbleCount: 3
+    shufflingBubbleOrders: 07000000170000001f000000
     woodenBoxCount: 0
     woodenBoxOrders: 
     shadowCatCount: 0
@@ -31550,9 +31724,9 @@ MonoBehaviour:
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 197
+    totalCatCount: 195
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -31565,26 +31739,42 @@ MonoBehaviour:
     shufflingBubbleOrders: 
     woodenBoxCount: 0
     woodenBoxOrders: 
-    shadowCatCount: 0
-    shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
+    shadowCatCount: 10
+    shadowCatOrders:
+    - bubbleOrder: 3
+      catCount: 1
+    - bubbleOrder: 10
+      catCount: 1
+    - bubbleOrder: 11
+      catCount: 1
+    - bubbleOrder: 19
+      catCount: 2
+    - bubbleOrder: 21
+      catCount: 2
+    - bubbleOrder: 26
+      catCount: 1
+    - bubbleOrder: 33
+      catCount: 1
+    - bubbleOrder: 37
+      catCount: 1
+    twinCatCount: 4
+    twinCatBubbleOrders: 04000000140000001b0000001e000000
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 198
+    totalCatCount: 196
+    catTypeCount: 16
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
     frozenBubbleOrders: 
     lockedBubbleCount: 0
     lockedBubbleOrders: []
-    mysteryBubbleCount: 0
-    mysteryBubbleOrders: 
+    mysteryBubbleCount: 4
+    mysteryBubbleOrders: 0a000000160000001b00000026000000
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
     woodenBoxCount: 0
@@ -31593,14 +31783,14 @@ MonoBehaviour:
     shadowCatOrders: []
     twinCatCount: 0
     twinCatBubbleOrders: 
-    bombBubbleCount: 0
-    bombBubbleOrders: 
-    bombCountdown: 10
+    bombBubbleCount: 1
+    bombBubbleOrders: 0d000000
+    bombCountdown: 12
     shadowCatBedCount: 0
     shadowCatBedOrders: 
-  - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
+  - level: 199
+    totalCatCount: 156
+    catTypeCount: 14
     minCatInBubble: 1
     maxCatInBubble: 5
     frozenBubbleCount: 0
@@ -31611,8 +31801,8 @@ MonoBehaviour:
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
+    woodenBoxCount: 2
+    woodenBoxOrders: 0000000012000000
     shadowCatCount: 0
     shadowCatOrders: []
     twinCatCount: 0
@@ -31623,24 +31813,28 @@ MonoBehaviour:
     shadowCatBedCount: 0
     shadowCatBedOrders: 
   - level: 200
-    totalCatCount: 1000
-    catTypeCount: 1000
-    minCatInBubble: 1
+    totalCatCount: 195
+    catTypeCount: 16
+    minCatInBubble: 2
     maxCatInBubble: 5
-    frozenBubbleCount: 0
-    frozenBubbleOrders: 
-    lockedBubbleCount: 0
-    lockedBubbleOrders: []
+    frozenBubbleCount: 5
+    frozenBubbleOrders: 060000000a0000000f0000001100000018000000
+    lockedBubbleCount: 2
+    lockedBubbleOrders:
+    - keyOrder: 25
+      lockOrder: 8
+    - keyOrder: 30
+      lockOrder: 11
     mysteryBubbleCount: 0
     mysteryBubbleOrders: 
     shufflingBubbleCount: 0
     shufflingBubbleOrders: 
-    woodenBoxCount: 0
-    woodenBoxOrders: 
+    woodenBoxCount: 4
+    woodenBoxOrders: 000000000a000000100000001b000000
     shadowCatCount: 0
     shadowCatOrders: []
-    twinCatCount: 0
-    twinCatBubbleOrders: 
+    twinCatCount: 5
+    twinCatBubbleOrders: 090000000e000000160000001f00000021000000
     bombBubbleCount: 0
     bombBubbleOrders: 
     bombCountdown: 10

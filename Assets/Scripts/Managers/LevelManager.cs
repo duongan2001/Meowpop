@@ -323,8 +323,9 @@ public class LevelManager : MonoBehaviour
         ChooseOverlayBubbles(currentLevel.MysteryBubbleTotal, currentLevel.mysteryBubbleOrders,
             currentLevel.HasCustomMysteryOrders, mysteryBubbleIndexes, "bí ẩn", 1);
 
+        // Bóng xáo trộn đặt trúng bóng chỉ có 1 mèo thì dời sang bóng thường đầu tiên phía sau có từ 2 mèo
         ChooseOverlayBubbles(currentLevel.ShufflingBubbleTotal, currentLevel.shufflingBubbleOrders,
-            currentLevel.HasCustomShufflingOrders, shufflingBubbleIndexes, "xáo trộn", 2);
+            currentLevel.HasCustomShufflingOrders, shufflingBubbleIndexes, "xáo trộn", 2, true);
 
         ChooseOverlayBubbles(currentLevel.BombBubbleTotal, currentLevel.bombBubbleOrders,
             currentLevel.HasCustomBombOrders, bombBubbleIndexes, "bom", 1);
@@ -543,22 +544,45 @@ public class LevelManager : MonoBehaviour
     /// <summary>
     /// Chọn total bóng thường (không phải băng / khóa / chìa, chưa có lớp phủ khác, có ít nhất minCats mèo)
     /// cho vào result. Có thứ tự tự điền thì lấy đúng thứ tự đó, không thì chọn ngẫu nhiên.
+    /// moveForwardIfTooFewCats: bóng tự điền là bóng thường nhưng không đủ minCats mèo
+    /// thì dời sang bóng thường đầu tiên phía sau đủ mèo (bỏ qua bóng đã đặt sẵn cho lớp phủ khác).
     /// </summary>
-    void ChooseOverlayBubbles(int total, int[] customOrders, bool useCustomOrders, HashSet<int> result, string bubbleName, int minCats)
+    void ChooseOverlayBubbles(int total, int[] customOrders, bool useCustomOrders, HashSet<int> result, string bubbleName, int minCats, bool moveForwardIfTooFewCats = false)
     {
         if (total <= 0)
             return;
 
         if (useCustomOrders)
         {
-            foreach (int order in customOrders)
+            HashSet<int> reservedIndexes = moveForwardIfTooFewCats ? GetReservedOverlayIndexes() : null;
+
+            List<int> orders = new List<int>(customOrders);
+            orders.Sort();
+
+            foreach (int order in orders)
             {
                 int index = order - 1;
 
-                if (index >= bubbleCatIDs.Count || !IsNormalBubble(index, minCats))
+                if (index < 0 || index >= bubbleCatIDs.Count)
                 {
-                    Debug.LogWarning($"[LevelManager] Level {currentLevel.level}: bóng thứ tự {order} không phải bóng thường có từ {minCats} mèo (hoặc vượt quá {bubbleCatIDs.Count} bóng), bỏ qua bóng {bubbleName} này");
+                    Debug.LogWarning($"[LevelManager] Level {currentLevel.level}: bóng thứ tự {order} vượt quá {bubbleCatIDs.Count} bóng, bỏ qua bóng {bubbleName} này");
                     continue;
+                }
+
+                if (!IsNormalBubble(index, minCats))
+                {
+                    // Chỉ dời khi đúng là bóng thường mà thiếu mèo (bóng băng / khóa / chìa / lớp phủ khác thì bỏ qua như cũ)
+                    int nextIndex = moveForwardIfTooFewCats && IsNormalBubble(index)
+                        ? FindNextOverlayBubble(index, minCats, reservedIndexes)
+                        : -1;
+
+                    if (nextIndex < 0)
+                    {
+                        Debug.LogWarning($"[LevelManager] Level {currentLevel.level}: bóng thứ tự {order} không phải bóng thường có từ {minCats} mèo, bỏ qua bóng {bubbleName} này");
+                        continue;
+                    }
+
+                    index = nextIndex;
                 }
 
                 result.Add(index);
@@ -581,6 +605,45 @@ public class LevelManager : MonoBehaviour
 
         for (int i = 0; i < total && i < normalIndexes.Count; i++)
             result.Add(normalIndexes[i]);
+    }
+
+    /// <summary>
+    /// Bóng thường đầu tiên sau index có từ minCats mèo, không nằm trong reservedIndexes. Không có thì -1.
+    /// </summary>
+    int FindNextOverlayBubble(int index, int minCats, HashSet<int> reservedIndexes)
+    {
+        for (int i = index + 1; i < bubbleCatIDs.Count; i++)
+        {
+            if (reservedIndexes != null && reservedIndexes.Contains(i))
+                continue;
+
+            if (IsNormalBubble(i, minCats))
+                return i;
+        }
+
+        return -1;
+    }
+
+    /// <summary>
+    /// Các bóng đã đặt sẵn thứ tự cho lớp phủ (xáo trộn, bom) và mèo sinh đôi, để khi dời bóng không dời trúng.
+    /// </summary>
+    HashSet<int> GetReservedOverlayIndexes()
+    {
+        HashSet<int> reserved = new HashSet<int>();
+
+        if (currentLevel.HasCustomShufflingOrders)
+            foreach (int order in currentLevel.shufflingBubbleOrders)
+                reserved.Add(order - 1);
+
+        if (currentLevel.HasCustomBombOrders)
+            foreach (int order in currentLevel.bombBubbleOrders)
+                reserved.Add(order - 1);
+
+        if (currentLevel.HasCustomTwinCatOrders)
+            foreach (int order in currentLevel.twinCatBubbleOrders)
+                reserved.Add(order - 1);
+
+        return reserved;
     }
 
     // Bóng thường: không phải băng / khóa / chìa, chưa có lớp phủ, đủ số mèo tối thiểu
