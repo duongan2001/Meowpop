@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Panel khay đầy: hiện khi 5 ô khay đã đầy (mèo cuối đã bay tới).
-/// Continue (xu / quảng cáo): dọn khay (hút mèo vào ô 6) + mở thêm 1 ổ, chơi tiếp.
+/// Continue (xu / quảng cáo thưởng): dọn khay (hút mèo vào ô 6) + mở thêm 1 ổ, chơi tiếp.
 /// Trả bằng xu: xu bay từ ô xu góc trên xuống icon xu trên nút Continue Play rồi mới đóng panel.
 /// Close: hiện panel thua. Gán OnClick các nút trong Editor.
 /// </summary>
@@ -45,6 +45,12 @@ public class FullTrayPanel : PanelBaseUIController
     [Tooltip("Button - Close")]
     [SerializeField] Button closeButton;
 
+    [Header("--- AD BUTTON PULSE ---")]
+    [Tooltip("Nút Continue Play Ad phóng to / thu nhỏ liên tục tới scale này (so với scale gốc)")]
+    [SerializeField] float adPulseScale = 1.1f;
+    [Tooltip("Thời gian 1 lần phóng to (thu nhỏ lại cũng bằng thời gian này)")]
+    [SerializeField] float adPulseDuration = 0.5f;
+
     [Header("--- VFX ---")]
     [SerializeField] ParticleSystem sparkleVfx;
 
@@ -61,10 +67,13 @@ public class FullTrayPanel : PanelBaseUIController
 
     bool isWaitingChoice;       // panel đang chờ người chơi chọn (tránh bấm 2 lần)
     bool isPaying;              // đã trừ xu, đang chạy hiệu ứng xu bay
+    bool isWatchingAd;          // đang xem quảng cáo để chơi tiếp
     int displayedCoin;
 
     Coroutine coinEffectCoroutine;
     Vector3 buyCoinIconScale = Vector3.one;
+    Vector3 adButtonScale = Vector3.one;
+    Tween adPulseTween;
     readonly List<Image> coinPool = new List<Image>();
 
     #endregion
@@ -78,6 +87,9 @@ public class FullTrayPanel : PanelBaseUIController
 
         if (buyCoinIcon != null)
             buyCoinIconScale = buyCoinIcon.localScale;
+
+        if (continuePlayAdButton != null)
+            adButtonScale = continuePlayAdButton.transform.localScale;
     }
 
     void OnEnable()
@@ -99,6 +111,7 @@ public class FullTrayPanel : PanelBaseUIController
         }
 
         StopVfx();
+        StopAdPulse();
         KillCoinEffect();
     }
 
@@ -114,6 +127,7 @@ public class FullTrayPanel : PanelBaseUIController
     {
         isWaitingChoice = true;
         isPaying = false;
+        isWatchingAd = false;
 
         displayedCoin = DataManager.Instance.LoadCoinData();
         UpdateCoinText(displayedCoin);
@@ -140,12 +154,14 @@ public class FullTrayPanel : PanelBaseUIController
     {
         base.Show();
         PlayVfx();
+        StartAdPulse();
     }
 
     public override void Hide()
     {
         SetButtonsInteractable(false);
         StopVfx();
+        StopAdPulse();
         base.Hide();
     }
 
@@ -160,7 +176,7 @@ public class FullTrayPanel : PanelBaseUIController
     /// </summary>
     public void OnContinuePlayButtonClick()
     {
-        if (!isWaitingChoice)
+        if (!isWaitingChoice || isWatchingAd)
             return;
 
         int coin = DataManager.Instance.LoadCoinData();
@@ -177,24 +193,43 @@ public class FullTrayPanel : PanelBaseUIController
         isWaitingChoice = false;
         isPaying = true;
         SetButtonsInteractable(false);
+        StopAdPulse();
 
         PlayCoinEffect(displayedCoin, newCoin, () =>
         {
             isPaying = false;
-            ContinuePlay();
+            ContinuePlay("coin");
         });
     }
 
     /// <summary>
-    /// Gán vào OnClick của Button - Continue Play Ad: xem quảng cáo xong chơi tiếp.
+    /// Gán vào OnClick của Button - Continue Play Ad: xem đủ quảng cáo thưởng thì chơi tiếp.
     /// </summary>
     public void OnContinuePlayAdButtonClick()
     {
-        if (!isWaitingChoice)
+        if (!isWaitingChoice || isWatchingAd)
             return;
 
-        // TODO: hiện rewarded ad, xem xong mới gọi ContinuePlay()
-        ContinuePlay();
+        MaxAdManager adManager = MaxAdManager.Instance;
+
+        if (adManager == null)
+        {
+            Debug.LogWarning("[FullTrayPanel] Chưa có MaxAdManager trong scene");
+            OnAdNotAvailable();
+            return;
+        }
+
+        isWatchingAd = true;
+        SetButtonsInteractable(false);
+        StopAdPulse();
+
+        bool isShowing = adManager.ShowRewarded(OnAdRewarded, OnAdClosed);
+
+        if (!isShowing)
+        {
+            isWatchingAd = false;
+            OnAdNotAvailable();
+        }
     }
 
     /// <summary>
@@ -202,7 +237,7 @@ public class FullTrayPanel : PanelBaseUIController
     /// </summary>
     public void OnCloseButtonClick()
     {
-        if (!isWaitingChoice)
+        if (!isWaitingChoice || isWatchingAd)
             return;
 
         isWaitingChoice = false;
@@ -211,12 +246,96 @@ public class FullTrayPanel : PanelBaseUIController
         GameManager.Instance.ShowLosePanel();
     }
 
-    void ContinuePlay()
+    // method: "coin" / "ad" (log Firebase)
+    void ContinuePlay(string method)
     {
         isWaitingChoice = false;
 
+        // Firebase: được cứu khi khay đầy
+        GameAnalytics.LevelContinue(method);
+
         Hide();
         GameManager.Instance.ContinueAfterFullTray();
+    }
+
+    #endregion
+
+
+    #region REWARDED AD METHODS
+
+    // Xem đủ quảng cáo (gọi sau khi quảng cáo đóng): chơi tiếp
+    void OnAdRewarded()
+    {
+        isWatchingAd = false;
+
+        if (isWaitingChoice)
+            ContinuePlay("ad");
+    }
+
+    // Quảng cáo đóng (gọi sau OnAdRewarded nếu có thưởng). Không xem đủ thì mở lại các nút
+    void OnAdClosed()
+    {
+        if (!isWatchingAd)
+            return;
+
+        isWatchingAd = false;
+
+        if (isWaitingChoice && gameObject.activeInHierarchy)
+        {
+            SetButtonsInteractable(true);
+            StartAdPulse();
+        }
+    }
+
+    // Chưa có quảng cáo: mở lại các nút, nút Continue Play Ad lắc nhẹ báo hiệu
+    void OnAdNotAvailable()
+    {
+        SetButtonsInteractable(true);
+
+        if (continuePlayAdButton == null)
+            return;
+
+        StopAdPulse();
+
+        // Lắc xong thì zoom lại như cũ
+        Transform buttonTransform = continuePlayAdButton.transform;
+        buttonTransform.DOKill(true);
+        buttonTransform.localScale = adButtonScale;
+        buttonTransform.DOShakePosition(0.3f, new Vector3(15f, 0f, 0f), 20, 0f)
+            .SetUpdate(true)
+            .OnComplete(StartAdPulse);
+    }
+
+    /// <summary>
+    /// Nút Continue Play Ad phóng to / thu nhỏ liên tục khi đang chờ chọn
+    /// (không chạy khi đang trả xu / xem quảng cáo / panel đóng).
+    /// </summary>
+    void StartAdPulse()
+    {
+        if (continuePlayAdButton == null || !isWaitingChoice || isPaying || isWatchingAd || !gameObject.activeInHierarchy)
+            return;
+
+        StopAdPulse();
+
+        Transform buttonTransform = continuePlayAdButton.transform;
+        buttonTransform.localScale = adButtonScale;
+
+        adPulseTween = buttonTransform.DOScale(adButtonScale * adPulseScale, adPulseDuration)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1, LoopType.Yoyo)
+            .SetUpdate(true);
+    }
+
+    void StopAdPulse()
+    {
+        if (adPulseTween == null)
+            return;
+
+        adPulseTween.Kill();
+        adPulseTween = null;
+
+        if (continuePlayAdButton != null)
+            continuePlayAdButton.transform.localScale = adButtonScale;
     }
 
     #endregion
@@ -375,7 +494,6 @@ public class FullTrayPanel : PanelBaseUIController
     }
 
     #endregion
-
 
 
     #region VFX METHODS

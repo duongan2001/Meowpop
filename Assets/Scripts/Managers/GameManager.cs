@@ -71,6 +71,15 @@ public class GameManager : MonoBehaviour
     [SerializeField] BuyCatbedPanel buyCatbedPanel;
     [SerializeField] BuyCoinPanel buyCoinPanel;
     [SerializeField] FullTrayPanel fullTrayPanel;
+    [SerializeField] DailyBonusPanel dailyBonusPanel;
+    [SerializeField] SpinPanel spinPanel;
+    [SerializeField] DailyTasksPanel dailyTasksPanel;
+    [SerializeField] StarterPackPanel starterPackPanel;
+    [SerializeField] OptionsPanel optionsPanel;
+    [Tooltip("Bao lâu cập nhật chấm đỏ trên nút menu 1 lần (giây)")]
+    [SerializeField] float notificationRefreshInterval = 1f;
+    [Tooltip("Nút Starter Pack trên màn hình chơi - tự ẩn khi đã mua")]
+    [SerializeField] GameObject starterPackButton;
 
     [Header("Full Tray")]
     [Tooltip("Số lần được cứu bằng Panel - Full Tray mỗi level, hết lượt thì khay đầy là thua luôn. < 0 = không giới hạn")]
@@ -131,6 +140,8 @@ public class GameManager : MonoBehaviour
 
         // Đổi ngôn ngữ thì cập nhật chữ "Level"
         MultiLanguageManager.OnLanguageChanged += UpdateLevelText;
+
+        IAPManager.OnPurchaseCompleted += OnIAPPurchaseCompleted;
     }
 
     private void OnDisable()
@@ -139,6 +150,7 @@ public class GameManager : MonoBehaviour
             catTray.OnTrayFull -= OnTrayFull;
 
         MultiLanguageManager.OnLanguageChanged -= UpdateLevelText;
+        IAPManager.OnPurchaseCompleted -= OnIAPPurchaseCompleted;
     }
 
     private void Start()
@@ -146,6 +158,12 @@ public class GameManager : MonoBehaviour
         Application.targetFrameRate = 60;
 
         LoadLevel();
+
+        RefreshNotifications();
+
+        // Hôm nay chưa nhận Daily Bonus thì tự hiện (chờ các popup khác đóng hết)
+        if (dailyBonusPanel != null)
+            StartCoroutine(dailyBonusPanel.AutoShowRoutine());
     }
 
 
@@ -174,6 +192,9 @@ public class GameManager : MonoBehaviour
         if (catTray != null)
             catTray.ResetTray();
 
+        // Firebase: bắt đầu level
+        GameAnalytics.LevelStart(playingLevelNumber);
+
         SpawnBubbles();
 
         // Bóng đã setup xong dữ liệu mèo (dù chưa hiện) nên ổ chọn được loại mèo ngay
@@ -186,6 +207,10 @@ public class GameManager : MonoBehaviour
         // Cập nhật nút power-up, tặng lượt free nếu vừa mở khóa
         if (PowerUpManager.Instance != null)
             PowerUpManager.Instance.OnLevelLoaded(playingLevelNumber);
+
+        // Starter Pack: tới level mở ưu đãi thì hiện nút + tự hiện panel lần đầu (thời hạn tính từ lúc panel hiện)
+        RefreshStarterPackButton();
+        StartStarterPackAutoShow();
     }
 
     /// <summary>
@@ -199,6 +224,9 @@ public class GameManager : MonoBehaviour
 
         collectedCatCount += catCount;
         UpdateCollectedCountUI();
+
+        // Nhiệm vụ hằng ngày: ghép mèo
+        DailyTaskManager.AddProgress(DailyTaskType.MatchCats, catCount);
 
         if (collectedCatCount >= LevelManager.Instance.CurrentLevel.totalCatCount)
             OnLevelWin();
@@ -224,6 +252,9 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void ReplayLevel()
     {
+        // Firebase: chơi lại (sau khi thua hoặc bỏ dở giữa chừng)
+        GameAnalytics.LevelRetry();
+
         LevelManager.Instance.SetCurrentLevel(playingLevelNumber, saveProgress: false);
         LoadLevel();
     }
@@ -257,6 +288,12 @@ public class GameManager : MonoBehaviour
         isGameOver = true;
         Debug.Log("[GameManager] Thu thập đủ mèo - THẮNG");
 
+        // Nhiệm vụ hằng ngày: thắng level
+        DailyTaskManager.AddProgress(DailyTaskType.WinLevels);
+
+        // Firebase: thắng level
+        GameAnalytics.LevelWin();
+
         // Lưu luôn level tiếp theo để thoát game giữa chừng không mất tiến trình
         LevelManager.Instance.SetCurrentLevel(LevelManager.Instance.GetCurrentLevel() + 1);
 
@@ -266,6 +303,13 @@ public class GameManager : MonoBehaviour
 
     void SetUpCatBeds()
     {
+        // Ổ mở bằng quảng cáo chỉ dùng trong level trước, level mới (chơi lại / qua level) khóa lại
+        foreach (CatBed bed in catBeds)
+        {
+            if (bed != null)
+                bed.ClearTempUnlock();
+        }
+
         // Đánh dấu ổ bóng đen trước khi các ổ chọn loại mèo
         SetUpShadowCatBeds();
 
@@ -436,6 +480,99 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Mở Panel - Daily Bonus (gán vào OnClick của nút Daily Bonus trên màn hình chơi).
+    /// </summary>
+    public void OpenDailyBonusPanel()
+    {
+        if (dailyBonusPanel != null)
+            dailyBonusPanel.ShowDailyBonus();
+    }
+
+    /// <summary>
+    /// Mở Panel - Spin (gán vào OnClick của nút Spin trên màn hình chơi).
+    /// </summary>
+    public void OpenSpinPanel()
+    {
+        if (spinPanel != null)
+            spinPanel.ShowSpin();
+    }
+
+    /// <summary>
+    /// Mở Panel - Options (gán vào OnClick của nút menu góc trên).
+    /// </summary>
+    public void OpenOptionsPanel()
+    {
+        if (optionsPanel != null)
+            optionsPanel.ShowOptions();
+    }
+
+    float notificationTimer;
+
+    private void Update()
+    {
+        // Chấm đỏ trên nút menu: qua 0h / làm xong nhiệm vụ / nhận quà xong thì tự cập nhật
+        notificationTimer -= Time.unscaledDeltaTime;
+        if (notificationTimer > 0f)
+            return;
+
+        notificationTimer = notificationRefreshInterval;
+        RefreshNotifications();
+    }
+
+    void RefreshNotifications()
+    {
+        if (optionsPanel != null)
+            optionsPanel.RefreshButtons();
+    }
+
+    /// <summary>
+    /// Mở Panel - Starter Pack (gán vào OnClick của nút Starter Pack trên màn hình chơi).
+    /// </summary>
+    public void OpenStarterPackPanel()
+    {
+        if (starterPackPanel != null)
+            starterPackPanel.ShowStarterPack();
+    }
+
+    // Nút Starter Pack chỉ hiện khi ưu đãi còn (đủ level, chưa mua, chưa hết hạn)
+    public void RefreshStarterPackButton()
+    {
+        if (starterPackButton != null)
+            starterPackButton.SetActive(starterPackPanel != null && starterPackPanel.IsOfferAvailable(playingLevelNumber));
+    }
+
+    Coroutine starterPackAutoShowCoroutine;
+
+    void StartStarterPackAutoShow()
+    {
+        if (starterPackPanel == null || starterPackAutoShowCoroutine != null)
+            return;
+
+        starterPackAutoShowCoroutine = StartCoroutine(StarterPackAutoShowRoutine());
+    }
+
+    IEnumerator StarterPackAutoShowRoutine()
+    {
+        yield return starterPackPanel.AutoShowRoutine(playingLevelNumber);
+        starterPackAutoShowCoroutine = null;
+    }
+
+    void OnIAPPurchaseCompleted(string productId, IAPReward reward)
+    {
+        if (productId == IAPManager.STARTER_PACK)
+            RefreshStarterPackButton();
+    }
+
+    /// <summary>
+    /// Mở Panel - Daily Tasks (gán vào OnClick của nút Daily Tasks trên màn hình chơi).
+    /// </summary>
+    public void OpenDailyTasksPanel()
+    {
+        if (dailyTasksPanel != null)
+            dailyTasksPanel.ShowDailyTasks();
+    }
+
+    /// <summary>
     /// Mở panel nhận xu (gán vào nút + cạnh ô xu, hoặc gọi khi không đủ xu).
     /// </summary>
     public void OpenBuyCoinPanel()
@@ -545,6 +682,10 @@ public class GameManager : MonoBehaviour
     public void ShowLosePanel()
     {
         isGameOver = true;
+
+        // Firebase: thua level (khay đầy)
+        GameAnalytics.LevelLose(collectedCatCount, LevelManager.Instance.CurrentLevel != null
+            ? LevelManager.Instance.CurrentLevel.totalCatCount : 0, "tray_full");
 
         if (losePanel != null)
             losePanel.ShowLose();
@@ -757,6 +898,9 @@ public class GameManager : MonoBehaviour
             UseKey(poppedBubble);
 
         HitNearbyBoxes(poppedBubble);
+
+        // Nhiệm vụ hằng ngày: phá bóng
+        DailyTaskManager.AddProgress(DailyTaskType.PopBubbles);
 
         bool hasNewBubble = false;
 

@@ -35,6 +35,12 @@ public class VictoryPanel : PanelBaseUIController
     [Tooltip("Thời gian text phần thưởng tăng từ x50 lên x100 khi bấm X2")]
     [SerializeField] float rewardCountUpDuration = 0.5f;
 
+    [Header("--- X2 BUTTON PULSE ---")]
+    [Tooltip("Chưa nhận x2 thì nút X2 Reward phóng to / thu nhỏ liên tục tới scale này (so với scale gốc)")]
+    [SerializeField] float x2PulseScale = 1.1f;
+    [Tooltip("Thời gian 1 lần phóng to (thu nhỏ lại cũng bằng thời gian này)")]
+    [SerializeField] float x2PulseDuration = 0.5f;
+
     [Header("--- BUTTONS ---")]
     [SerializeField] Button x2RewardButton;
     [SerializeField] Button nextLevelButton;
@@ -65,10 +71,12 @@ public class VictoryPanel : PanelBaseUIController
     int currentReward;          // số xu sẽ nhận khi bấm Next Level (x2 thì nhân lên)
     bool isRewardClaimed;
     bool isRewardDoubled;
+    bool isWatchingAd;          // đang xem quảng cáo X2, khóa các nút
 
     Sequence showSequence;
     Coroutine coinEffectCoroutine;
     Tween rewardTextTween;
+    Tween x2PulseTween;
 
     readonly Dictionary<Transform, Vector3> originalScales = new Dictionary<Transform, Vector3>();
     readonly List<Image> coinPool = new List<Image>();
@@ -106,6 +114,7 @@ public class VictoryPanel : PanelBaseUIController
         wonLevel = level;
         isRewardClaimed = false;
         isRewardDoubled = false;
+        isWatchingAd = false;
         currentReward = rewardCoin;
 
         ShowDelay();
@@ -130,24 +139,35 @@ public class VictoryPanel : PanelBaseUIController
     #region BUTTON METHODS
 
     /// <summary>
-    /// Gán vào OnClick của Button - X2 Reward: nhân đôi phần thưởng, text tăng dần x50 -> x100.
-    /// Xu chưa được cộng, bấm Next Level mới nhận.
+    /// Gán vào OnClick của Button - X2 Reward: xem quảng cáo thưởng, xem đủ thì nhân đôi phần thưởng
+    /// (text tăng dần x50 -> x100). Xu chưa được cộng, bấm Next Level mới nhận.
     /// </summary>
     public void OnX2RewardButtonClick()
     {
-        if (isRewardClaimed || isRewardDoubled)
+        if (isRewardClaimed || isRewardDoubled || isWatchingAd)
             return;
 
-        // TODO: xem quảng cáo, xem xong mới nhân đôi
-        isRewardDoubled = true;
+        MaxAdManager adManager = MaxAdManager.Instance;
 
-        int fromReward = currentReward;
-        currentReward = rewardCoin * rewardMultiplier;
+        if (adManager == null)
+        {
+            Debug.LogWarning("[VictoryPanel] Chưa có MaxAdManager trong scene");
+            OnAdNotAvailable();
+            return;
+        }
 
+        isWatchingAd = true;
+        StopX2Pulse();
         SetButtonInteractable(x2RewardButton, false);
         SetButtonInteractable(nextLevelButton, false);
 
-        PlayRewardCountUp(fromReward, currentReward, () => SetButtonInteractable(nextLevelButton, true));
+        bool isShowing = adManager.ShowRewarded(DoubleReward, OnRewardedAdClosed);
+
+        if (!isShowing)
+        {
+            isWatchingAd = false;
+            OnAdNotAvailable();
+        }
     }
 
     /// <summary>
@@ -155,9 +175,10 @@ public class VictoryPanel : PanelBaseUIController
     /// </summary>
     public void OnNextLevelButtonClick()
     {
-        if (isRewardClaimed)
+        if (isRewardClaimed || isWatchingAd)
             return;
 
+        StopX2Pulse();
         SetButtonInteractable(x2RewardButton, false);
         SetButtonInteractable(nextLevelButton, false);
 
@@ -184,6 +205,94 @@ public class VictoryPanel : PanelBaseUIController
     {
         Hide();
         GameManager.Instance.NextLevel();
+    }
+
+    #endregion
+
+
+    #region REWARDED AD METHODS
+
+    // Xem đủ quảng cáo (gọi sau khi quảng cáo đóng): nhân đôi phần thưởng
+    void DoubleReward()
+    {
+        if (isRewardClaimed || isRewardDoubled)
+            return;
+
+        isRewardDoubled = true;
+        StopX2Pulse();
+
+        int fromReward = currentReward;
+        currentReward = rewardCoin * rewardMultiplier;
+
+        SetButtonInteractable(x2RewardButton, false);
+        SetButtonInteractable(nextLevelButton, false);
+
+        PlayRewardCountUp(fromReward, currentReward, () => SetButtonInteractable(nextLevelButton, true));
+    }
+
+    // Quảng cáo đóng (gọi sau DoubleReward nếu có thưởng). Không xem đủ thì mở lại 2 nút
+    void OnRewardedAdClosed()
+    {
+        isWatchingAd = false;
+
+        if (isRewardDoubled || isRewardClaimed)
+            return;
+
+        SetButtonInteractable(x2RewardButton, true);
+        SetButtonInteractable(nextLevelButton, true);
+        StartX2Pulse();
+    }
+
+    // Chưa có quảng cáo: giữ nguyên 2 nút, nút X2 lắc nhẹ báo hiệu
+    void OnAdNotAvailable()
+    {
+        SetButtonInteractable(x2RewardButton, true);
+        SetButtonInteractable(nextLevelButton, true);
+
+        if (x2RewardButton == null)
+            return;
+
+        StopX2Pulse();
+
+        // Lắc xong thì zoom lại như cũ
+        Transform buttonTransform = x2RewardButton.transform;
+        buttonTransform.DOKill();
+        buttonTransform.localScale = GetOriginalScale(buttonTransform);
+        buttonTransform.DOShakePosition(0.3f, new Vector3(15f, 0f, 0f), 20, 0f)
+            .SetUpdate(true)
+            .OnComplete(StartX2Pulse);
+    }
+
+    /// <summary>
+    /// Nút X2 Reward phóng to / thu nhỏ liên tục khi chưa nhận x2 (không chạy khi đang xem quảng cáo / đã nhận thưởng).
+    /// </summary>
+    void StartX2Pulse()
+    {
+        if (x2RewardButton == null || isRewardDoubled || isRewardClaimed || isWatchingAd || !gameObject.activeInHierarchy)
+            return;
+
+        StopX2Pulse();
+
+        Transform buttonTransform = x2RewardButton.transform;
+        Vector3 baseScale = GetOriginalScale(buttonTransform);
+        buttonTransform.localScale = baseScale;
+
+        x2PulseTween = buttonTransform.DOScale(baseScale * x2PulseScale, x2PulseDuration)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1, LoopType.Yoyo)
+            .SetUpdate(true);
+    }
+
+    void StopX2Pulse()
+    {
+        if (x2PulseTween == null)
+            return;
+
+        x2PulseTween.Kill();
+        x2PulseTween = null;
+
+        if (x2RewardButton != null)
+            x2RewardButton.transform.localScale = GetOriginalScale(x2RewardButton.transform);
     }
 
     #endregion
@@ -238,8 +347,12 @@ public class VictoryPanel : PanelBaseUIController
 
         // Mở nút ngay lúc nút đó bắt đầu scale, không chờ hết hiệu ứng
         // Kiểm tra lại trạng thái vì người chơi có thể đã bấm nút trước đó trong lúc hiệu ứng còn chạy
-        AppendButtonScale(x2RewardButton, () => !isRewardDoubled && !isRewardClaimed);
-        AppendButtonScale(nextLevelButton, () => !isRewardClaimed && !IsRewardCountingUp());
+        // Next Level nằm trên nên hiện trước, X2 Reward hiện sau
+        AppendButtonScale(nextLevelButton, () => !isRewardClaimed && !isWatchingAd && !IsRewardCountingUp());
+        AppendButtonScale(x2RewardButton, () => !isRewardDoubled && !isRewardClaimed && !isWatchingAd);
+
+        // Nút X2 hiện xong thì bắt đầu zoom liên tục
+        showSequence.AppendCallback(StartX2Pulse);
     }
 
     void AppendButtonScale(Button button, System.Func<bool> canEnable)
@@ -289,8 +402,8 @@ public class VictoryPanel : PanelBaseUIController
             newMechanicBackground,
             newMechanicProgressBackground,
             reward,
-            x2RewardButton != null ? x2RewardButton.transform : null,
             nextLevelButton != null ? nextLevelButton.transform : null,
+            x2RewardButton != null ? x2RewardButton.transform : null,
         };
 
         foreach (Transform element in elements)
@@ -565,6 +678,21 @@ public class VictoryPanel : PanelBaseUIController
         PlayCoinEffect(displayedCoin, displayedCoin + testReward);
     }
 
+    /// <summary>
+    /// Test nhân đôi phần thưởng mà không cần xem quảng cáo (chưa cộng xu, vẫn phải bấm Next Level).
+    /// </summary>
+    [ContextMenu("Test Double Reward (No Ad)")]
+    public void TestDoubleReward()
+    {
+        if (!Application.isPlaying || !gameObject.activeInHierarchy)
+        {
+            Debug.LogWarning("[VictoryPanel] Chỉ test được khi đang Play và panel đang hiện");
+            return;
+        }
+
+        DoubleReward();
+    }
+
     #endregion
 
 
@@ -572,6 +700,8 @@ public class VictoryPanel : PanelBaseUIController
 
     void StopAllEffects()
     {
+        StopX2Pulse();
+
         showSequence?.Kill();
         showSequence = null;
 

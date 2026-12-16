@@ -7,8 +7,9 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Panel mua thêm ổ mèo: mở khi bấm vào ổ đang khóa (dấu +).
-/// Mua bằng xu: xu bay từ ô xu góc trên xuống icon xu trên nút Buy, xong thì đóng panel và ổ chạy hiệu ứng mở.
-/// Claim (quảng cáo): đóng panel và mở ổ luôn. Gán OnClick các nút trong Editor.
+/// Mua bằng xu: xu bay từ ô xu góc trên xuống icon xu trên nút Buy, xong thì đóng panel và ổ chạy hiệu ứng mở (mở vĩnh viễn).
+/// Claim (quảng cáo thưởng): xem đủ quảng cáo thì đóng panel và mở ổ, CHỈ trong level đang chơi
+/// (chơi lại / qua level thì ổ khóa lại). Gán OnClick các nút trong Editor.
 /// </summary>
 public class BuyCatbedPanel : PanelBaseUIController
 {
@@ -35,6 +36,12 @@ public class BuyCatbedPanel : PanelBaseUIController
     [Tooltip("Button - Close")]
     [SerializeField] Button closeButton;
 
+    [Header("--- CLAIM BUTTON PULSE ---")]
+    [Tooltip("Nút Claim (quảng cáo) phóng to / thu nhỏ liên tục tới scale này (so với scale gốc)")]
+    [SerializeField] float claimPulseScale = 1.1f;
+    [Tooltip("Thời gian 1 lần phóng to (thu nhỏ lại cũng bằng thời gian này)")]
+    [SerializeField] float claimPulseDuration = 0.5f;
+
     [Header("--- VFX ---")]
     [SerializeField] ParticleSystem sparkleVfx;
 
@@ -54,10 +61,13 @@ public class BuyCatbedPanel : PanelBaseUIController
 
     CatBed targetBed;
     bool isBuying;              // đã trừ xu, đang chạy hiệu ứng xu bay
+    bool isWatchingAd;          // đang xem quảng cáo để mở ổ
     int displayedCoin;
 
     Coroutine coinEffectCoroutine;
     Vector3 buyCoinIconScale = Vector3.one;
+    Vector3 claimButtonScale = Vector3.one;
+    Tween claimPulseTween;
     readonly List<Image> coinPool = new List<Image>();
 
     #endregion
@@ -71,6 +81,9 @@ public class BuyCatbedPanel : PanelBaseUIController
 
         if (buyCoinIcon != null)
             buyCoinIconScale = buyCoinIcon.localScale;
+
+        if (claimCatbedAdButton != null)
+            claimButtonScale = claimCatbedAdButton.transform.localScale;
     }
 
     void OnEnable()
@@ -86,9 +99,10 @@ public class BuyCatbedPanel : PanelBaseUIController
 
         // Panel bị tắt giữa lúc xu đang bay (VD load level): xu đã trừ nên vẫn phải mở ổ
         if (isBuying)
-            FinishPurchase(false);
+            FinishPurchase(false, false);
 
         StopVfx();
+        StopClaimPulse();
         KillCoinEffect();
     }
 
@@ -107,6 +121,7 @@ public class BuyCatbedPanel : PanelBaseUIController
 
         targetBed = bed;
         isBuying = false;
+        isWatchingAd = false;
 
         displayedCoin = DataManager.Instance.LoadCoinData();
         UpdateCoinText(displayedCoin);
@@ -122,12 +137,14 @@ public class BuyCatbedPanel : PanelBaseUIController
     {
         base.Show();
         PlayVfx();
+        StartClaimPulse();
     }
 
     public override void Hide()
     {
         SetButtonsInteractable(false);
         StopVfx();
+        StopClaimPulse();
         base.Hide();
     }
 
@@ -137,11 +154,11 @@ public class BuyCatbedPanel : PanelBaseUIController
     #region BUTTON METHODS
 
     /// <summary>
-    /// Gán vào OnClick của Button - Buy Catbed: đủ xu thì trừ xu, xu bay xuống nút Buy, xong mở ổ.
+    /// Gán vào OnClick của Button - Buy Catbed: đủ xu thì trừ xu, xu bay xuống nút Buy, xong mở ổ (vĩnh viễn).
     /// </summary>
     public void OnBuyCatbedButtonClick()
     {
-        if (targetBed == null || isBuying)
+        if (targetBed == null || isBuying || isWatchingAd)
             return;
 
         int coin = DataManager.Instance.LoadCoinData();
@@ -157,28 +174,47 @@ public class BuyCatbedPanel : PanelBaseUIController
 
         isBuying = true;
         SetButtonsInteractable(false);
+        StopClaimPulse();
 
-        PlayCoinEffect(displayedCoin, newCoin, () => FinishPurchase(true));
+        PlayCoinEffect(displayedCoin, newCoin, () => FinishPurchase(true, false));
     }
 
     /// <summary>
-    /// Gán vào OnClick của Button - Claim Catbed Ad: xem quảng cáo xong mở ổ.
+    /// Gán vào OnClick của Button - Claim Catbed Ad: xem đủ quảng cáo thưởng thì mở ổ trong level này.
     /// </summary>
     public void OnClaimCatbedAdButtonClick()
     {
-        if (targetBed == null || isBuying)
+        if (targetBed == null || isBuying || isWatchingAd)
             return;
 
-        // TODO: hiện rewarded ad, xem xong mới mở ổ
-        FinishPurchase(true);
+        MaxAdManager adManager = MaxAdManager.Instance;
+
+        if (adManager == null)
+        {
+            Debug.LogWarning("[BuyCatbedPanel] Chưa có MaxAdManager trong scene");
+            OnAdNotAvailable();
+            return;
+        }
+
+        isWatchingAd = true;
+        SetButtonsInteractable(false);
+        StopClaimPulse();
+
+        bool isShowing = adManager.ShowRewarded(OnAdRewarded, OnAdClosed);
+
+        if (!isShowing)
+        {
+            isWatchingAd = false;
+            OnAdNotAvailable();
+        }
     }
 
     /// <summary>
-    /// Gán vào OnClick của Button - Close. Đang mua (xu đang bay) thì không cho đóng.
+    /// Gán vào OnClick của Button - Close. Đang mua (xu đang bay) / đang xem quảng cáo thì không cho đóng.
     /// </summary>
     public void OnCloseButtonClick()
     {
-        if (isBuying)
+        if (isBuying || isWatchingAd)
             return;
 
         targetBed = null;
@@ -187,8 +223,9 @@ public class BuyCatbedPanel : PanelBaseUIController
 
     /// <summary>
     /// Đóng panel, ổ chạy hiệu ứng mở (thu nhỏ → mở khóa, nhận loại mèo → phóng to).
+    /// temporary = true: mở bằng quảng cáo, chỉ có tác dụng trong level đang chơi.
     /// </summary>
-    void FinishPurchase(bool hidePanel)
+    void FinishPurchase(bool hidePanel, bool temporary)
     {
         CatBed bed = targetBed;
         targetBed = null;
@@ -197,8 +234,90 @@ public class BuyCatbedPanel : PanelBaseUIController
         if (hidePanel)
             Hide();
 
-        if (bed != null)
-            bed.UnlockBedWithAnimation(hidePanel ? unlockDelay : 0f);
+        if (bed == null)
+            return;
+
+        // Firebase: mở thêm ổ (quảng cáo = mở tạm trong level)
+        GameAnalytics.CatbedUnlock(temporary ? "ad" : "coin");
+
+        bed.UnlockBedWithAnimation(hidePanel ? unlockDelay : 0f, temporary);
+    }
+
+    #endregion
+
+
+    #region REWARDED AD METHODS
+
+    // Xem đủ quảng cáo (gọi sau khi quảng cáo đóng): mở ổ tạm thời
+    void OnAdRewarded()
+    {
+        isWatchingAd = false;
+        FinishPurchase(true, true);
+    }
+
+    // Quảng cáo đóng (gọi sau OnAdRewarded nếu có thưởng). Không xem đủ thì mở lại các nút
+    void OnAdClosed()
+    {
+        if (!isWatchingAd)
+            return;
+
+        isWatchingAd = false;
+
+        if (targetBed != null && gameObject.activeInHierarchy)
+        {
+            SetButtonsInteractable(true);
+            StartClaimPulse();
+        }
+    }
+
+    // Chưa có quảng cáo: mở lại các nút, nút Claim lắc nhẹ báo hiệu
+    void OnAdNotAvailable()
+    {
+        SetButtonsInteractable(true);
+
+        if (claimCatbedAdButton == null)
+            return;
+
+        StopClaimPulse();
+
+        // Lắc xong thì zoom lại như cũ
+        Transform buttonTransform = claimCatbedAdButton.transform;
+        buttonTransform.DOKill(true);
+        buttonTransform.localScale = claimButtonScale;
+        buttonTransform.DOShakePosition(0.3f, new Vector3(15f, 0f, 0f), 20, 0f)
+            .SetUpdate(true)
+            .OnComplete(StartClaimPulse);
+    }
+
+    /// <summary>
+    /// Nút Claim phóng to / thu nhỏ liên tục khi chưa nhận (không chạy khi đang mua / xem quảng cáo).
+    /// </summary>
+    void StartClaimPulse()
+    {
+        if (claimCatbedAdButton == null || isBuying || isWatchingAd || !gameObject.activeInHierarchy)
+            return;
+
+        StopClaimPulse();
+
+        Transform buttonTransform = claimCatbedAdButton.transform;
+        buttonTransform.localScale = claimButtonScale;
+
+        claimPulseTween = buttonTransform.DOScale(claimButtonScale * claimPulseScale, claimPulseDuration)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1, LoopType.Yoyo)
+            .SetUpdate(true);
+    }
+
+    void StopClaimPulse()
+    {
+        if (claimPulseTween == null)
+            return;
+
+        claimPulseTween.Kill();
+        claimPulseTween = null;
+
+        if (claimCatbedAdButton != null)
+            claimCatbedAdButton.transform.localScale = claimButtonScale;
     }
 
     #endregion
@@ -384,7 +503,7 @@ public class BuyCatbedPanel : PanelBaseUIController
 
     #region HELPER METHODS
 
-    // Khóa nút khi đang mua / đóng panel, tránh bấm 2 lần
+    // Khóa nút khi đang mua / xem quảng cáo / đóng panel, tránh bấm 2 lần
     void SetButtonsInteractable(bool interactable)
     {
         if (buyCatbedButton != null)
@@ -434,6 +553,7 @@ public class BuyCatbedPanel : PanelBaseUIController
 
         targetBed = null;
         isBuying = false;
+        isWatchingAd = false;
         KillCoinEffect();
 
         displayedCoin = DataManager.Instance.LoadCoinData();
@@ -474,6 +594,27 @@ public class BuyCatbedPanel : PanelBaseUIController
             UpdateCoinText(displayedCoin);
             Hide();
         });
+    }
+
+    /// <summary>
+    /// Test: mở ổ khóa đầu tiên bằng "quảng cáo" (mở tạm, không cần xem quảng cáo).
+    /// Chơi lại / qua level thì ổ khóa lại.
+    /// </summary>
+    [ContextMenu("Test Claim Ad (Temp Unlock First Locked Bed)")]
+    public void TestClaimAd()
+    {
+        if (!Application.isPlaying || isBuying)
+            return;
+
+        CatBed lockedBed = GameManager.Instance.GetFirstLockedBed();
+        if (lockedBed == null)
+        {
+            Debug.LogWarning("[BuyCatbedPanel] Không còn ổ nào khóa");
+            return;
+        }
+
+        targetBed = lockedBed;
+        FinishPurchase(gameObject.activeSelf, true);
     }
 
     #endregion

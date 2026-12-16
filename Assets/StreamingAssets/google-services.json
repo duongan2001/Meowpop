@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "814538292326",
+    "project_id": "meow-cat-sort",
+    "storage_bucket": "meow-cat-sort.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:814538292326:android:304ec19bc6496ec21d81a7",
+        "android_client_info": {
+          "package_name": "com.trs.mew.cat.bubble.sortgame"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCps9NcvgDQR0uUT17qMPBdyqNN0nlAiqI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

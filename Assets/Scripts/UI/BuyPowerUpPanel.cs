@@ -1,9 +1,10 @@
-﻿using UnityEngine;
+﻿using DG.Tweening;
+using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
 /// Panel mua power-up: mở khi bấm nút power-up đã hết lượt.
-/// Mua bằng xu hoặc nhận qua quảng cáo (Claim). Gán OnClick các nút trong Editor.
+/// Mua bằng xu hoặc nhận qua quảng cáo thưởng (Claim). Gán OnClick các nút trong Editor.
 /// </summary>
 public class BuyPowerUpPanel : PanelBaseUIController
 {
@@ -26,12 +27,24 @@ public class BuyPowerUpPanel : PanelBaseUIController
     [SerializeField] Text priceText;
     [Tooltip("Nút Claim (xem quảng cáo)")]
     [SerializeField] Button claimButton;
+    [Tooltip("Nút X (đóng) - khóa lại trong lúc xem quảng cáo, để trống cũng được")]
+    [SerializeField] Button closeButton;
+
+    [Header("--- CLAIM BUTTON PULSE ---")]
+    [Tooltip("Nút Claim (quảng cáo) phóng to / thu nhỏ liên tục tới scale này (so với scale gốc)")]
+    [SerializeField] float claimPulseScale = 1.1f;
+    [Tooltip("Thời gian 1 lần phóng to (thu nhỏ lại cũng bằng thời gian này)")]
+    [SerializeField] float claimPulseDuration = 0.5f;
 
     [Header("--- VFX ---")]
     [SerializeField] ParticleSystem sparkleVfx;
 
     PowerUpType currentType;
     bool hasPowerUp;
+    bool isWatchingAd;          // đang xem quảng cáo để nhận power-up
+
+    Vector3 claimButtonScale = Vector3.one;
+    Tween claimPulseTween;
 
     #endregion
 
@@ -45,10 +58,19 @@ public class BuyPowerUpPanel : PanelBaseUIController
 
     #region UNITY METHODS
 
+    protected override void Awake()
+    {
+        base.Awake();
+
+        if (claimButton != null)
+            claimButtonScale = claimButton.transform.localScale;
+    }
+
     protected override void OnDisable()
     {
         base.OnDisable();
         StopVfx();
+        StopClaimPulse();
     }
 
     #endregion
@@ -71,6 +93,7 @@ public class BuyPowerUpPanel : PanelBaseUIController
 
         currentType = type;
         hasPowerUp = true;
+        isWatchingAd = false;
 
         if (powerUpNameText != null)
             powerUpNameText.text = MultiLanguageManager.Translate($"powerup.{type}.title", data.title);
@@ -96,6 +119,7 @@ public class BuyPowerUpPanel : PanelBaseUIController
     {
         base.Show();
         PlayVfx();
+        StartClaimPulse();
     }
 
     public override void Hide()
@@ -103,6 +127,7 @@ public class BuyPowerUpPanel : PanelBaseUIController
         hasPowerUp = false;
         SetButtonsInteractable(false);
         StopVfx();
+        StopClaimPulse();
         base.Hide();
     }
 
@@ -116,7 +141,7 @@ public class BuyPowerUpPanel : PanelBaseUIController
     /// </summary>
     public void OnBuyWithCoinButtonClick()
     {
-        if (!hasPowerUp || PowerUpManager.Instance == null)
+        if (!hasPowerUp || isWatchingAd || PowerUpManager.Instance == null)
             return;
 
         if (!PowerUpManager.Instance.CanAfford(currentType))
@@ -133,27 +158,129 @@ public class BuyPowerUpPanel : PanelBaseUIController
     }
 
     /// <summary>
-    /// Gán vào OnClick của nút Claim: xem quảng cáo xong nhận lượt power-up.
+    /// Gán vào OnClick của nút Claim: xem đủ quảng cáo thưởng thì nhận lượt power-up.
     /// </summary>
     public void OnClaimButtonClick()
     {
+        if (!hasPowerUp || isWatchingAd || PowerUpManager.Instance == null)
+            return;
+
+        MaxAdManager adManager = MaxAdManager.Instance;
+
+        if (adManager == null)
+        {
+            Debug.LogWarning("[BuyPowerUpPanel] Chưa có MaxAdManager trong scene");
+            OnAdNotAvailable();
+            return;
+        }
+
+        isWatchingAd = true;
+        SetButtonsInteractable(false);
+        StopClaimPulse();
+
+        bool isShowing = adManager.ShowRewarded(OnAdRewarded, OnAdClosed);
+
+        if (!isShowing)
+        {
+            isWatchingAd = false;
+            OnAdNotAvailable();
+        }
+    }
+
+    /// <summary>
+    /// Gán vào OnClick của nút X (đóng). Đang xem quảng cáo thì không cho đóng.
+    /// </summary>
+    public void OnCloseButtonClick()
+    {
+        if (isWatchingAd)
+            return;
+
+        Hide();
+    }
+
+    #endregion
+
+
+    #region REWARDED AD METHODS
+
+    // Xem đủ quảng cáo (gọi sau khi quảng cáo đóng): đóng panel, icon rơi vào nút power-up
+    void OnAdRewarded()
+    {
+        isWatchingAd = false;
+
         if (!hasPowerUp || PowerUpManager.Instance == null)
             return;
 
         PowerUpType type = currentType;
         PowerUpData data = PowerUpManager.Instance.GetPowerUpData(type);
 
-        // TODO: hiện rewarded ad, xem xong mới chạy đoạn dưới
         Hide();
         PowerUpManager.Instance.AddPowerUp(type, data != null ? data.buyAmount : 1, true);
     }
 
-    /// <summary>
-    /// Gán vào OnClick của nút X (đóng).
-    /// </summary>
-    public void OnCloseButtonClick()
+    // Quảng cáo đóng (gọi sau OnAdRewarded nếu có thưởng). Không xem đủ thì mở lại các nút
+    void OnAdClosed()
     {
-        Hide();
+        if (!isWatchingAd)
+            return;
+
+        isWatchingAd = false;
+
+        if (hasPowerUp && gameObject.activeInHierarchy)
+        {
+            SetButtonsInteractable(true);
+            StartClaimPulse();
+        }
+    }
+
+    // Chưa có quảng cáo: mở lại các nút, nút Claim lắc nhẹ báo hiệu
+    void OnAdNotAvailable()
+    {
+        SetButtonsInteractable(true);
+
+        if (claimButton == null)
+            return;
+
+        StopClaimPulse();
+
+        // Lắc xong thì zoom lại như cũ
+        Transform buttonTransform = claimButton.transform;
+        buttonTransform.DOKill(true);
+        buttonTransform.localScale = claimButtonScale;
+        buttonTransform.DOShakePosition(0.3f, new Vector3(15f, 0f, 0f), 20, 0f)
+            .SetUpdate(true)
+            .OnComplete(StartClaimPulse);
+    }
+
+    /// <summary>
+    /// Nút Claim phóng to / thu nhỏ liên tục khi chưa nhận (không chạy khi đang xem quảng cáo / panel đóng).
+    /// </summary>
+    void StartClaimPulse()
+    {
+        if (claimButton == null || !hasPowerUp || isWatchingAd || !gameObject.activeInHierarchy)
+            return;
+
+        StopClaimPulse();
+
+        Transform buttonTransform = claimButton.transform;
+        buttonTransform.localScale = claimButtonScale;
+
+        claimPulseTween = buttonTransform.DOScale(claimButtonScale * claimPulseScale, claimPulseDuration)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1, LoopType.Yoyo)
+            .SetUpdate(true);
+    }
+
+    void StopClaimPulse()
+    {
+        if (claimPulseTween == null)
+            return;
+
+        claimPulseTween.Kill();
+        claimPulseTween = null;
+
+        if (claimButton != null)
+            claimButton.transform.localScale = claimButtonScale;
     }
 
     #endregion
@@ -184,7 +311,7 @@ public class BuyPowerUpPanel : PanelBaseUIController
 
     #region HELPER METHODS
 
-    // Khóa nút khi đang đóng panel, tránh bấm mua 2 lần
+    // Khóa nút khi đang đóng panel / xem quảng cáo, tránh bấm 2 lần
     void SetButtonsInteractable(bool interactable)
     {
         if (coinButton != null)
@@ -192,6 +319,9 @@ public class BuyPowerUpPanel : PanelBaseUIController
 
         if (claimButton != null)
             claimButton.interactable = interactable;
+
+        if (closeButton != null)
+            closeButton.interactable = interactable;
     }
 
     #endregion

@@ -335,6 +335,12 @@ public class PowerUpManager : MonoBehaviour
 
         SaveCount(type, GetCount(type) - 1);
         RefreshButton(type);
+
+        // Nhiệm vụ hằng ngày: dùng power-up
+        DailyTaskManager.AddProgress(DailyTaskType.UsePowerUps);
+
+        // Firebase: dùng power-up
+        GameAnalytics.PowerUpUsed(type);
     }
 
     /// <summary>

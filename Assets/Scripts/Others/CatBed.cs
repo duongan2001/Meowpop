@@ -18,6 +18,7 @@ public class CatBed : MonoBehaviour
     Coroutine completeCoroutine;
     Vector3 zoomTargetScale;
 
+    bool isTempUnlocked;    // mở bằng quảng cáo: chỉ có tác dụng trong level đang chơi, không lưu
     bool isShadowBed;       // ổ bóng đen: icon mèo của ổ là bóng đen cho tới khi có mèo đúng loại bay vào
     bool isRevealed;        // ổ bóng đen đã lộ loại mèo (của lượt hiện tại)
     Vector3 targetIconScale = Vector3.one;
@@ -51,7 +52,10 @@ public class CatBed : MonoBehaviour
 
     public int CatID => catID;
     public int Capacity => catImages.Length;
-    public bool IsUnlocked => isDefaultCatBed || PlayerPrefs.GetInt(GetUnlockKey(), 0) == 1;
+    public bool IsUnlocked => isDefaultCatBed || isTempUnlocked || IsPermanentlyUnlocked;
+    // Đã mở vĩnh viễn (ổ mặc định hoặc đã mua / lưu PlayerPrefs)
+    public bool IsPermanentlyUnlocked => isDefaultCatBed || PlayerPrefs.GetInt(GetUnlockKey(), 0) == 1;
+    public bool IsTempUnlocked => isTempUnlocked;
     public bool IsFull => reservedCount >= Capacity;
     // Số chỗ còn trống (chưa có mèo nào nhận, kể cả mèo đang bay tới)
     public int FreeSlotCount => Capacity - reservedCount;
@@ -117,14 +121,20 @@ public class CatBed : MonoBehaviour
     /// <summary>
     /// Mở khóa ổ có hiệu ứng giống lúc đổi ổ: thu nhỏ về 0 → mở khóa, nhận loại mèo → phóng to lại.
     /// delay: chờ trước khi chạy (VD chờ panel mua mờ đi).
+    /// temporary = true (mở bằng quảng cáo): không lưu, chơi lại / qua level thì ổ khóa lại.
     /// </summary>
-    public void UnlockBedWithAnimation(float delay = 0f)
+    public void UnlockBedWithAnimation(float delay = 0f, bool temporary = false)
     {
         if (IsUnlocked)
             return;
 
-        PlayerPrefs.SetInt(GetUnlockKey(), 1);
-        PlayerPrefs.Save();
+        if (temporary)
+            isTempUnlocked = true;
+        else
+        {
+            PlayerPrefs.SetInt(GetUnlockKey(), 1);
+            PlayerPrefs.Save();
+        }
 
         StopCompleteCoroutine();
         completeCoroutine = StartCoroutine(UnlockBedRoutine(delay));
@@ -139,6 +149,14 @@ public class CatBed : MonoBehaviour
             return;
 
         GameManager.Instance.OpenBuyCatbedPanel(this);
+    }
+
+    /// <summary>
+    /// Bỏ trạng thái mở tạm (mở bằng quảng cáo). GameManager gọi khi load level (chơi lại / qua level).
+    /// </summary>
+    public void ClearTempUnlock()
+    {
+        isTempUnlocked = false;
     }
 
     string GetUnlockKey()

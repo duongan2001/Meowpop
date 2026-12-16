@@ -25,6 +25,14 @@ public class PanelBaseUIController : MonoBehaviour
     #endregion
 
 
+    #region PROPERTIES
+
+    // Đang có panel mở (dùng khi tự hiện panel, VD Daily Bonus, để không đè lên panel khác)
+    public static bool HasOpenPanel => currentPanel != null;
+
+    #endregion
+
+
     #region UNITY METHODS
 
     protected virtual void Awake()

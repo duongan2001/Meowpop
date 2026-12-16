@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Panel nhận thêm xu bằng rewarded ad (giới hạn số lần mỗi ngày).
-/// Nhận xu: xu bung ra quanh Coin Image rồi lần lượt bay lên ô xu góc trên, số xu tăng dần (giống Victory).
+/// Xem đủ quảng cáo thì nhận xu: xu bung ra quanh Coin Image rồi lần lượt bay lên ô xu góc trên, số xu tăng dần (giống Victory).
 /// Gán OnClick các nút trong Editor.
 /// </summary>
 public class BuyCoinPanel : PanelBaseUIController
@@ -43,6 +43,12 @@ public class BuyCoinPanel : PanelBaseUIController
     [Tooltip("Nhận xu xong thì tự đóng panel")]
     [SerializeField] bool hideAfterClaim = false;
 
+    [Header("--- CLAIM BUTTON PULSE ---")]
+    [Tooltip("Nút Claim (quảng cáo) phóng to / thu nhỏ liên tục tới scale này (so với scale gốc)")]
+    [SerializeField] float claimPulseScale = 1.1f;
+    [Tooltip("Thời gian 1 lần phóng to (thu nhỏ lại cũng bằng thời gian này)")]
+    [SerializeField] float claimPulseDuration = 0.5f;
+
     [Header("--- VFX ---")]
     [SerializeField] ParticleSystem sparkleVfx;
 
@@ -66,11 +72,14 @@ public class BuyCoinPanel : PanelBaseUIController
     public static event Action<int> OnCoinClaimed;
 
     bool isClaiming;            // đang chạy hiệu ứng xu bay
+    bool isWatchingAd;          // đang xem quảng cáo để nhận xu
     Action onClosed;            // gọi khi bấm Close (VD quay lại panel trước)
     int displayedCoin;
 
     Coroutine coinEffectCoroutine;
     Vector3 coinIconScale = Vector3.one;
+    Vector3 claimButtonScale = Vector3.one;
+    Tween claimPulseTween;
     readonly List<Image> coinPool = new List<Image>();
 
     #endregion
@@ -103,6 +112,9 @@ public class BuyCoinPanel : PanelBaseUIController
 
         if (coinIcon != null)
             coinIconScale = coinIcon.localScale;
+
+        if (claimCoinAdButton != null)
+            claimButtonScale = claimCoinAdButton.transform.localScale;
     }
 
     protected override void OnDisable()
@@ -111,6 +123,7 @@ public class BuyCoinPanel : PanelBaseUIController
 
         isClaiming = false;
         StopVfx();
+        StopClaimPulse();
         KillCoinEffect();
     }
 
@@ -126,6 +139,7 @@ public class BuyCoinPanel : PanelBaseUIController
     {
         this.onClosed = onClosed;
         isClaiming = false;
+        isWatchingAd = false;
         RefreshUI();
         ShowDelay();
     }
@@ -134,12 +148,14 @@ public class BuyCoinPanel : PanelBaseUIController
     {
         base.Show();
         PlayVfx();
+        StartClaimPulse();
     }
 
     public override void Hide()
     {
         SetButtonsInteractable(false);
         StopVfx();
+        StopClaimPulse();
         base.Hide();
     }
 
@@ -149,23 +165,41 @@ public class BuyCoinPanel : PanelBaseUIController
     #region BUTTON METHODS
 
     /// <summary>
-    /// Gán vào OnClick của Button - Claim Coin Ad: xem quảng cáo xong nhận xu.
+    /// Gán vào OnClick của Button - Claim Coin Ad: xem đủ quảng cáo thưởng thì nhận xu.
     /// </summary>
     public void OnClaimCoinAdButtonClick()
     {
-        if (isClaiming || !CanClaim)
+        if (isClaiming || isWatchingAd || !CanClaim)
             return;
 
-        // TODO: hiện rewarded ad, xem xong mới gọi ClaimReward()
-        ClaimReward();
+        MaxAdManager adManager = MaxAdManager.Instance;
+
+        if (adManager == null)
+        {
+            Debug.LogWarning("[BuyCoinPanel] Chưa có MaxAdManager trong scene");
+            OnAdNotAvailable();
+            return;
+        }
+
+        isWatchingAd = true;
+        SetButtonsInteractable(false);
+        StopClaimPulse();
+
+        bool isShowing = adManager.ShowRewarded(OnAdRewarded, OnAdClosed);
+
+        if (!isShowing)
+        {
+            isWatchingAd = false;
+            OnAdNotAvailable();
+        }
     }
 
     /// <summary>
-    /// Gán vào OnClick của Button - Close. Đang nhận xu (xu đang bay) thì không cho đóng.
+    /// Gán vào OnClick của Button - Close. Đang nhận xu (xu đang bay) / đang xem quảng cáo thì không cho đóng.
     /// </summary>
     public void OnCloseButtonClick()
     {
-        if (isClaiming)
+        if (isClaiming || isWatchingAd)
             return;
 
         Hide();
@@ -181,7 +215,7 @@ public class BuyCoinPanel : PanelBaseUIController
 
     /// <summary>
     /// Cộng + lưu xu và số lần nhận ngay, sau đó chạy hiệu ứng xu bay.
-    /// Sau này gắn ad thì gọi hàm này trong callback xem xong quảng cáo.
+    /// Gọi sau khi xem đủ quảng cáo thưởng.
     /// </summary>
     public void ClaimReward()
     {
@@ -196,6 +230,7 @@ public class BuyCoinPanel : PanelBaseUIController
 
         isClaiming = true;
         SetButtonsInteractable(false);
+        StopClaimPulse();
         UpdateDailyLimitText();
 
         PlayCoinEffect(fromCoin, newCoin, () =>
@@ -211,7 +246,86 @@ public class BuyCoinPanel : PanelBaseUIController
             }
 
             RefreshUI();
+            StartClaimPulse();
         });
+    }
+
+    #endregion
+
+
+    #region REWARDED AD METHODS
+
+    // Xem đủ quảng cáo (gọi sau khi quảng cáo đóng): nhận xu
+    void OnAdRewarded()
+    {
+        isWatchingAd = false;
+        ClaimReward();
+    }
+
+    // Quảng cáo đóng (gọi sau OnAdRewarded nếu có thưởng). Không xem đủ thì mở lại các nút
+    void OnAdClosed()
+    {
+        if (!isWatchingAd)
+            return;
+
+        isWatchingAd = false;
+
+        if (gameObject.activeInHierarchy && !isClaiming)
+        {
+            SetButtonsInteractable(true);
+            StartClaimPulse();
+        }
+    }
+
+    // Chưa có quảng cáo: mở lại các nút, nút Claim lắc nhẹ báo hiệu
+    void OnAdNotAvailable()
+    {
+        SetButtonsInteractable(true);
+
+        if (claimCoinAdButton == null)
+            return;
+
+        StopClaimPulse();
+
+        // Lắc xong thì zoom lại như cũ
+        Transform buttonTransform = claimCoinAdButton.transform;
+        buttonTransform.DOKill(true);
+        buttonTransform.localScale = claimButtonScale;
+        buttonTransform.DOShakePosition(0.3f, new Vector3(15f, 0f, 0f), 20, 0f)
+            .SetUpdate(true)
+            .OnComplete(StartClaimPulse);
+    }
+
+    /// <summary>
+    /// Nút Claim phóng to / thu nhỏ liên tục khi còn lượt nhận hôm nay
+    /// (không chạy khi đang xem quảng cáo / xu đang bay / hết lượt).
+    /// </summary>
+    void StartClaimPulse()
+    {
+        if (claimCoinAdButton == null || isClaiming || isWatchingAd || !CanClaim || !gameObject.activeInHierarchy)
+            return;
+
+        StopClaimPulse();
+
+        Transform buttonTransform = claimCoinAdButton.transform;
+        buttonTransform.localScale = claimButtonScale;
+
+        claimPulseTween = buttonTransform.DOScale(claimButtonScale * claimPulseScale, claimPulseDuration)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1, LoopType.Yoyo)
+            .SetUpdate(true);
+    }
+
+    void StopClaimPulse()
+    {
+        if (claimPulseTween == null)
+            return;
+
+        claimPulseTween.Kill();
+        claimPulseTween = null;
+
+        if (claimCoinAdButton != null)
+            claimCoinAdButton.transform.localScale = claimButtonScale;
     }
 
     #endregion
@@ -462,7 +576,10 @@ public class BuyCoinPanel : PanelBaseUIController
         PlayerPrefs.Save();
 
         if (Application.isPlaying && gameObject.activeInHierarchy && !isClaiming)
+        {
             RefreshUI();
+            StartClaimPulse();
+        }
     }
 
     #endregion
