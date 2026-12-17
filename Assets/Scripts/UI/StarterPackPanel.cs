@@ -264,6 +264,28 @@ public class StarterPackPanel : PanelBaseUIController
         PlayerPrefs.Save();
     }
 
+    /// <summary>
+    /// Thời điểm (giờ máy) ưu đãi hết hạn, dùng cho thông báo "sắp hết hạn".
+    /// false nếu ưu đãi chưa bắt đầu / đã mua / đã hết / bật lặp lại.
+    /// </summary>
+    public bool TryGetOfferEndTime(int level, out DateTime endLocalTime)
+    {
+        endLocalTime = DateTime.MinValue;
+
+        if (repeatWhenExpired || !IsOfferStarted() || !IsOfferAvailable(level))
+            return false;
+
+        if (IAPManager.Instance != null && !IAPManager.Instance.CanBuyStarterPack)
+            return false;
+
+        TimeSpan remaining = GetOfferRemaining();
+        if (remaining <= TimeSpan.Zero)
+            return false;
+
+        endLocalTime = DateTime.Now + remaining;
+        return true;
+    }
+
     bool IsOfferStarted()
     {
         return PlayerPrefs.HasKey(OFFER_START_KEY);

@@ -267,10 +267,10 @@ RectTransform:
   - {fileID: 1919891430}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 152.51923}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 168.75, y: 0}
+  m_SizeDelta: {x: 257.5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8076139
 MonoBehaviour:
@@ -10200,10 +10200,10 @@ RectTransform:
   - {fileID: 1238068828}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 152.51923}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 703.75, y: 0}
+  m_SizeDelta: {x: 257.5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &347683247
 MonoBehaviour:
@@ -11873,8 +11873,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 414558164}
+  - component: {fileID: 414558165}
   m_Layer: 0
-  m_Name: UI Manager
+  m_Name: Notification Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11895,6 +11896,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 865192992}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &414558165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 414558163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d16073c054694d4eb4f65f6b40d7e82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dailyBonusPanel: {fileID: 932537309}
+  spinPanel: {fileID: 1970936208}
+  starterPackPanel: {fileID: 2056548432}
+  requestPermissionFromLevel: 2
+  dailyBonusHour: 9
+  freeSpinHour: 17
+  sameDayReminderHour: 20
+  comebackDays: 0300000007000000
+  starterPackReminderHours: 6
+  quietStartHour: 22
+  quietEndHour: 8
 --- !u!1 &421867142
 GameObject:
   m_ObjectHideFlags: 0
@@ -23822,9 +23846,9 @@ Transform:
   - {fileID: 1140317064}
   - {fileID: 1891345745}
   - {fileID: 387208900}
+  - {fileID: 414558164}
   - {fileID: 428794676}
   - {fileID: 883614089}
-  - {fileID: 414558164}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &869576406
@@ -27726,10 +27750,10 @@ RectTransform:
   - {fileID: 1613894423}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 152.51923}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 436.25, y: 0}
+  m_SizeDelta: {x: 257.5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1015292448
 MonoBehaviour:
@@ -31721,6 +31745,7 @@ MonoBehaviour:
   optionsPanel: {fileID: 1864631916}
   notificationRefreshInterval: 1
   starterPackButton: {fileID: 1881826066}
+  interstitialStartLevel: 10
   maxFullTrayContinues: 1
   fullTrayContinueDelay: 0.25
 --- !u!1 &1140726684
@@ -42393,10 +42418,10 @@ RectTransform:
   - {fileID: 2144054587}
   m_Father: {fileID: 1695379418}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 152.51923}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 971.25, y: 0}
+  m_SizeDelta: {x: 257.5, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1508016004
 MonoBehaviour:

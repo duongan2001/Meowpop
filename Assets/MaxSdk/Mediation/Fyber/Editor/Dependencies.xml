@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dependencies>
+    <androidPackages>
+        <androidPackage spec="com.applovin.mediation:fyber-adapter:8.5.2.0"/>
+    </androidPackages>
+    <remoteSwiftPackage url="https://github.com/AppLovin/AppLovin-MAX-Swift-Package-Fyber.git" version="8050400.0.0" adapterVersion="8.5.4.0">
+        <swiftPackage name="AppLovinMediationFyberAdapter" replacesPod="AppLovinMediationFyberAdapter" target="All" />
+    </remoteSwiftPackage>
+    <!-- Kept for backward compatibility with older MAX Unity Plugin versions. Does not represent an actual pod. -->
+    <iosPods>
+        <versionInfo>
+            <iosPod name="AppLovinMediationFyberAdapter" version="8.5.4.0" />
+        </versionInfo>
+    </iosPods>
+</dependencies>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dependencies>
+    <androidPackages>
+        <androidPackage spec="com.applovin.mediation:vungle-adapter:7.8.1.0" />
+    </androidPackages>
+    <remoteSwiftPackage url="https://github.com/AppLovin/AppLovin-MAX-Swift-Package-Liftoff.git" version="7080100.0.0" adapterVersion="7.8.1.0">
+        <swiftPackage name="AppLovinMediationVungleAdapter" replacesPod="AppLovinMediationVungleAdapter" target="All" />
+    </remoteSwiftPackage>
+    <!-- Kept for backward compatibility with older MAX Unity Plugin versions. Does not represent an actual pod. -->
+    <iosPods>
+        <versionInfo>
+            <iosPod name="AppLovinMediationVungleAdapter" version="7.8.1.0" />
+        </versionInfo>
+    </iosPods>
+</dependencies>

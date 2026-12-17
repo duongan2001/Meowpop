@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dependencies>
+    <androidPackages>
+        <!-- Ensure that Resolver doesn't inadvertently pull the latest Play Services Ads' SDK that we haven't certified against. -->
+        <androidPackage spec="com.applovin.mediation:google-ad-manager-adapter:[25.6.0.0]" />
+    </androidPackages>
+    <remoteSwiftPackage url="https://github.com/AppLovin/AppLovin-MAX-Swift-Package-GoogleAdsManager.git" version="13130000.0.0" adapterVersion="13.13.0.0">
+        <swiftPackage name="AppLovinMediationGoogleAdManagerAdapter" replacesPod="AppLovinMediationGoogleAdManagerAdapter" target="All" />
+    </remoteSwiftPackage>
+    <!-- Kept for backward compatibility with older MAX Unity Plugin versions. Does not represent an actual pod. -->
+    <iosPods>
+        <versionInfo>
+            <iosPod name="AppLovinMediationGoogleAdManagerAdapter" version="13.13.0.0" />
+        </versionInfo>
+    </iosPods>
+</dependencies>

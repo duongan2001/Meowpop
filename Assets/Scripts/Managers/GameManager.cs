@@ -81,6 +81,10 @@ public class GameManager : MonoBehaviour
     [Tooltip("Nút Starter Pack trên màn hình chơi - tự ẩn khi đã mua")]
     [SerializeField] GameObject starterPackButton;
 
+    [Header("Interstitial Ad")]
+    [Tooltip("Từ level này trở đi, bấm Next Level / Replay thì hiện quảng cáo xen kẽ (VD 10 = rời level 10 trở đi)")]
+    [SerializeField] int interstitialStartLevel = 10;
+
     [Header("Full Tray")]
     [Tooltip("Số lần được cứu bằng Panel - Full Tray mỗi level, hết lượt thì khay đầy là thua luôn. < 0 = không giới hạn")]
     [SerializeField] int maxFullTrayContinues = 1;
@@ -252,11 +256,17 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void ReplayLevel()
     {
+        if (isWaitingInterstitial)
+            return;
+
         // Firebase: chơi lại (sau khi thua hoặc bỏ dở giữa chừng)
         GameAnalytics.LevelRetry();
 
-        LevelManager.Instance.SetCurrentLevel(playingLevelNumber, saveProgress: false);
-        LoadLevel();
+        ShowInterstitialThen(() =>
+        {
+            LevelManager.Instance.SetCurrentLevel(playingLevelNumber, saveProgress: false);
+            LoadLevel();
+        });
     }
 
     /// <summary>
@@ -264,8 +274,40 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void NextLevel()
     {
-        LevelManager.Instance.SetCurrentLevel(playingLevelNumber + 1);
-        LoadLevel();
+        if (isWaitingInterstitial)
+            return;
+
+        ShowInterstitialThen(() =>
+        {
+            LevelManager.Instance.SetCurrentLevel(playingLevelNumber + 1);
+            LoadLevel();
+        });
+    }
+
+    bool isWaitingInterstitial;
+
+    /// <summary>
+    /// Từ interstitialStartLevel trở đi: hiện quảng cáo xen kẽ rồi mới chạy onDone (load level).
+    /// Không hiện được (chưa load / Remote Config tắt / chưa hết cooldown / chưa tới level) thì chạy onDone luôn.
+    /// </summary>
+    void ShowInterstitialThen(System.Action onDone)
+    {
+        MaxAdManager adManager = MaxAdManager.Instance;
+
+        if (adManager == null || playingLevelNumber < interstitialStartLevel)
+        {
+            onDone?.Invoke();
+            return;
+        }
+
+        isWaitingInterstitial = true;
+
+        // onClosed luôn được gọi: lúc quảng cáo đóng, hoặc ngay lập tức nếu không hiện được
+        adManager.ShowInterstitial(() =>
+        {
+            isWaitingInterstitial = false;
+            onDone?.Invoke();
+        });
     }
 
     /// <summary>

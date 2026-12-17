@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dependencies>
+    <androidPackages>
+        <androidPackage spec="com.applovin.mediation:bigoads-adapter:6.3.0.0" />
+    </androidPackages>
+    <remoteSwiftPackage url="https://github.com/AppLovin/AppLovin-MAX-Swift-Package-BigoAds.git" version="6020000.0.0" adapterVersion="6.2.0.0">
+        <swiftPackage name="AppLovinMediationBigoAdsAdapter" replacesPod="AppLovinMediationBigoAdsAdapter" target="All" />
+    </remoteSwiftPackage>
+    <!-- Kept for backward compatibility with older MAX Unity Plugin versions. Does not represent an actual pod. -->
+    <iosPods>
+        <versionInfo>
+            <iosPod name="AppLovinMediationBigoAdsAdapter" version="6.2.0.0" />
+        </versionInfo>
+    </iosPods>
+</dependencies>

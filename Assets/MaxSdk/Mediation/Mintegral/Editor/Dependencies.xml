@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dependencies>
+    <androidPackages>
+        <androidPackage spec="com.applovin.mediation:mintegral-adapter:17.2.31.0">
+            <repositories>
+                <repository>https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea</repository>
+            </repositories>
+        </androidPackage>
+        <androidPackage spec="androidx.recyclerview:recyclerview:1.2.1" />
+    </androidPackages>
+    <remoteSwiftPackage url="https://github.com/AppLovin/AppLovin-MAX-Swift-Package-Mintegral.git" version="802000000.0.0" adapterVersion="8.2.0.0.0">
+        <swiftPackage name="AppLovinMediationMintegralAdapter" replacesPod="AppLovinMediationMintegralAdapter" target="All" />
+    </remoteSwiftPackage>
+    <!-- Kept for backward compatibility with older MAX Unity Plugin versions. Does not represent an actual pod. -->
+    <iosPods>
+        <versionInfo>
+            <iosPod name="AppLovinMediationMintegralAdapter" version="8.2.0.0.0" />
+        </versionInfo>
+    </iosPods>
+</dependencies>

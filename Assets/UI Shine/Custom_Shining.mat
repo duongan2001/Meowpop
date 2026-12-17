@@ -36,7 +36,7 @@ Material:
     - PixelSnap: 0
     - _EnableExternalAlpha: 0
     - _Intensity: 1
-    - _TimeController: 1
+    - _TimeController: 0.273516
     - _Width: 0.2
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
