@@ -301,6 +301,10 @@ public class DailyBonusPanel : PanelBaseUIController
         if (PanelBaseUIController.HasOpenPanel)
             return true;
 
+        // Panel - Subscription đang chờ tự hiện lúc vào game thì để nó hiện trước
+        if (SubscriptionPanel.IsAutoShowPending)
+            return true;
+
         if (ChallengeManager.Instance != null && ChallengeManager.Instance.HasPendingIntro)
             return true;
 

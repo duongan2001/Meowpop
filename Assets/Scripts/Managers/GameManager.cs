@@ -76,6 +76,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] DailyTasksPanel dailyTasksPanel;
     [SerializeField] StarterPackPanel starterPackPanel;
     [SerializeField] OptionsPanel optionsPanel;
+    [Tooltip("Panel - Subscription (tự hiện khi vào game sau loading)")]
+    [SerializeField] SubscriptionPanel subscriptionPanel;
+    [Tooltip("VIP Icon cạnh Current Level Text - chỉ hiện khi đã là VIP")]
+    [SerializeField] GameObject vipIcon;
+    [Tooltip("Panel - Tutorial (hướng dẫn bấm mèo ở level 1)")]
+    [SerializeField] TutorialPanel tutorialPanel;
     [Tooltip("Bao lâu cập nhật chấm đỏ trên nút menu 1 lần (giây)")]
     [SerializeField] float notificationRefreshInterval = 1f;
     [Tooltip("Nút Starter Pack trên màn hình chơi - tự ẩn khi đã mua")]
@@ -146,6 +152,7 @@ public class GameManager : MonoBehaviour
         MultiLanguageManager.OnLanguageChanged += UpdateLevelText;
 
         IAPManager.OnPurchaseCompleted += OnIAPPurchaseCompleted;
+        IAPManager.OnVipChanged += OnVipChanged;
     }
 
     private void OnDisable()
@@ -155,6 +162,7 @@ public class GameManager : MonoBehaviour
 
         MultiLanguageManager.OnLanguageChanged -= UpdateLevelText;
         IAPManager.OnPurchaseCompleted -= OnIAPPurchaseCompleted;
+        IAPManager.OnVipChanged -= OnVipChanged;
     }
 
     private void Start()
@@ -164,6 +172,11 @@ public class GameManager : MonoBehaviour
         LoadLevel();
 
         RefreshNotifications();
+        RefreshVipIcon(false);
+
+        // Vào game (loading xong) thì tự hiện Panel - Subscription, chạy trước để Daily Bonus chờ nó
+        if (subscriptionPanel != null)
+            StartCoroutine(subscriptionPanel.AutoShowRoutine());
 
         // Hôm nay chưa nhận Daily Bonus thì tự hiện (chờ các popup khác đóng hết)
         if (dailyBonusPanel != null)
@@ -211,6 +224,10 @@ public class GameManager : MonoBehaviour
         // Cập nhật nút power-up, tặng lượt free nếu vừa mở khóa
         if (PowerUpManager.Instance != null)
             PowerUpManager.Instance.OnLevelLoaded(playingLevelNumber);
+
+        // Tutorial level 1 (chỉ 1 lần)
+        if (tutorialPanel != null)
+            tutorialPanel.TryStartTutorial(playingLevelNumber);
 
         // Starter Pack: tới level mở ưu đãi thì hiện nút + tự hiện panel lần đầu (thời hạn tính từ lúc panel hiện)
         RefreshStarterPackButton();
@@ -561,6 +578,14 @@ public class GameManager : MonoBehaviour
         RefreshNotifications();
     }
 
+    /// <summary>
+    /// Cập nhật ngay các nút trong Panel - Options (VD vừa mua VIP thì ẩn nút VIP).
+    /// </summary>
+    public void RefreshOptionButtons()
+    {
+        RefreshNotifications();
+    }
+
     void RefreshNotifications()
     {
         if (optionsPanel != null)
@@ -597,6 +622,28 @@ public class GameManager : MonoBehaviour
     {
         yield return starterPackPanel.AutoShowRoutine(playingLevelNumber);
         starterPackAutoShowCoroutine = null;
+    }
+
+    // Vừa mua VIP thì hiện icon kèm hiệu ứng nảy
+    void OnVipChanged(bool isVip)
+    {
+        RefreshVipIcon(isVip);
+    }
+
+    void RefreshVipIcon(bool animate)
+    {
+        if (vipIcon == null)
+            return;
+
+        bool isVip = IAPManager.Instance != null && IAPManager.Instance.IsVip;
+        vipIcon.SetActive(isVip);
+
+        if (!isVip || !animate)
+            return;
+
+        Transform icon = vipIcon.transform;
+        icon.DOKill(true);
+        icon.DOPunchScale(Vector3.one * 0.3f, 0.5f, 6, 0.5f).SetUpdate(true);
     }
 
     void OnIAPPurchaseCompleted(string productId, IAPReward reward)

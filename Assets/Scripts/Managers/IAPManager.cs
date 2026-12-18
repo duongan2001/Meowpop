@@ -53,6 +53,14 @@ public class IAPManager : MonoBehaviour, IStoreListener
     public const string BUY_POWER_UP_PACK_3 = "buy_power_up_pack_3";
     public const string BUY_POWER_UP_PACK_5 = "buy_power_up_pack_5";
 
+    // Gói VIP (Subscription). Dùng thử 3 ngày của gói tuần cài trên store (Google Play: Free trial offer,
+    // App Store: Introductory offer), code chỉ hiển thị.
+    public const string SUB_WEEKLY = "vip_weekly";
+    public const string SUB_YEARLY = "vip_yearly";
+
+    const string VIP_EXPIRE_KEY = "vipExpireTicks";      // hạn VIP lưu offline (UTC ticks)
+    const string VIP_EDITOR_KEY = "vipEditorActive";     // Editor: giả lập đã mua VIP
+
     const string ONE_TIME_KEY_PREFIX = "IAPPurchased_";
 
     [Tooltip("Chỉ trong Unity Editor: gói 1 lần (Starter Pack) mua lại được để test")]
@@ -90,6 +98,11 @@ public class IAPManager : MonoBehaviour, IStoreListener
     /// Store khởi tạo xong (đã có giá thật), các nút cập nhật lại text giá.
     /// </summary>
     public static event Action OnStoreInitialized;
+
+    /// <summary>
+    /// Trạng thái VIP thay đổi (mua xong / hết hạn) - Ads ẩn banner, Options ẩn nút VIP...
+    /// </summary>
+    public static event Action<bool> OnVipChanged;
 
     private IStoreController m_Controller;
     private IAppleExtensions m_AppleExtensions;
@@ -153,6 +166,9 @@ public class IAPManager : MonoBehaviour, IStoreListener
         foreach (string productId in Rewards.Keys)
             builder.AddProduct(productId, ProductType.Consumable);
 
+        builder.AddProduct(SUB_WEEKLY, ProductType.Subscription);
+        builder.AddProduct(SUB_YEARLY, ProductType.Subscription);
+
         UnityPurchasing.Initialize(this, builder);
     }
 
@@ -167,6 +183,10 @@ public class IAPManager : MonoBehaviour, IStoreListener
         m_AppleExtensions.RegisterPurchaseDeferredListener(OnDeferred);
 
         isInitialized = true;
+
+        // Đọc lại hạn VIP từ receipt của store (gia hạn / hủy / hết hạn khi đang offline)
+        RefreshVipFromStore();
+
         OnStoreInitialized?.Invoke();
     }
 
@@ -218,7 +238,14 @@ public class IAPManager : MonoBehaviour, IStoreListener
             return;
         }
 
-        if (!Rewards.ContainsKey(productId))
+        if (IsSubscription(productId) && IsVip)
+        {
+            Debug.LogWarning("[IAP] Đã là VIP: " + productId);
+            failEvent?.Invoke(null, PurchaseFailureReason.DuplicateTransaction);
+            return;
+        }
+
+        if (!Rewards.ContainsKey(productId) && !IsSubscription(productId))
         {
             Debug.LogError("[IAP] Unknown product id " + productId);
             failEvent?.Invoke(null, PurchaseFailureReason.ProductUnavailable);
@@ -251,7 +278,13 @@ public class IAPManager : MonoBehaviour, IStoreListener
     {
         string productId = e.purchasedProduct.definition.id;
 
-        if (Rewards.TryGetValue(productId, out IAPReward reward))
+        if (IsSubscription(productId))
+        {
+            OnSubscriptionPurchased(e.purchasedProduct);
+            LogPurchase(productId, e.purchasedProduct);
+            Debug.Log("[IAP] Subscribed: " + productId);
+        }
+        else if (Rewards.TryGetValue(productId, out IAPReward reward))
         {
             GrantRewards(productId, reward);
             LogPurchase(productId, e.purchasedProduct);
@@ -351,6 +384,108 @@ public class IAPManager : MonoBehaviour, IStoreListener
     #endregion
 
 
+    #region SUBSCRIPTION METHODS
+
+    public static bool IsSubscription(string productId)
+    {
+        return productId == SUB_WEEKLY || productId == SUB_YEARLY;
+    }
+
+    /// <summary>
+    /// Đang là VIP: Editor dùng cờ giả lập; máy thật dùng hạn VIP đã lưu (cập nhật từ store mỗi lần mở game).
+    /// </summary>
+    public bool IsVip
+    {
+        get
+        {
+#if UNITY_EDITOR
+            return PlayerPrefs.GetInt(VIP_EDITOR_KEY, 0) == 1;
+#else
+            return GetCachedVipExpire() > DateTime.UtcNow;
+#endif
+        }
+    }
+
+    void OnSubscriptionPurchased(Product product)
+    {
+#if UNITY_EDITOR
+        PlayerPrefs.SetInt(VIP_EDITOR_KEY, 1);
+        PlayerPrefs.Save();
+#else
+        // Chưa đọc được hạn từ receipt thì tạm tính theo gói (store sẽ cập nhật lại lần mở game sau)
+        DateTime expire = GetExpireDate(product);
+        if (expire <= DateTime.UtcNow)
+            expire = DateTime.UtcNow.AddDays(product.definition.id == SUB_YEARLY ? 365 : 7);
+
+        SaveVipExpire(expire);
+#endif
+        OnVipChanged?.Invoke(true);
+    }
+
+    /// <summary>
+    /// Đọc receipt 2 gói VIP, lấy hạn xa nhất. Không còn gói nào thì hết VIP.
+    /// </summary>
+    void RefreshVipFromStore()
+    {
+#if !UNITY_EDITOR
+        bool wasVip = IsVip;
+        DateTime latestExpire = DateTime.MinValue;
+
+        foreach (string subId in new[] { SUB_WEEKLY, SUB_YEARLY })
+        {
+            Product product = m_Controller.products.WithID(subId);
+            DateTime expire = GetExpireDate(product);
+
+            if (expire > latestExpire)
+                latestExpire = expire;
+        }
+
+        SaveVipExpire(latestExpire);
+
+        if (wasVip != IsVip)
+            OnVipChanged?.Invoke(IsVip);
+#endif
+    }
+
+    // Hạn của gói (UTC) theo receipt, không có / không hợp lệ thì MinValue
+    DateTime GetExpireDate(Product product)
+    {
+        if (product == null || !product.hasReceipt || string.IsNullOrEmpty(product.receipt))
+            return DateTime.MinValue;
+
+        try
+        {
+            SubscriptionManager subscriptionManager = new SubscriptionManager(product, null);
+            SubscriptionInfo info = subscriptionManager.getSubscriptionInfo();
+
+            if (info.IsSubscribed() != Result.True || info.IsExpired() == Result.True)
+                return DateTime.MinValue;
+
+            return info.getExpireDate();
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning("[IAP] Read subscription failed: " + exception.Message);
+            return DateTime.MinValue;
+        }
+    }
+
+    void SaveVipExpire(DateTime expireUtc)
+    {
+        PlayerPrefs.SetString(VIP_EXPIRE_KEY, expireUtc.Ticks.ToString());
+        PlayerPrefs.Save();
+    }
+
+    DateTime GetCachedVipExpire()
+    {
+        return long.TryParse(PlayerPrefs.GetString(VIP_EXPIRE_KEY, ""), out long ticks)
+            ? new DateTime(ticks, DateTimeKind.Utc)
+            : DateTime.MinValue;
+    }
+
+    #endregion
+
+
     #region QUERY METHODS
 
     public Product GetProduct(string productID)
@@ -396,6 +531,17 @@ public class IAPManager : MonoBehaviour, IStoreListener
 
 
     #region TEST METHODS
+
+    [ContextMenu("Test/Toggle VIP (Editor)")]
+    public void TestToggleVip()
+    {
+        bool isVip = PlayerPrefs.GetInt(VIP_EDITOR_KEY, 0) == 1;
+        PlayerPrefs.SetInt(VIP_EDITOR_KEY, isVip ? 0 : 1);
+        PlayerPrefs.Save();
+
+        OnVipChanged?.Invoke(!isVip);
+        Debug.Log("[IAP] Test: VIP = " + !isVip);
+    }
 
     [ContextMenu("Test/Reset Starter Pack")]
     public void TestResetStarterPack()

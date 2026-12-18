@@ -64,11 +64,13 @@ public class MaxAdManager : MonoBehaviour
     // Banner
     private bool bannerCreated;
     private bool bannerWanted;
+    private bool bannerSuppressed;   // Tạm ẩn khi mở panel che banner (VD Panel - Subscription)
 
     // App Open
     private int appOpenRetryAttempt;
     private Coroutine appOpenRetryCoroutine;
     private bool firstSceneAppOpenHandled;
+    private bool startAppOpenPending;   // vào gameplay lần đầu, đang chờ App Open load để hiện
 
     #endregion
 
@@ -77,6 +79,11 @@ public class MaxAdManager : MonoBehaviour
 
     public bool IsInitialized => isInitialized;
     public bool IsFullScreenAdShowing => fullScreenAdShowing;
+
+    /// <summary>
+    /// Vừa vào gameplay lần đầu và đang chờ hiện App Open. Popup tự hiện lúc vào game (VD Subscription) chờ cái này xong.
+    /// </summary>
+    public bool IsStartAppOpenPending => startAppOpenPending;
 
     #endregion
 
@@ -96,6 +103,7 @@ public class MaxAdManager : MonoBehaviour
         InitializeMax();
 
         SceneManager.sceneLoaded += OnSceneLoaded;
+        IAPManager.OnVipChanged += OnVipChanged;
     }
 
     private void OnApplicationPause(bool paused)
@@ -123,6 +131,7 @@ public class MaxAdManager : MonoBehaviour
             UnregisterCallbacks();
 
         SceneManager.sceneLoaded -= OnSceneLoaded;
+        IAPManager.OnVipChanged -= OnVipChanged;
 
         Instance = null;
     }
@@ -266,7 +275,7 @@ public class MaxAdManager : MonoBehaviour
     /// </summary>
     public bool CanShowInterstitial()
     {
-        if (!IsInterstitialReady() || fullScreenAdShowing)
+        if (IsVip || !IsInterstitialReady() || fullScreenAdShowing)
             return false;
 
         FirebaseManager firebase = FirebaseManager.Instance;
@@ -462,6 +471,15 @@ public class MaxAdManager : MonoBehaviour
     {
         bannerWanted = true;
 
+        // VIP không có banner
+        if (IsVip)
+        {
+            if (bannerCreated)
+                MaxSdk.HideBanner(bannerAdUnitId);
+
+            return;
+        }
+
         if (!isInitialized || string.IsNullOrEmpty(bannerAdUnitId))
             return;
 
@@ -472,7 +490,30 @@ public class MaxAdManager : MonoBehaviour
             bannerCreated = true;
         }
 
-        MaxSdk.ShowBanner(bannerAdUnitId);
+        if (!bannerSuppressed)
+            MaxSdk.ShowBanner(bannerAdUnitId);
+    }
+
+    /// <summary>
+    /// Tạm ẩn banner (true) / hiện lại (false). Không đổi trạng thái bannerWanted,
+    /// nên khi hiện lại chỉ hiện nếu trước đó banner đang được bật và không phải VIP.
+    /// </summary>
+    public void SetBannerSuppressed(bool suppressed)
+    {
+        bannerSuppressed = suppressed;
+
+        if (!bannerCreated)
+        {
+            if (!suppressed && bannerWanted)
+                ShowBanner();
+
+            return;
+        }
+
+        if (suppressed || IsVip || !bannerWanted)
+            MaxSdk.HideBanner(bannerAdUnitId);
+        else
+            MaxSdk.ShowBanner(bannerAdUnitId);
     }
 
     public void HideBanner()
@@ -499,7 +540,7 @@ public class MaxAdManager : MonoBehaviour
         if (adUnitId != bannerAdUnitId)
             return;
 
-        if (bannerWanted)
+        if (bannerWanted && !IsVip && !bannerSuppressed)
             MaxSdk.ShowBanner(bannerAdUnitId);
         else
             MaxSdk.HideBanner(bannerAdUnitId);
@@ -547,7 +588,7 @@ public class MaxAdManager : MonoBehaviour
     /// </summary>
     public bool ShowAppOpenAd()
     {
-        if (!IsAppOpenReady() || fullScreenAdShowing)
+        if (IsVip || !IsAppOpenReady() || fullScreenAdShowing)
             return false;
 
         if (Time.realtimeSinceStartup - lastFullScreenAdClosedTime < appOpenGapAfterFullScreenAd)
@@ -569,6 +610,7 @@ public class MaxAdManager : MonoBehaviour
             return;
 
         firstSceneAppOpenHandled = true;
+        startAppOpenPending = true;
         StartCoroutine(ShowAppOpenAfterSceneRoutine());
     }
 
@@ -586,17 +628,23 @@ public class MaxAdManager : MonoBehaviour
             bool remoteConfigReady = firebase == null || firebase.IsRemoteConfigReady;
 
             if (remoteConfigReady && firebase != null && !firebase.canShowOpenAd)
+            {
+                startAppOpenPending = false;
                 yield break;
+            }
 
             if (remoteConfigReady && IsAppOpenReady())
             {
+                // Hiện được thì IsFullScreenAdShowing bật trước khi tắt cờ chờ
                 ShowAppOpenAd();
+                startAppOpenPending = false;
                 yield break;
             }
 
             yield return null;
         }
 
+        startAppOpenPending = false;
         Debug.Log("[MAX] App Open chưa sẵn sàng khi vào gameplay, bỏ qua");
     }
 
@@ -638,6 +686,30 @@ public class MaxAdManager : MonoBehaviour
 
         SetFullScreenAdShowing(false);
         LoadAppOpen();
+    }
+
+    #endregion
+
+
+    #region VIP
+
+    // VIP (gói Subscription): không interstitial, không App Open, không banner. Rewarded vẫn xem được.
+    bool IsVip => IAPManager.Instance != null && IAPManager.Instance.IsVip;
+
+    void OnVipChanged(bool isVip)
+    {
+        if (!bannerCreated)
+        {
+            if (!isVip && bannerWanted)
+                ShowBanner();
+
+            return;
+        }
+
+        if (isVip)
+            MaxSdk.HideBanner(bannerAdUnitId);
+        else if (bannerWanted && !bannerSuppressed)
+            MaxSdk.ShowBanner(bannerAdUnitId);
     }
 
     #endregion

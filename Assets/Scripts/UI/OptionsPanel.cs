@@ -25,6 +25,8 @@ public class OptionsPanel : PanelBaseUIController
 
     [Header("--- BUTTONS ---")]
     [SerializeField] OptionItem starterPack;
+    [Tooltip("Button - Subscription (VIP) - ẩn khi đã là VIP")]
+    [SerializeField] OptionItem subscription;
     [SerializeField] OptionItem dailyBonus;
     [SerializeField] OptionItem luckySpin;
     [SerializeField] OptionItem dailyTasks;
@@ -36,6 +38,7 @@ public class OptionsPanel : PanelBaseUIController
     [SerializeField] SpinPanel spinPanel;
     [SerializeField] DailyTasksPanel dailyTasksPanel;
     [SerializeField] ShopPanel shopPanel;
+    [SerializeField] SubscriptionPanel subscriptionPanel;
 
     [Header("--- MENU BUTTON ---")]
     [Tooltip("Chấm đỏ trên nút menu góc trên màn hình chơi (nằm ngoài panel)")]
@@ -61,6 +64,13 @@ public class OptionsPanel : PanelBaseUIController
     #region BUTTON METHODS
 
     // Gán vào OnClick của Button - Starter Pack
+    // Gán vào OnClick của Button - Subscription
+    public void OnSubscriptionButtonClick()
+    {
+        if (subscriptionPanel != null)
+            subscriptionPanel.ShowSubscription();
+    }
+
     public void OnStarterPackButtonClick()
     {
         if (starterPackPanel != null)
@@ -114,6 +124,11 @@ public class OptionsPanel : PanelBaseUIController
     {
         bool hasStarterPack = IsStarterPackAvailable();
 
+        // Đã là VIP thì ẩn nút VIP
+        bool isVip = IAPManager.Instance != null && IAPManager.Instance.IsVip;
+        if (subscription.button != null)
+            subscription.button.gameObject.SetActive(!isVip);
+
         if (starterPack.button != null)
             starterPack.button.gameObject.SetActive(hasStarterPack);
 
@@ -127,6 +142,7 @@ public class OptionsPanel : PanelBaseUIController
         SetDot(luckySpin, luckySpinDot);
         SetDot(dailyTasks, dailyTasksDot);
         SetDot(shop, false);
+        SetDot(subscription, false);
 
         if (menuNotificationDot != null)
             menuNotificationDot.SetActive(starterPackDot || dailyBonusDot || luckySpinDot || dailyTasksDot);

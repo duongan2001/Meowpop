@@ -2,6 +2,7 @@
 
 // Upgrade NOTE: replaced 'mul(UNITY_MATRIX_MVP,*)' with 'UnityObjectToClipPos(*)'
 
+// Thêm hỗ trợ UI Mask (Stencil) và RectMask2D (_ClipRect): đặt trong Scroll View / Mask sẽ bị cắt đúng
 Shader "Custom/Shining" {
 	Properties
 	{
@@ -11,7 +12,7 @@ Shader "Custom/Shining" {
 		_Width("Width",Float) = 0.1
 		_TimeController ("Time",Range(0,1)) = 0
 		_Intensity ("Intensity",Range(0,1)) = 0
-	
+
 
 		[MaterialToggle] PixelSnap ("Pixel snap", Float) = 0
 		[HideInInspector] _RendererColor ("RendererColor", Color) = (1,1,1,1)
@@ -19,16 +20,35 @@ Shader "Custom/Shining" {
 		[PerRendererData] _AlphaTex ("External Alpha", 2D) = "white" {}
 		[PerRendererData] _EnableExternalAlpha ("Enable External Alpha", Float) = 0
 
+		// --- UI Mask (Stencil) ---
+		[HideInInspector] _StencilComp ("Stencil Comparison", Float) = 8
+		[HideInInspector] _Stencil ("Stencil ID", Float) = 0
+		[HideInInspector] _StencilOp ("Stencil Operation", Float) = 0
+		[HideInInspector] _StencilWriteMask ("Stencil Write Mask", Float) = 255
+		[HideInInspector] _StencilReadMask ("Stencil Read Mask", Float) = 255
+		[HideInInspector] _ColorMask ("Color Mask", Float) = 15
+
+		[Toggle(UNITY_UI_ALPHACLIP)] _UseUIAlphaClip ("Use Alpha Clip", Float) = 0
 	}
-	SubShader 
+	SubShader
 	{
 		Tags
-		{ 
-			"Queue"="Transparent" 
-			"IgnoreProjector"="True" 
-			"RenderType"="Transparent" 
+		{
+			"Queue"="Transparent"
+			"IgnoreProjector"="True"
+			"RenderType"="Transparent"
 			"PreviewType"="Plane"
 			"CanUseSpriteAtlas"="True"
+		}
+
+		// UI Mask điều khiển qua các thuộc tính này
+		Stencil
+		{
+			Ref [_Stencil]
+			Comp [_StencilComp]
+			Pass [_StencilOp]
+			ReadMask [_StencilReadMask]
+			WriteMask [_StencilWriteMask]
 		}
 
 		pass
@@ -36,7 +56,9 @@ Shader "Custom/Shining" {
 			Cull Off
 			Lighting Off
 			ZWrite Off
+			ZTest [unity_GUIZTestMode]
 			Blend One OneMinusSrcAlpha
+			ColorMask [_ColorMask]
 
 			CGPROGRAM
 			#pragma vertex vert
@@ -46,7 +68,10 @@ Shader "Custom/Shining" {
 			#pragma multi_compile_instancing
 			#pragma multi_compile _ PIXELSNAP_ON
 			#pragma multi_compile _ ETC1_EXTERNAL_ALPHA
+			#pragma multi_compile_local _ UNITY_UI_CLIP_RECT
+			#pragma multi_compile_local _ UNITY_UI_ALPHACLIP
 			#include "UnityCG.cginc"
+			#include "UnityUI.cginc"
 
 		   #ifdef UNITY_INSTANCING_ENABLED
 
@@ -80,6 +105,9 @@ Shader "Custom/Shining" {
 			float _TimeController;
 			float _Intensity;
 
+			// RectMask2D
+			float4 _ClipRect;
+
 			struct Interpolater {
 				float4 pos : POSITION;
 				float2 uv : TEXCOORD0;
@@ -91,6 +119,7 @@ Shader "Custom/Shining" {
 				float4 pos : SV_POSITION;
 				float2 uv : TEXCOORD0;
 				fixed4 color    : COLOR;
+				float4 worldPosition : TEXCOORD1;
 				UNITY_VERTEX_OUTPUT_STEREO
 			};
 
@@ -104,12 +133,13 @@ Shader "Custom/Shining" {
    					 i.pos.xy *= _Flip.xy;
 				#endif
 
+				o.worldPosition = i.pos;
 				o.pos = UnityObjectToClipPos (i.pos);
 				o.uv = i.uv;
 				o.color = i.color * _Color * _RendererColor;
 
 				#ifdef PIXELSNAP_ON
-    				o.pos = UnityPixelSnap (i.pos);
+    				o.pos = UnityPixelSnap (o.pos);
     			#endif
 
 				return o;
@@ -129,8 +159,18 @@ Shader "Custom/Shining" {
 			float4 frag (v2f i) : COLOR
 			{
 				fixed4 c = SampleSpriteTexture (i.uv) * i.color;
+
+				// RectMask2D: ngoài vùng cắt thì trong suốt
+				#ifdef UNITY_UI_CLIP_RECT
+					c.a *= UnityGet2DClipping (i.worldPosition.xy, _ClipRect);
+				#endif
+
+				#ifdef UNITY_UI_ALPHACLIP
+					clip (c.a - 0.001);
+				#endif
+
    				c.rgb *= c.a;
-				
+
 				float value = (i.uv.x  + i.uv.y );
 
 
@@ -143,7 +183,7 @@ Shader "Custom/Shining" {
 				return c;
 			}
 
-			
+
 			ENDCG
 		}
 	}

@@ -90,6 +90,12 @@ public class StarterPackPanel : PanelBaseUIController
     [Tooltip("Button - Close")]
     [SerializeField] Button closeButton;
 
+    [Header("--- BUY BUTTON PULSE ---")]
+    [Tooltip("Nút Buy phóng to / thu nhỏ liên tục tới scale này (so với scale gốc)")]
+    [SerializeField] float buyPulseScale = 1.08f;
+    [Tooltip("Thời gian 1 lần phóng to (thu nhỏ lại cũng bằng thời gian này)")]
+    [SerializeField] float buyPulseDuration = 0.5f;
+
     [Header("--- SHOW ANIMATION ---")]
     [SerializeField] float rewardPopDuration = 0.25f;
     [SerializeField] float rewardPopStagger = 0.08f;
@@ -117,6 +123,8 @@ public class StarterPackPanel : PanelBaseUIController
     int displayedCoin;
 
     Vector3 coinIconScale = Vector3.one;
+    Vector3 buyButtonScale = Vector3.one;
+    Tween buyPulseTween;
     Coroutine claimCoroutine;
     readonly List<Image> coinPool = new List<Image>();
     string lastTimeText;
@@ -133,6 +141,9 @@ public class StarterPackPanel : PanelBaseUIController
 
         if (coinIcon != null)
             coinIconScale = coinIcon.localScale;
+
+        if (buyButton != null)
+            buyButtonScale = buyButton.transform.localScale;
 
         if (rewardItems == null)
             return;
@@ -153,6 +164,7 @@ public class StarterPackPanel : PanelBaseUIController
 
         IAPManager.OnStoreInitialized -= RefreshPrice;
         StopVfx();
+        StopBuyPulse();
         ResetRewardItems();
         KillCoinEffect();
 
@@ -216,6 +228,7 @@ public class StarterPackPanel : PanelBaseUIController
         base.Show();
         PlayVfx();
         PlayRewardPop();
+        StartBuyPulse();
     }
 
     public override void Hide()
@@ -352,6 +365,10 @@ public class StarterPackPanel : PanelBaseUIController
     bool IsBlockedByOtherUI()
     {
         if (PanelBaseUIController.HasOpenPanel)
+            return true;
+
+        // Panel - Subscription đang chờ tự hiện lúc vào game thì để nó hiện trước
+        if (SubscriptionPanel.IsAutoShowPending)
             return true;
 
         if (ChallengeManager.Instance != null && ChallengeManager.Instance.HasPendingIntro)
@@ -543,6 +560,7 @@ public class StarterPackPanel : PanelBaseUIController
         remainingTimeText.text = text;
     }
 
+    // Nút bấm được thì Buy zoom liên tục, bị khóa (đang mua / xu bay / đóng panel) thì dừng
     void SetButtonsInteractable(bool interactable)
     {
         if (buyButton != null)
@@ -550,6 +568,39 @@ public class StarterPackPanel : PanelBaseUIController
 
         if (closeButton != null)
             closeButton.interactable = interactable;
+
+        if (interactable)
+            StartBuyPulse();
+        else
+            StopBuyPulse();
+    }
+
+    void StartBuyPulse()
+    {
+        if (buyButton == null || !buyButton.interactable || isPurchasing || isClaiming || !gameObject.activeInHierarchy)
+            return;
+
+        StopBuyPulse();
+
+        Transform buttonTransform = buyButton.transform;
+        buttonTransform.localScale = buyButtonScale;
+
+        buyPulseTween = buttonTransform.DOScale(buyButtonScale * buyPulseScale, buyPulseDuration)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1, LoopType.Yoyo)
+            .SetUpdate(true);
+    }
+
+    void StopBuyPulse()
+    {
+        if (buyPulseTween == null)
+            return;
+
+        buyPulseTween.Kill();
+        buyPulseTween = null;
+
+        if (buyButton != null)
+            buyButton.transform.localScale = buyButtonScale;
     }
 
     #endregion
